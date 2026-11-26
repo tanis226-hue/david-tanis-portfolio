@@ -30,19 +30,36 @@ const work = [
 	{
 		name: 'Commerce and Product Operations',
 		meta: 'The Usual Suspects Garage',
-		status: 'In implementation',
-		body: 'Built a phased platform for customer accounts, commerce, fulfillment, communication, and internal product-development tracking.',
-		href: 'https://usgarage.netlify.app',
+		status: 'Live',
+		body: 'Delivered a phased platform for customer accounts, commerce, fulfillment, communication, and internal product-development tracking.',
+		href: 'https://usualsuspectsgarage.com/',
 		cta: 'Visit live site',
 	},
 	{
-		// No status and no link: private engagement, described by capability only.
+		// No link: private engagement, described by capability only.
 		name: 'Healthcare Administrative Operations Platform',
 		meta: 'Private client work',
-		status: null,
-		body: 'Designed a centralized system for credentialing, workforce operations, scheduling, and compliance-sensitive records.',
+		status: 'Delivered',
+		body: 'Replaced roughly 20 disconnected spreadsheets with one system of record for credentialing, workforce operations, scheduling, and compliance-sensitive records.',
 		href: null,
 		cta: null,
+	},
+	{
+		// Live, but a private client, so no link.
+		name: 'Lead Capture and Client Portal',
+		meta: 'Private client work, home services',
+		status: 'Live',
+		body: 'Combined a public website and client portal on one database, so every inquiry becomes a tracked lead. Clients see only their own records, enforced in Postgres.',
+		href: null,
+		cta: null,
+	},
+	{
+		name: 'iepOS',
+		meta: 'K–12 special education',
+		status: 'Pre-pilot',
+		body: "Tracks each student's IEP and deadlines in one system and drafts the required paperwork, with AI held to a fixed format and student data stripped from prompts.",
+		href: 'https://iepos.zldagroup.com',
+		cta: 'View demo',
 	},
 	{
 		name: 'OpsAdvisor',
@@ -64,7 +81,7 @@ const experience = [
 	{
 		org: 'Florida SouthWestern State College',
 		role: 'Adjunct Professor, Business and Technology',
-		body: 'Teach undergraduate business and technology coursework beginning Fall 2026.',
+		body: 'Teach undergraduate business and technology coursework in the School of Business and Technology.',
 	},
 	{
 		org: 'Physician organization',
@@ -77,6 +94,11 @@ const experience = [
 		body: 'Managed project financial operations across a six-office architecture practice and improved billing controls.',
 	},
 	{
+		org: 'The Sheppard Law Firm',
+		role: 'Intake Coordinator',
+		body: 'Redesigned client intake in Decision Vault and introduced an AI-assisted dictation workflow that shortened transcription turnaround.',
+	},
+	{
 		org: 'U.S. Navy Reserve',
 		role: 'Construction Mechanic, Seabee',
 		body: 'Maintained heavy-equipment readiness under Navy technical and documentation standards.',
@@ -85,9 +107,9 @@ const experience = [
 
 const base = 'https://www.zldagroup.com/insights';
 const essays = [
+	{ title: 'Building With AI as a Tool', href: `${base}/building-with-ai-as-a-tool` },
 	{ title: "Most Companies Aren't Ready for AI", href: `${base}/most-companies-arent-ready-for-ai` },
 	{ title: 'Cost Discipline for AI: How to Think About ROI', href: `${base}/cost-discipline-for-ai` },
-	{ title: 'Why Growing Businesses Start to Feel Inefficient', href: `${base}/why-growing-businesses-start-to-feel-inefficient` },
 ];
 
 const nav = [
