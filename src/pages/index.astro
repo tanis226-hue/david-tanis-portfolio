@@ -8,17 +8,43 @@ import Layout from '../layouts/Layout.astro';
 
 // Right-column proof, kept to three lines so the column reads as intentional
 // without becoming dense.
-const scope = [
-	'Cross-industry operational systems',
-	'Discovery through rollout',
-	'Regulated and compliance-sensitive workflows',
+const results = [
+	'Enterprise platform live in under three months',
+	'One system of record for a physician group of 80+ providers',
+	'Missed billings cut 80% at a six-office design firm',
 ];
 
 // Concise cards. The full context / role / approach / system / controls treatment
 // belongs on per-project pages when those exist.
 // `meta` is the client or domain, `status` the maturity. They render as separate
-// lines so neither disappears into the other.
+// lines so neither disappears into the other. `code` is an optional repo link.
 const work = [
+	{
+		name: 'Enterprise Operations Platform',
+		meta: 'Regional general contractor',
+		status: 'Live',
+		body: "Architected and launched the company's internal operations platform on Microsoft Azure, in production within three months and rolled out to all staff in stages through role-based access.",
+		href: null,
+		cta: null,
+	},
+	{
+		// No status and no link: private engagement, described by capability only.
+		name: 'Healthcare Administrative Operations Platform',
+		meta: 'Private client work',
+		status: null,
+		body: 'Designed a centralized system for credentialing, workforce operations, scheduling, and compliance-sensitive records.',
+		href: null,
+		cta: null,
+	},
+	{
+		name: 'Regulatory Rules Engine',
+		meta: 'NBA Trade Machine',
+		status: 'Live',
+		body: "Encodes the NBA's 2023 collective bargaining agreement as deterministic, auditable rules that check a trade and cite the controlling section.",
+		href: 'https://nbatm.zldagroup.com/',
+		cta: 'Visit live site',
+		code: 'https://github.com/tanis226-hue/nba-trade-machine',
+	},
 	{
 		name: 'Ordering and Fulfillment System',
 		meta: "Marie's Caribbean Bakery",
@@ -36,11 +62,10 @@ const work = [
 		cta: 'Visit live site',
 	},
 	{
-		// No status and no link: private engagement, described by capability only.
-		name: 'Healthcare Administrative Operations Platform',
-		meta: 'Private client work',
-		status: null,
-		body: 'Designed a centralized system for credentialing, workforce operations, scheduling, and compliance-sensitive records.',
+		name: 'Special Education Compliance Platform',
+		meta: 'Applied AI',
+		status: 'Demo',
+		body: "Keeps each student's individualized education plan current and drafts compliance paperwork with AI held to a fixed format and student data stripped from prompts.",
 		href: null,
 		cta: null,
 	},
@@ -52,24 +77,38 @@ const work = [
 		href: 'https://opsadvisor.netlify.app/',
 		cta: 'View prototype',
 	},
+	{
+		name: 'Time Value of Money Teaching Tools',
+		meta: 'Classroom tools, open source',
+		status: 'Live',
+		body: 'A retirement calculator that feeds a live instructor dashboard, and a rent-versus-buy explorer, built for a Business Mathematics course.',
+		href: 'https://tvm-tools.netlify.app',
+		cta: 'Visit live site',
+		code: 'https://github.com/tanis226-hue/tvm-teaching-tools',
+	},
 ];
 
 // Not every job. The resume carries the full chronology.
 const experience = [
 	{
-		org: 'ZLDA Group',
-		role: 'Co-Founder, Business Systems',
-		body: 'Design and implement operational systems for organizations managing work through spreadsheets, disconnected tools, and manual processes.',
+		org: 'Chris-Tel Construction',
+		role: 'Business Analytics Specialist',
+		body: 'Lead business systems modernization for a regional general contractor, embedded with marketing and business development and partnering with executive leadership on technology strategy.',
 	},
 	{
 		org: 'Florida SouthWestern State College',
 		role: 'Adjunct Professor, Business and Technology',
-		body: 'Teach undergraduate business and technology coursework beginning Fall 2026.',
+		body: 'Teach Business Mathematics, translating compound interest, present value, and annuities into practical business decisions, and build open-source teaching tools for the classroom.',
+	},
+	{
+		org: 'ZLDA Group',
+		role: 'Co-Founder and Business Systems Architect (part-time)',
+		body: 'Design and deliver business systems and AI solutions for small businesses replacing spreadsheets, manual workarounds, and disconnected tools, from discovery through deployment and support.',
 	},
 	{
 		org: 'Physician organization',
 		role: 'AI and Process Automation Lead',
-		body: 'Led discovery and implementation of an internal administrative platform supporting more than 80 physicians.',
+		body: 'First dedicated AI and process automation lead for a physician group of 80+ providers; delivered an Azure-hosted administrative platform that replaced about 20 spreadsheets with one system of record.',
 	},
 	{
 		org: 'Studio+',
@@ -85,9 +124,10 @@ const experience = [
 
 const base = 'https://www.zldagroup.com/insights';
 const essays = [
-	{ title: "Most Companies Aren't Ready for AI", href: `${base}/most-companies-arent-ready-for-ai` },
+	{ title: 'Building With AI as a Tool', href: `${base}/building-with-ai-as-a-tool` },
 	{ title: 'Cost Discipline for AI: How to Think About ROI', href: `${base}/cost-discipline-for-ai` },
-	{ title: 'Why Growing Businesses Start to Feel Inefficient', href: `${base}/why-growing-businesses-start-to-feel-inefficient` },
+	{ title: 'Build, Buy, or Rent: The Software Math Just Changed', href: `${base}/build-buy-or-rent` },
+	{ title: "Most Companies Aren't Ready for AI", href: `${base}/most-companies-arent-ready-for-ai` },
 ];
 
 const nav = [
@@ -98,9 +138,9 @@ const nav = [
 	{ href: '#contact', label: 'Contact' },
 ];
 
-const title = 'David Tanis - Business Systems Architect';
+const title = 'David Tanis - AI & Enterprise Solutions Architect';
 const description =
-	'I work across operations, systems, and technology. Background in healthcare, legal services, architecture, education, and military service.';
+	'I turn business problems into working enterprise platforms, intelligent automation, and analytics. My background spans construction, healthcare, professional services, education, and military service, and I work with leadership from discovery and build-versus-buy through launch, governance, and adoption.';
 ---
 
 <Layout title={title} description={description}>
@@ -135,23 +175,24 @@ const description =
 		<!-- Hero. wrap-wide and a 2.2fr text column so the headline sets in two lines. -->
 		<section class="wrap-wide grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[2.2fr_1fr] lg:items-center lg:gap-14">
 			<div class="lg:pt-2">
-				<p class="kicker">Business Systems Architect / Naples, FL</p>
+				<p class="kicker">AI &amp; Enterprise Solutions Architect / Naples, FL</p>
 				<h1 class="mt-5 text-display">
 					I work across operations, <span class="text-accent-dark">systems, and technology.</span>
 				</h1>
 				<p class="mt-6 max-w-[56ch] text-body-l text-ink-soft">
-					My background spans healthcare, legal services, architecture, education, and military
-					service. I focus on understanding how an organization works, improving how the work moves,
-					and building practical systems where existing tools fall short.
+					I turn business problems into working enterprise platforms, intelligent automation, and
+					analytics. My background spans construction, healthcare, professional services, education,
+					and military service, and I work with leadership from discovery and build-versus-buy
+					through launch, governance, and adoption.
 				</p>
 				<div class="mt-8 flex flex-wrap items-center gap-3">
 					<a href="#work" class="btn-primary">View selected work</a>
 					<a href="/David-Tanis-Resume.pdf" class="btn-ghost">View résumé</a>
 				</div>
 				<div class="mt-10 border-t border-line/12 pt-6">
-					<p class="kicker text-ink-muted">Selected scope</p>
+					<p class="kicker text-ink-muted">Selected results</p>
 					<ul class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-3">
-						{scope.map((s) => (
+						{results.map((s) => (
 							<li class="flex gap-2.5 text-meta text-ink-soft">
 								<span aria-hidden="true" class="mt-1.5 h-1 w-1 flex-none rounded-full bg-accent"></span>
 								<span>{s}</span>
@@ -219,11 +260,18 @@ const description =
 							</p>
 						)}
 						<p class="mt-4 max-w-[46ch] text-body text-ink-soft">{item.body}</p>
-						{item.href && (
-							<p class="mt-4">
-								<a class="provenance link-accent" href={item.href} target="_blank" rel="noopener">
-									{item.cta} &#8599;
-								</a>
+						{(item.href || item.code) && (
+							<p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+								{item.href && (
+									<a class="provenance link-accent" href={item.href} target="_blank" rel="noopener">
+										{item.cta} &#8599;
+									</a>
+								)}
+								{item.code && (
+									<a class="provenance link-accent" href={item.code} target="_blank" rel="noopener">
+										View code &#8599;
+									</a>
+								)}
 							</p>
 						)}
 					</li>
@@ -304,12 +352,13 @@ const description =
 			<p class="kicker">Contact</p>
 			<h2 class="mt-3 text-lead">Let's connect.</h2>
 			<p class="mt-5 max-w-[60ch] text-body-l text-ink-soft">
-				I am interested in business systems, transformation, implementation, and AI-enablement roles,
-				along with selected teaching and advisory opportunities.
+				I am interested in AI solutions architecture, business systems architecture, forward deployed
+				engineering, and analytics roles, along with selected teaching and advisory opportunities.
 			</p>
 			<ul class="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-body">
 				<li><a class="link-accent" href="mailto:tanis226@gmail.com">Email</a></li>
 				<li><a class="link-accent" href="https://www.linkedin.com/in/dtanis/">LinkedIn</a></li>
+				<li><a class="link-accent" href="https://github.com/tanis226-hue">GitHub</a></li>
 				<li><a class="link-accent" href="/David-Tanis-Resume.pdf">Résumé</a></li>
 			</ul>
 			<p class="mt-8 text-meta text-ink-muted">
