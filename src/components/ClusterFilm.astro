@@ -1,0 +1,70 @@
+<figure class="prototype">
+  <a class="play" href="/screens/prototype-film.mp4" aria-haspopup="dialog">
+    <img src="/screens/e30-workbench.jpg" width="1899" height="1068"
+      alt="The illuminated BMW E30 prototype on the workshop bench." />
+    <span>
+      <svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14Z"/></svg>
+      Watch the prototype · 0:49
+    </span>
+  </a>
+  <figcaption>BMW E30 bench test. Photo and footage courtesy of Usual Suspects Garage.</figcaption>
+</figure>
+<dialog class="viewer film" aria-label="BMW E30 prototype demonstration">
+  <div class="viewer-bar">
+    <span>BMW E30 bench test</span>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+  <video controls playsinline preload="none" aria-label="Silent demonstration of the BMW E30 digital gauges">
+    <track kind="captions" src="/screens/prototype-film.vtt" srclang="en" label="English" default />
+  </video>
+  <a href="/screens/prototype-film.mp4">Open video in a separate player ↗</a>
+</dialog>
+
+<script>
+  const play = document.querySelector<HTMLAnchorElement>('.prototype .play')!;
+  const film = document.querySelector<HTMLDialogElement>('dialog.film')!;
+  const video = film.querySelector('video')!;
+  play.addEventListener('click', e => {
+    if (!film.showModal || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    film.showModal();
+    if (!video.src) video.src = play.href;
+    // Native controls remain available when the browser requires another tap.
+    video.play().catch(() => {});
+  });
+  film.addEventListener('click', e => { if (e.target === film) film.close(); });
+  film.addEventListener('close', () => video.pause());
+</script>
+
+<style>
+  .prototype { margin: 1.4rem 0 0 }
+  .play { display: block; position: relative; overflow: hidden; border-radius: .7rem }
+  .play span {
+    position: absolute;
+    left: 4%; bottom: 7%;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .68rem 1rem;
+    color: white;
+    font-weight: 600;
+    font-size: clamp(.8rem, 2vw, .94rem);
+    background: #12141bee;
+    border: 1px solid #ffffff66;
+    border-radius: 2rem;
+  }
+  .play:is(:hover,:focus-visible) span { background: var(--accent) }
+  .film.viewer { width: min(92vw, max(19rem, 42dvh)) }
+  video { display: block; width: 100%; aspect-ratio: 9/16; max-height: min(75dvh, 96dvh - 6.5rem); background: #000 }
+  .film .viewer-bar { display: flex; flex-wrap: nowrap }
+  .film a { display: block; margin-top: .8rem; font-size: .85rem; text-align: center; text-decoration: underline }
+  .film a:hover { color: white }
+  @media (max-height: 30rem) {
+    .film .viewer-bar { padding-bottom: .35rem }
+    .film a { margin-top: .35rem }
+    video { max-height: calc(96dvh - 5rem) }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .play span { transition: background .2s }
+  }
+</style>

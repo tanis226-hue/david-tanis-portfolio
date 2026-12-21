@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Screenshot from '../components/Screenshot.astro';
+import ClusterFilm from '../components/ClusterFilm.astro';
 
 const education = [
   { degree: 'MS in Data Analytics and Artificial Intelligence', date: 'May 2027', expected: true },
@@ -34,6 +35,21 @@ const essays = [
     <h1>Shaping technology strategy and building enterprise systems.</h1>
     <p>I learned to build software because I wanted to see my recommendations through. I enjoy working with business leaders to decide where technology is worth the investment, then designing the systems their teams will use. That’s taken me from modeling staffing needs for a physician group to helping teachers draft learning goals with AI.</p>
   </div>
+
+  <nav class="previews" aria-label="Jump to a project">
+    <a href="#cluster" aria-label="BMW E30 instrument cluster">
+      <span><img src="/screens/e30-workbench.jpg" width="1899" height="1068" alt="" /></span>
+      BMW E30
+    </a>
+    <a href="#nba" aria-label="NBA Trade Machine">
+      <span><img class="trade-detail" src="/screens/trade-builder.jpg" width="1920" height="1200" alt="" /></span>
+      Trade Machine
+    </a>
+    <a href="#bakery" aria-label="Cake builder for Marie’s Caribbean Bakery">
+      <span><img class="cake-detail" src="/screens/bakery-cake.jpg" width="1400" height="2100" alt="" /></span>
+      Cake builder
+    </a>
+  </nav>
 
   <section class="group" id="education">
     <h2>Education</h2>
@@ -71,6 +87,7 @@ const essays = [
       </div>
       <p>I co-founded Not So Classic Cluster to bring digital gauges to classic BMWs. I built the launch site and helped develop an emulator so we could preview gauge designs in a browser before testing them on the hardware.</p>
       <p>When I led the Kickstarter relaunch for our BMW E30 cluster, backers pledged more than $69,000 in the first week.</p>
+      <ClusterFilm />
     </article>
 
     <article class="entry" id="iepos">
@@ -96,6 +113,7 @@ const essays = [
         <a class="action" href="https://pcm.zldagroup.com/app/">Try the calculator ↗</a>
       </div>
       <p>I replaced a physician group’s multi-tab spreadsheet with a tool for comparing staffing and reimbursement scenarios. In the public demo, you can adjust patient volume, provider pay and overhead to see how those assumptions change the break-even point.</p>
+      <Screenshot screen="coverage" />
     </article>
 
     <article class="entry" id="portal">
@@ -122,6 +140,7 @@ const essays = [
         <a href="https://nbatmz.netlify.app/">Build a trade</a>
         <a href="https://github.com/tanis226-hue/nba-trade-machine">View source ↗</a>
       </div>
+      <Screenshot screen="trade" />
     </article>
   </section>
 

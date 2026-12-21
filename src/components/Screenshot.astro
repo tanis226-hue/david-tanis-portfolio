@@ -1,5 +1,17 @@
 ---
 const screens = {
+  coverage: {
+    file: 'coverage.jpg',
+    width: 2400, height: 1425,
+    alt: 'The calculator uses annual consultations and the share of daytime shifts to estimate volume by shift.',
+    caption: 'Sample staffing assumptions and the resulting workload per shift.'
+  },
+  trade: {
+    file: 'trade-builder.jpg',
+    width: 1920, height: 1200,
+    alt: 'NBA Trade Machine with a salary cap year selector and a choice of 30 teams for a proposed deal.',
+    caption: 'Choosing teams and a salary cap year in an earlier version of the trade builder.'
+  },
   bakery: {
     file: 'bakery-cake-builder.png',
     width: 688, height: 900,
@@ -39,7 +51,7 @@ const src = '/screens/' + file;
 <a class="capture" href={src}>
   <figure>
     <div class:list={['capture-link', screen]}>
-      <img src={src} width={width} height={height} alt={alt} loading={screen === 'review' ? 'lazy' : 'eager'} fetchpriority="low" />
+      <img src={src} width={width} height={height} alt={alt} loading={screen === 'plan' ? 'eager' : 'lazy'} fetchpriority="low" />
     </div>
     <figcaption>
       <span>{caption}</span>

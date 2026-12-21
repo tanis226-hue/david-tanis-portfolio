@@ -74,6 +74,31 @@ h1 { font-size: clamp(2.75rem, 4.4vw, 3.65rem); line-height: 1.08; letter-spacin
 p { color: var(--body); letter-spacing: -.009em; text-wrap: pretty }
 .intro p, .lead { margin-top: 1.3rem; font-size: clamp(1.06rem, 1.4vw, 1.16rem); line-height: 1.65 }
 .group { margin-top: 3.65rem }
+.previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.4vw, 1.15rem);
+  margin-top: 1.6rem;
+}
+.previews a { font-size: clamp(.74rem, 2.8vw, .92rem); font-weight: 570; letter-spacing: -.018em }
+.previews span { display: block; margin-bottom: .45rem; aspect-ratio: 1.85; border-radius: .6rem; overflow: hidden; background: #eeece6 }
+.previews img { object-fit: cover; width: 100%; height: 100% }
+.previews .cake-detail { object-position: 25% 53% }
+/* Frame the two-line headline from the original trade builder screenshot. */
+.previews span:has(.trade-detail) { position: relative; background: #efe8d8 }
+.previews .trade-detail {
+  position: absolute;
+  left: 50%; top: 50%;
+  max-width: none;
+  width: 294%; height: auto;
+  transform: translate(-23.2%, -24.5%);
+  clip-path: inset(14.5% 61% 64% 8%);
+}
+.previews + .group { margin-top: 2.25rem }
+@media (max-width: 32rem) {
+  .previews span { aspect-ratio: 1.4; border-radius: .42rem }
+  .previews .trade-detail { width: 310% }
+}
 .group h2, .byline { font-size: 1rem; font-weight: 600; color: var(--accent); letter-spacing: -.014em }
 .group h2 { border-bottom: 1px solid #bbbfd0; padding-bottom: .8rem }
 .entry { padding: 1.8rem 0 }
@@ -106,8 +131,8 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.68rem); font-weight: 625; line-height: 1.
 .capture:hover .capture-link { border-color: #858cc7 }
 .capture-link img { width: 100% }
 /* The captured demo screens have unoccupied edges. Enlarge retains every pixel. */
-.capture-link.principal, .capture-link.baseline { aspect-ratio: 2304/1368 }
-.capture-link.principal img, .capture-link.baseline img { max-width: none; width: 104.17% }
+.capture-link:is(.principal,.baseline,.coverage) { aspect-ratio: 2304/1368 }
+.capture-link:is(.principal,.baseline,.coverage) img { max-width: none; width: 104.17% }
 .capture-link.review { aspect-ratio: 670/567 }
 .capture-link.review img { max-width: none; width: 191.04%; position: absolute; left: -45.52%; top: -18.7% }
 figcaption { color: var(--quiet); margin-top: .67rem; font-size: .8125rem; line-height: 1.45; flex-wrap: nowrap }
@@ -243,6 +268,11 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
   .profile:not(.story-profile) .identity > div { animation: rise .6s var(--ease) .06s backwards }
   .intro h1, .opening h1 { animation: rise .65s var(--ease) backwards }
   .intro p, .opening .lead { animation: rise .62s var(--ease) .12s backwards }
+  .previews a { animation: rise .55s var(--ease) .19s backwards }
+  .previews a:nth-child(2) { animation-delay: .24s }
+  .previews a:nth-child(3) { animation-delay: .29s }
+  .previews span { transition: transform .35s var(--ease) }
+  .previews a:is(:hover,:focus-visible) span { transform: translateY(-3px) }
   .arriving { animation: rise .5s var(--ease) }
   .profile nav::before { transition: transform .38s var(--ease) }
 
