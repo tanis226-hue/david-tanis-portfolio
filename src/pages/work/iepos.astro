@@ -1,0 +1,26 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Screenshot from '../../components/Screenshot.astro';
+---
+<CaseStudy
+  name="iepOS"
+  heading="How teachers use AI to draft learning goals"
+  summary="In iepOS, teachers can use AI to draft learning goals based on a student’s progress. They review the evidence, revise the draft and decide what belongs in the student’s plan."
+  next="construction" nextName="Chris-Tel Construction"
+>
+  <h2>What makes a goal measurable?</h2>
+  <p>I designed iepOS around a student profile that brings together learning goals, examples of student work and the support a student receives. Teachers can use it for everyday planning as well as formal individualized education programs (IEPs) and 504 plans.</p>
+  <p>In the demo, Jordan is a fictional seventh grader whose goal is to read more fluently. His teacher has recorded his current reading speed, but the plan leaves two questions open. What would count as progress, and how often should the teacher check?</p>
+  <Screenshot screen="plan" />
+
+  <h2>From draft to approved goal</h2>
+  <p>The AI draft suggests increasing Jordan’s reading speed from 85 to 100 words per minute with 95% accuracy across four consecutive assessments. His teacher can revise those targets and preview how the goal will appear to Jordan and his family.</p>
+  <Screenshot screen="review" />
+  <p>The goal becomes part of Jordan’s plan only after his teacher approves it. I applied the same review process to AI-generated progress notes and included an audit trail so staff can trace each approval.</p>
+
+  <h2>How school records stay separate</h2>
+  <p>I built access checks into the database layer. If the system can’t determine which school a request belongs to, it denies access. Automated tests flag new code that bypasses those checks.</p>
+  <p>The public demo uses fictional records. A separate check prevents us from deploying the demo configuration to a school. A proposed pilot with two schools is awaiting grant funding.</p>
+  <a class="action" href="https://iepos.zldagroup.com/">Explore the iepOS demo ↗</a>
+  <p class="stack-note">Built with Next.js, TypeScript, Prisma and PostgreSQL.</p>
+</CaseStudy>

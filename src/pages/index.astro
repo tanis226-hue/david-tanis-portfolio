@@ -1,375 +1,100 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Screenshot from '../components/Screenshot.astro';
 
-// Personal site, not a second consulting site. ZLDA answers "why hire this firm".
-// This answers "who is David, what has he done, how does his background fit
-// together". Deliberately avoids the firm's vocabulary. Lead audience is employers
-// and senior collaborators; clients get pointed to the firm.
-
-// Right-column proof, kept to three lines so the column reads as intentional
-// without becoming dense.
-const results = [
-	'Enterprise platform live in under three months',
-	'One system of record for a physician group of 80+ providers',
-	'Missed billings cut 80% at a six-office design firm',
-];
-
-// Concise cards. The full context / role / approach / system / controls treatment
-// belongs on per-project pages when those exist.
-// `meta` is the client or domain, `status` the maturity. They render as separate
-// lines so neither disappears into the other. `code` is an optional repo link.
-const work = [
-	{
-		name: 'Enterprise Operations Platform',
-		meta: 'Regional general contractor',
-		status: 'Live',
-		body: "Architected and launched the company's internal operations platform on Microsoft Azure, in production within three months and rolled out to all staff in stages through role-based access.",
-		href: null,
-		cta: null,
-	},
-	{
-		// No status and no link: private engagement, described by capability only.
-		name: 'Healthcare Administrative Operations Platform',
-		meta: 'Private client work',
-		status: null,
-		body: 'Designed a centralized system for credentialing, workforce operations, scheduling, and compliance-sensitive records.',
-		href: null,
-		cta: null,
-	},
-	{
-		name: 'Regulatory Rules Engine',
-		meta: 'NBA Trade Machine',
-		status: 'Live',
-		body: "Encodes the NBA's 2023 collective bargaining agreement as deterministic, auditable rules that check a trade and cite the controlling section.",
-		href: 'https://nbatmz.netlify.app/',
-		cta: 'Visit live site',
-		code: 'https://github.com/tanis226-hue/nba-trade-machine',
-	},
-	{
-		name: 'Ordering and Fulfillment System',
-		meta: "Marie's Caribbean Bakery",
-		status: 'Live',
-		body: 'Unified web, phone, and walk-in orders into one workflow with capacity rules, cutoff dates, and a central fulfillment queue.',
-		href: 'https://mariescaribbeanbakery.com/',
-		cta: 'Visit live site',
-	},
-	{
-		name: 'Commerce and Product Operations',
-		meta: 'The Usual Suspects Garage',
-		status: 'In implementation',
-		body: 'Built a phased platform for customer accounts, commerce, fulfillment, communication, and internal product-development tracking.',
-		href: 'https://usgarage.netlify.app',
-		cta: 'Visit live site',
-	},
-	{
-		name: 'Special Education Compliance Platform',
-		meta: 'Applied AI',
-		status: 'Demo',
-		body: "Keeps each student's individualized education plan current and drafts compliance paperwork with AI held to a fixed format and student data stripped from prompts.",
-		href: null,
-		cta: null,
-	},
-	{
-		name: 'OpsAdvisor',
-		meta: 'Applied AI',
-		status: 'Prototype',
-		body: 'Built a structured operations assessment tool that turns user-provided information into a prioritized improvement plan without allowing the model to invent findings.',
-		href: 'https://opsadvisor.netlify.app/',
-		cta: 'View prototype',
-	},
-	{
-		name: 'Time Value of Money Teaching Tools',
-		meta: 'Classroom tools, open source',
-		status: 'Live',
-		body: 'A retirement calculator that feeds a live instructor dashboard, and a rent-versus-buy explorer, built for a Business Mathematics course.',
-		href: 'https://tvm-tools.netlify.app',
-		cta: 'Visit live site',
-		code: 'https://github.com/tanis226-hue/tvm-teaching-tools',
-	},
-];
-
-// Not every job. The resume carries the full chronology.
-const experience = [
-	{
-		org: 'Chris-Tel Construction',
-		role: 'Business Analytics Specialist',
-		body: 'Lead business systems modernization for a regional general contractor, embedded with marketing and business development and partnering with executive leadership on technology strategy.',
-	},
-	{
-		org: 'Florida SouthWestern State College',
-		role: 'Adjunct Professor, Business and Technology',
-		body: 'Teach Business Mathematics, translating compound interest, present value, and annuities into practical business decisions, and build open-source teaching tools for the classroom.',
-	},
-	{
-		org: 'ZLDA Group',
-		role: 'Co-Founder and Business Systems Architect (part-time)',
-		body: 'Design and deliver business systems and AI solutions for small businesses replacing spreadsheets, manual workarounds, and disconnected tools, from discovery through deployment and support.',
-	},
-	{
-		org: 'Physician organization',
-		role: 'AI and Process Automation Lead',
-		body: 'First dedicated AI and process automation lead for a physician group of 80+ providers; delivered an Azure-hosted administrative platform that replaced about 20 spreadsheets with one system of record.',
-	},
-	{
-		org: 'Studio+',
-		role: 'Project Administrator',
-		body: 'Managed project financial operations across a six-office architecture practice and improved billing controls.',
-	},
-	{
-		org: 'U.S. Navy Reserve',
-		role: 'Construction Mechanic, Seabee',
-		body: 'Maintained heavy-equipment readiness under Navy technical and documentation standards.',
-	},
-];
-
-const base = 'https://www.zldagroup.com/insights';
 const essays = [
-	{ title: 'Building With AI as a Tool', href: `${base}/building-with-ai-as-a-tool` },
-	{ title: 'Cost Discipline for AI: How to Think About ROI', href: `${base}/cost-discipline-for-ai` },
-	{ title: 'Build, Buy, or Rent: The Software Math Just Changed', href: `${base}/build-buy-or-rent` },
-	{ title: "Most Companies Aren't Ready for AI", href: `${base}/most-companies-arent-ready-for-ai` },
+  ['Building With AI as a Tool', 'building-with-ai-as-a-tool'],
+  ['Cost Discipline for AI: How to Think About ROI', 'cost-discipline-for-ai'],
+  ['Build, Buy, or Rent: The Software Math Just Changed', 'build-buy-or-rent'],
+  ["Most Companies Aren’t Ready for AI", 'most-companies-arent-ready-for-ai']
 ];
-
-const nav = [
-	{ href: '#work', label: 'Work' },
-	{ href: '#experience', label: 'Experience' },
-	{ href: '#writing', label: 'Writing' },
-	{ href: '#about', label: 'About' },
-	{ href: '#contact', label: 'Contact' },
-];
-
-const title = 'David Tanis - AI & Enterprise Solutions Architect';
-const description =
-	'I turn business problems into working enterprise platforms, intelligent automation, and analytics. My background spans construction, healthcare, professional services, education, and military service, and I work with leadership from discovery and build-versus-buy through launch, governance, and adoption.';
 ---
+<Layout
+  title="David Tanis · AI & Enterprise Solutions Architect"
+  description="David Tanis is a solutions architect, co-founder and educator whose work spans business strategy, applied AI, analytics and enterprise architecture."
+>
+  <div class="intro">
+    <h1>Shaping technology strategy and building enterprise systems.</h1>
+    <p>I learned to build software because I wanted to see my recommendations through. I enjoy working with business leaders to decide where technology is worth the investment, then designing the systems their teams will use. That’s taken me from modeling staffing needs for a physician group to helping teachers draft learning goals with AI.</p>
+  </div>
 
-<Layout title={title} description={description}>
-	<header
-		class="masthead sticky top-0 z-40 backdrop-blur-md"
-		style="background-color: rgb(var(--color-bg-rgb) / 0.85)"
-	>
-		<div class="wrap-wide flex items-center justify-between py-3.5">
-			<a href="#main" class="font-display text-lg font-bold tracking-tight">David Tanis</a>
-			<nav aria-label="Sections" class="flex items-center gap-4 sm:gap-6">
-				<ul class="hidden items-center gap-6 font-mono text-[0.75rem] lowercase tracking-wide text-ink-soft sm:flex">
-					{nav.map((n) => (
-						<li>
-							<a href={n.href} class="transition hover:text-accent-dark">{n.label}</a>
-						</li>
-					))}
-				</ul>
-				<button
-					id="theme-toggle"
-					type="button"
-					aria-label="Toggle dark mode"
-					class="rounded-md px-3 py-1.5 text-meta font-semibold text-ink-muted transition hover:text-ink"
-					style="border: 1px solid rgb(var(--color-border-rgb) / 0.14)"
-				>
-					Theme
-				</button>
-			</nav>
-		</div>
-	</header>
+  <section id="work" class="group">
+    <h2>Selected work</h2>
+    <article class="entry" id="iepos">
+      <div class="heading">
+        <h3><a href="/work/iepos/">iepOS</a></h3>
+        <a class="action" href="/work/iepos/" aria-label="Read the iepOS case study">Read case study →</a>
+      </div>
+      <p>Teachers can use iepOS to track student progress and draft learning goals with AI. Principals get a weekly overview of students and teachers who need support.</p>
+      <Screenshot screen="principal" />
+    </article>
 
-	<main id="main">
-		<!-- Hero. wrap-wide and a 2.2fr text column so the headline sets in two lines. -->
-		<section class="wrap-wide grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[2.2fr_1fr] lg:items-center lg:gap-14">
-			<div class="lg:pt-2">
-				<p class="kicker">AI &amp; Enterprise Solutions Architect / Naples, FL</p>
-				<h1 class="mt-5 text-display">
-					I work across operations, <span class="text-accent-dark">systems, and technology.</span>
-				</h1>
-				<p class="mt-6 max-w-[56ch] text-body-l text-ink-soft">
-					I turn business problems into working enterprise platforms, intelligent automation, and
-					analytics. My background spans construction, healthcare, professional services, education,
-					and military service, and I work with leadership from discovery and build-versus-buy
-					through launch, governance, and adoption.
-				</p>
-				<div class="mt-8 flex flex-wrap items-center gap-3">
-					<a href="#work" class="btn-primary">View selected work</a>
-					<a href="/David-Tanis-Resume.pdf" class="btn-ghost">View résumé</a>
-				</div>
-				<div class="mt-10 border-t border-line/12 pt-6">
-					<p class="kicker text-ink-muted">Selected results</p>
-					<ul class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-3">
-						{results.map((s) => (
-							<li class="flex gap-2.5 text-meta text-ink-soft">
-								<span aria-hidden="true" class="mt-1.5 h-1 w-1 flex-none rounded-full bg-accent"></span>
-								<span>{s}</span>
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
-			<div class="lg:justify-self-end">
-				<div class="max-w-[22rem]">
-					<img
-						src="/david-tanis-960.webp"
-						srcset="/david-tanis-480.webp 480w, /david-tanis-960.webp 960w"
-						sizes="(max-width: 640px) 200px, 340px"
-						width="340"
-						height="340"
-						alt="David Tanis"
-						fetchpriority="high"
-						class="avatar h-[200px] w-[200px] sm:h-[340px] sm:w-[340px]"
-					/>
-					<p class="provenance mt-4">
-						MBA in Information Systems / PMP / Lean Six Sigma Black Belt / CSCP
-					</p>
-					<p class="provenance mt-1.5">Adjunct Professor / U.S. Navy Reserve veteran</p>
-				</div>
-			</div>
-		</section>
+    <article class="entry" id="construction">
+      <div class="heading">
+        <h3><a href="/work/construction/">Chris-Tel Construction</a></h3>
+        <a class="action" href="/work/construction/" aria-label="Read the Chris-Tel case study">Read case study →</a>
+      </div>
+      <p>I combined three directors’ project pipelines into a shared forecasting dashboard. I also connected Claude to our internal systems so employees can search company records using their existing permissions.</p>
+    </article>
 
-		<!-- Personal story, high on the page -->
-		<section class="wrap-wide pb-14 sm:pb-16">
-			<div class="border-t border-line/12 pt-8">
-				<h2 class="max-w-[24ch] text-lead">I came to technology through operations.</h2>
-				<div class="mt-5 grid gap-4 text-body-l text-ink-soft lg:max-w-[68ch]">
-					<p>
-						I started in environments where the work had to be accurate, documented, and completed
-						under real constraints. Over time, I kept seeing the same problem: important operations
-						were being managed through spreadsheets, disconnected tools, and knowledge held by a few
-						people.
-					</p>
-					<p>
-						I learned to design and build systems because I wanted to solve the whole problem, not
-						stop at the recommendation.
-					</p>
-				</div>
-			</div>
-		</section>
+    <article class="entry" id="portal">
+      <div class="heading">
+        <h3><a href="/work/project-portal/">Product Development Portal</a></h3>
+        <a class="action" href="/work/project-portal/" aria-label="Read the hardware portal case study">Read case study →</a>
+      </div>
+      <p>The team at The Usual Suspects Garage uses this portal to see which circuit board is installed in each vehicle. Each revision includes a record of what changed, why and how much it cost.</p>
+    </article>
 
-		<!-- Selected work -->
-		<section id="work" class="wrap-wide scroll-mt-20 pb-14 sm:pb-16">
-			<div class="border-b border-line/15 pb-5">
-				<p class="kicker">Selected work</p>
-				<h2 class="mt-3 text-lead">A few systems I have built.</h2>
-			</div>
-			<ul class="grid gap-x-12 sm:grid-cols-2">
-				{work.map((item) => (
-					<li class="border-b border-line/10 py-7">
-						<h3 class="text-title">{item.name}</h3>
-						<p class="mt-2 text-body font-semibold text-ink-soft">{item.meta}</p>
-						{item.status && (
-							<p class="mt-2.5">
-								<span
-									class="inline-block rounded-full px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent-dark"
-									style="background-color: rgb(var(--color-accent-rgb) / 0.1)"
-								>{item.status}</span>
-							</p>
-						)}
-						<p class="mt-4 max-w-[46ch] text-body text-ink-soft">{item.body}</p>
-						{(item.href || item.code) && (
-							<p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-								{item.href && (
-									<a class="provenance link-accent" href={item.href} target="_blank" rel="noopener">
-										{item.cta} &#8599;
-									</a>
-								)}
-								{item.code && (
-									<a class="provenance link-accent" href={item.code} target="_blank" rel="noopener">
-										View code &#8599;
-									</a>
-								)}
-							</p>
-						)}
-					</li>
-				))}
-			</ul>
-		</section>
+    <article class="entry">
+      <div class="heading">
+        <h3><a href="https://opsadvisor.netlify.app/">OpsAdvisor</a></h3>
+        <a class="action" href="https://opsadvisor.netlify.app/">Try the prototype ↗</a>
+      </div>
+      <p>I developed OpsAdvisor for an Anthropic hackathon. The prototype uses AI to investigate delays in a workflow and suggest changes a team can test.</p>
+      <Screenshot screen="baseline" />
+    </article>
+  </section>
 
-		<!-- Experience -->
-		<section id="experience" class="bg-bg-soft scroll-mt-20">
-			<div class="wrap-wide py-14 sm:py-16">
-				<div class="border-b border-line/15 pb-5">
-					<p class="kicker">Experience</p>
-					<h2 class="mt-3 text-lead">Different industries. A consistent pattern.</h2>
-					<p class="mt-4 max-w-[64ch] text-body text-ink-soft">
-						Across each role, the work has centered on understanding operations, improving controls,
-						and building better systems.
-					</p>
-				</div>
-				<ul class="mt-2">
-					{experience.map((e) => (
-						<li class="grid gap-1 border-b border-line/10 py-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-10">
-							<div>
-								<h3 class="text-body-l font-semibold text-ink">{e.org}</h3>
-								<p class="provenance mt-1">{e.role}</p>
-							</div>
-							<p class="text-body text-ink-soft">{e.body}</p>
-						</li>
-					))}
-				</ul>
-				<p class="mt-6 text-meta text-ink-muted">
-					Full chronology on the <a class="link-accent" href="/David-Tanis-Resume.pdf">résumé</a>.
-				</p>
-			</div>
-		</section>
+  <section class="group" id="projects">
+    <h2>Open source</h2>
+    <article class="entry" id="teaching">
+      <h3>Business math teaching tools</h3>
+      <p>I teach Business Mathematics at Florida SouthWestern State College. I built two tools so my students can compare retirement projections anonymously on a shared dashboard and explore how housing costs affect the decision to rent or buy.</p>
+      <div class="resources">
+        <a href="https://tvm-tools.netlify.app/retirement">Retirement calculator</a>
+        <a href="https://tvm-tools.netlify.app/rentbuy">Rent vs. buy</a>
+        <a href="https://github.com/tanis226-hue/tvm-teaching-tools">Source code ↗</a>
+      </div>
+    </article>
+    <article class="entry">
+      <h3>NBA Trade Machine</h3>
+      <p>I built a simulator that checks proposed trades against the NBA’s collective bargaining agreement. If a team takes on too much salary, the simulator shows the amount over the limit, cites the relevant rule and tests possible adjustments.</p>
+      <div class="resources">
+        <a href="https://nbatmz.netlify.app/trade/pa974oWnxs">View a sample Boston–Dallas trade</a>
+        <a href="https://nbatmz.netlify.app/">Trade builder</a>
+        <a href="https://github.com/tanis226-hue/nba-trade-machine">Source code ↗</a>
+      </div>
+    </article>
+  </section>
 
-		<!-- Writing -->
-		<section id="writing" class="wrap-wide scroll-mt-20 py-14 sm:py-16">
-			<div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line/15 pb-5">
-				<div>
-					<p class="kicker">Writing</p>
-					<h2 class="mt-3 text-lead">Writing on operations, systems, and applied AI.</h2>
-				</div>
-				<a class="provenance link-accent" href="https://www.zldagroup.com/insights">all essays &#8599;</a>
-			</div>
-			<ul>
-				{essays.map((e) => (
-					<li>
-						<a href={e.href} class="index-row group block border-b border-line/10 py-5 lg:py-6">
-							<span class="text-body-l text-ink transition-colors duration-200 group-hover:text-accent-dark">
-								{e.title}
-							</span>
-						</a>
-					</li>
-				))}
-			</ul>
-		</section>
+  <section class="group" id="experience">
+    <h2>Experience</h2>
+    <div class="background">
+      <p>My background is in operations, from hospital administration to equipment maintenance in the U.S. Navy Reserve.</p>
+      <p>At Studio+, an architecture and design firm, I managed finances for more than 150 active projects. A billing audit I introduced across the firm’s six offices reduced missed billings by 80%.</p>
+      <p>I later worked with a physician group to replace about 20 spreadsheets with one system for staffing, credentialing and compliance. I led the rollout and trained the ten administrators who supported more than 80 physicians.</p>
+      <p>I also co-founded <a href="https://zldagroup.com/">ZLDA Group</a>, where I build software for small businesses. For <a href="https://mariescaribbeanbakery.com/">Marie’s Caribbean Bakery</a>, I designed an ordering system that gives staff a single pickup schedule for online, phone and in-store orders.</p>
+      <p>I earned my MBA in Information Systems at Florida Gulf Coast University, where I’m completing an MS in Data Analytics and Artificial Intelligence.</p>
+      <a class="action" href="/David-Tanis-Resume.pdf">View my résumé (PDF) ↗</a>
+    </div>
+  </section>
 
-		<!-- About. Short: the fuller story is the section near the top. -->
-		<section id="about" class="bg-bg-soft scroll-mt-20">
-			<div class="wrap py-14 sm:py-16">
-				<p class="kicker">About</p>
-				<h2 class="mt-3 text-lead">Operator first. Builder by necessity.</h2>
-				<p class="mt-6 max-w-[68ch] text-body-l text-ink-soft">
-					I came to systems work through operations, where accuracy, documentation, and real-world
-					constraints mattered. That background shaped how I approach technology today: understand
-					the work first, then design the process, data, and systems around it.
-				</p>
-				<p class="mt-5 max-w-[68ch] text-body text-ink-soft">
-					I hold an MBA in Information Systems and am completing an MS in Data Analytics and
-					Artificial Intelligence. I am also a PMP, Lean Six Sigma Black Belt, CSCP, former Navy
-					Reservist, and adjunct professor of Business and Technology.
-				</p>
-			</div>
-		</section>
-
-		<!-- Contact -->
-		<section id="contact" class="wrap scroll-mt-20 py-14 sm:py-16">
-			<p class="kicker">Contact</p>
-			<h2 class="mt-3 text-lead">Let's connect.</h2>
-			<p class="mt-5 max-w-[60ch] text-body-l text-ink-soft">
-				I am interested in AI solutions architecture, business systems architecture, forward deployed
-				engineering, and analytics roles, along with selected teaching and advisory opportunities.
-			</p>
-			<ul class="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-body">
-				<li><a class="link-accent" href="mailto:tanis226@gmail.com">Email</a></li>
-				<li><a class="link-accent" href="https://www.linkedin.com/in/dtanis/">LinkedIn</a></li>
-				<li><a class="link-accent" href="https://github.com/tanis226-hue">GitHub</a></li>
-				<li><a class="link-accent" href="/David-Tanis-Resume.pdf">Résumé</a></li>
-			</ul>
-			<p class="mt-8 text-meta text-ink-muted">
-				Looking for ZLDA Group? <a class="link-accent" href="https://zldagroup.com">Visit the firm's website.</a>
-			</p>
-		</section>
-	</main>
-
-	<footer class="wrap py-8">
-		<div class="border-t border-line/12 pt-6 text-meta text-ink-muted">
-			<p>David Tanis &middot; Naples, Florida</p>
-		</div>
-	</footer>
+  <section class="group" id="writing">
+    <h2>Writing</h2>
+    <ul class="essays">
+      {essays.map(([title, slug]) => (
+        <li><a href={'https://www.zldagroup.com/insights/' + slug}>{title}<span aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </section>
 </Layout>

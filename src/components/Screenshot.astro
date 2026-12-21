@@ -1,0 +1,75 @@
+---
+const screens = {
+  principal: {
+    file: 'iep-principal.jpg',
+    width: 2400, height: 1425,
+    alt: "The principal’s dashboard lists seven items for the week, including two students whose goals need supporting evidence.",
+    caption: 'A principal’s weekly dashboard with sample school data.'
+  },
+  plan: {
+    file: 'iep-plan.png',
+    width: 1280, height: 720,
+    alt: 'The demo reading goal has a baseline but lacks measurable criteria and a review schedule.',
+    caption: 'Jordan’s reading plan in the May 2026 demo. All student data is fictional.'
+  },
+  review: {
+    file: 'iep-review.png',
+    width: 1280, height: 720,
+    alt: 'An editable AI draft with parent and student previews, followed by the teacher’s Approve Goal button.',
+    caption: 'The teacher can preview both versions before approving the goal.'
+  },
+  baseline: {
+    file: 'ops-baseline.jpg',
+    width: 2400, height: 1425,
+    alt: 'OpsAdvisor sample report showing 120 leads, a 9.6-hour median response and a four-hour target.',
+    caption: 'In this example, the median response time for new leads was 9.6 hours, more than twice the four-hour target.'
+  }
+};
+interface Props { screen: keyof typeof screens }
+const { screen } = Astro.props;
+const {file, width, height, alt, caption} = screens[screen];
+const src = '/screens/' + file;
+---
+<a class="capture" href={src}>
+  <figure>
+    <div class:list={['capture-link', screen]}>
+      <img src={src} width={width} height={height} alt={alt} loading={screen === 'principal' ? 'eager' : 'lazy'} />
+    </div>
+    <figcaption>
+      <span>{caption}</span>
+      <span class="expand">Enlarge</span>
+    </figcaption>
+  </figure>
+</a>
+
+<script>
+  // Keep the original image reachable even with JavaScript disabled.
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label','Screenshot viewer');
+  viewer.innerHTML = '<div class="viewer-bar"><span></span><button type="button">Zoom in</button><form method="dialog"><button>Close</button></form></div><div class="viewport" tabindex="0"><img alt=""></div>';
+  document.body.append(viewer);
+  const photo = viewer.querySelector('img')!;
+  const viewport = viewer.querySelector('.viewport')!;
+  const zoom = viewer.querySelector('button')!;
+  const resize = (large: boolean) => {
+    viewport.classList.toggle('zoomed', large);
+    zoom.textContent = large ? 'Fit to screen' : 'Zoom in';
+    viewport.scrollTo(0,0);
+  };
+  zoom.onclick = () => resize(!viewport.classList.contains('zoomed'));
+  photo.onclick = () => zoom.click();
+  viewer.onclick = ev => { if (ev.target === viewer || ev.target === viewport) viewer.close(); };
+  document.querySelectorAll<HTMLAnchorElement>('a.capture').forEach(a => {
+    a.addEventListener('click', ev => {
+      if (!viewer.showModal || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      const figure = a.querySelector('figure')!;
+      photo.src = a.href;
+      photo.alt = figure.querySelector('img')!.alt;
+      viewer.querySelector('span')!.textContent = figure.querySelector('figcaption span')!.textContent;
+      viewer.showModal();
+      resize(false);
+    });
+  });
+</script>

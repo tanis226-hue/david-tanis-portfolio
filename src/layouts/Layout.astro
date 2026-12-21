@@ -1,9 +1,7 @@
 ---
-import '@fontsource-variable/archivo/wght.css';
+import Masthead from '../components/Masthead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import '@fontsource-variable/schibsted-grotesk';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 
 interface Props {
@@ -24,7 +22,7 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
-		<meta name="color-scheme" content="light dark" />
+		<meta name="color-scheme" content="light" />
 		<meta property="og:type" content="profile" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -62,44 +60,36 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
 				],
 			})}
 		/>
-		<script is:inline>
-			// Set the theme before paint so the correct colors land without a flash.
-			const stored = localStorage.getItem('theme');
-			const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-			document.documentElement.classList.toggle('dark', dark);
-		</script>
-	</head>
-	<body>
-		<a href="#main" class="skip-link">Skip to content</a>
-		<slot />
-		<script is:inline>
-			(() => {
-				const btn = document.getElementById('theme-toggle');
-				if (btn) {
-					// aria-pressed can only be set here: the head script runs before
-					// this button exists in the DOM.
-					const sync = () => {
-						const on = document.documentElement.classList.contains('dark');
-						btn.setAttribute('aria-pressed', String(on));
-					};
-					sync();
-					btn.addEventListener('click', () => {
-						const on = document.documentElement.classList.toggle('dark');
-						localStorage.setItem('theme', on ? 'dark' : 'light');
-						sync();
-					});
-				}
-
-				// Masthead hairline appears once the page has scrolled past the hero edge.
-				const mast = document.querySelector('.masthead');
-				if (mast) {
-					const onScroll = () => {
-						mast.setAttribute('data-scrolled', String(window.scrollY > 24));
-					};
-					onScroll();
-					window.addEventListener('scroll', onScroll, { passive: true });
-				}
-			})();
-		</script>
-	</body>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="layout">
+      <Masthead />
+      <main id="main">
+        <slot />
+        <SiteFooter />
+      </main>
+    </div>
+    <script>
+      // Animate only as new material arrives. The page starts fully visible
+      // so anchors, browser search and pages without scripts still work.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            if (target.getBoundingClientRect().top > 0 && !target.matches(':focus-within, :target')) {
+              target.classList.add('arriving');
+            }
+          }
+        });
+        const blocks = document.querySelectorAll(
+          '.group > h2, .entry, .background, .essays li, .story > h2, .story .capture, footer'
+        );
+        for (const block of blocks) {
+          if (block.getBoundingClientRect().top >= innerHeight) observer.observe(block);
+        }
+      }
+    </script>
+  </body>
 </html>

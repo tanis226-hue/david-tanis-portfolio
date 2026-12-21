@@ -1,0 +1,26 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+<CaseStudy
+  name="Product Development Portal"
+  heading="Tracking hardware revisions across two product lines"
+  summary="The Usual Suspects Garage restores cars and develops automotive hardware. To find out why a circuit board had changed, the team often had to piece together information from spreadsheets, design files and message threads."
+  next="iepos" nextName="iepOS"
+>
+  <h2>A history for each board</h2>
+  <p>I built an internal portal for the three people managing hardware development. From a vehicle record, they can see which board is installed, what it cost and why the team chose that revision.</p>
+  <p>Each engineering decision has its own record. If the team revisits a decision, they can see every board revision it affected. If they start with a board, they can trace its design back to the original decision.</p>
+
+  <h2>How the records connect</h2>
+  <p>I used a single database table to store the relationships among vehicles, components, suppliers and decisions. That lets the portal retrieve everything related to a decision in one query.</p>
+  <p>There’s a tradeoff. With one table, the database can’t use a separate foreign key for every type of relationship. I routed all new links through one component and added a unique index to prevent duplicates. The portal also logs each change.</p>
+
+  <h2>Working across product lines</h2>
+  <p>Each product line has its own workspace. When a colleague shares a link, anyone with permission can open the record directly, even if they’re working on the other product line.</p>
+
+  <h2>Testing without changing live records</h2>
+  <p>I set up a separate database branch for testing. A startup check prevents the test environment from connecting to the production database.</p>
+  <p>The team’s designs, supplier prices and revision history are private. I can demonstrate the same workflow using sample data.</p>
+  <a class="action" href="mailto:tanis226@gmail.com?subject=Product%20portal%20walkthrough">Request a walkthrough ↗</a>
+  <p class="stack-note">Built with Next.js, TypeScript, Neon PostgreSQL, Drizzle and Auth.js. The portal uses Microsoft Graph to index the team’s SharePoint files.</p>
+</CaseStudy>

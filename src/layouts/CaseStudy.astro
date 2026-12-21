@@ -1,0 +1,19 @@
+---
+import Layout from './Layout.astro';
+const {name, heading, summary, next, nextName} = Astro.props;
+---
+<Layout title={name + ' · David Tanis'} description={summary}>
+  <article class="story">
+    <a class="back" href="/#work">← Selected work</a>
+    <div class="opening">
+      <p class="byline">{name}</p>
+      <h1>{heading}</h1>
+      <p class="lead">{summary}</p>
+    </div>
+    <slot />
+    <nav class="next" aria-label="Case studies">
+      <a href="/#work">All work</a>
+      <a href={'/work/' + next + '/'}>{nextName} →</a>
+    </nav>
+  </article>
+</Layout>

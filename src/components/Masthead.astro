@@ -1,0 +1,65 @@
+---
+const home = Astro.url.pathname === '/';
+const sections = [
+  ['work', 'Selected work'],
+  ['projects', 'Open source'],
+  ['experience', 'Experience'],
+  ['writing', 'Writing']
+];
+---
+<header class:list={['profile', {'story-profile': !home}]}>
+  <a class="identity" href={home ? '#top' : '/'}>
+    <span class="portrait">
+      <img
+        src="/david-tanis-480.webp"
+        srcset="/david-tanis-480.webp 480w, /david-tanis-960.webp 960w"
+        sizes="(max-width: 48rem) min(30vw, 9rem), 14rem"
+        width="224" height="224" alt="" fetchpriority="high"
+      />
+    </span>
+    <div>
+      <span class="name">David Tanis</span>
+      <span class="role">AI &amp; Enterprise Solutions Architect</span>
+      <span class="location">Naples, Florida</span>
+    </div>
+  </a>
+  <div class="profile-actions">
+    <a class="button" href="/David-Tanis-Resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="mailto:tanis226@gmail.com">Email me</a>
+  </div>
+  <nav aria-label="Portfolio">
+    {sections.map(([id, label]) => (
+      <a href={(home ? '' : '/') + '#' + id} data-section={id}
+         aria-current={!home && id === 'work' ? 'location' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="socials">
+    <a href="https://www.linkedin.com/in/dtanis/">LinkedIn</a>
+    <a href="https://github.com/tanis226-hue">GitHub</a>
+  </div>
+</header>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav [data-section]')];
+  const targets = links.map(a => document.getElementById(a.dataset.section!));
+  if (targets.every(Boolean)) {
+    let active = -1;
+    function update() {
+      let current = 0;
+      targets.forEach((el, i) => {
+        if (el!.getBoundingClientRect().top < window.innerHeight * .32) current = i;
+      });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = targets.length - 1;
+      }
+      if (active === current) return;
+      links[active]?.removeAttribute('aria-current');
+      links[current].setAttribute('aria-current', 'location');
+      links[current].parentElement!.style.setProperty('--section-index', String(current));
+      active = current;
+    }
+    update();
+    window.addEventListener('scroll', update, {passive: true});
+    window.addEventListener('resize', update);
+  }
+</script>
