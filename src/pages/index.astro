@@ -64,12 +64,21 @@ const essays = [
 
   <section id="work" class="group">
     <h2>Selected work</h2>
+    <article class="entry" id="cluster">
+      <div class="heading">
+        <h3><a href="https://notsoclassiccluster.com/">Not So Classic Cluster</a></h3>
+        <a class="action" href="https://notsoclassiccluster.com/">Explore the cluster ↗</a>
+      </div>
+      <p>I co-founded Not So Classic Cluster to bring digital gauges to classic BMWs. I built the launch site and helped develop an emulator so we could preview gauge designs in a browser before testing them on the hardware.</p>
+      <p>When I led the Kickstarter relaunch for our BMW E30 cluster, backers pledged more than $69,000 in the first week.</p>
+    </article>
+
     <article class="entry" id="iepos">
       <div class="heading">
         <h3><a href="/work/iepos/">iepOS</a></h3>
         <a class="action" href="/work/iepos/" aria-label="Read the iepOS case study">Read case study →</a>
       </div>
-      <p>Teachers can use iepOS to track student progress and draft learning goals with AI. Principals get a weekly overview of students and teachers who need support.</p>
+      <p>I designed iepOS to help teachers turn evidence of student progress into measurable learning goals. Teachers can revise an AI draft and preview what families will see before approving it. Principals can review priorities across the school.</p>
       <Screenshot screen="principal" />
     </article>
 
@@ -78,7 +87,15 @@ const essays = [
         <h3><a href="/work/construction/">Chris-Tel Construction</a></h3>
         <a class="action" href="/work/construction/" aria-label="Read the Chris-Tel case study">Read case study →</a>
       </div>
-      <p>I combined three directors’ project pipelines into a shared forecasting dashboard. I also connected Claude to our internal systems so employees can search company records using their existing permissions.</p>
+      <p>I designed and launched our internal operations platform on Azure in under three months. I also brought three project pipelines into a shared forecast and built a connector that lets staff use Claude with the company records they’re authorized to see.</p>
+    </article>
+
+    <article class="entry" id="coverage">
+      <div class="heading">
+        <h3><a href="https://pcm.zldagroup.com/app/">Provider Coverage Calculator</a></h3>
+        <a class="action" href="https://pcm.zldagroup.com/app/">Try the calculator ↗</a>
+      </div>
+      <p>I replaced a physician group’s multi-tab spreadsheet with a tool for comparing staffing and reimbursement scenarios. In the public demo, you can adjust patient volume, provider pay and overhead to see how those assumptions change the break-even point.</p>
     </article>
 
     <article class="entry" id="portal">
@@ -86,37 +103,51 @@ const essays = [
         <h3><a href="/work/project-portal/">Product Development Portal</a></h3>
         <a class="action" href="/work/project-portal/" aria-label="Read the hardware portal case study">Read case study →</a>
       </div>
-      <p>The team at The Usual Suspects Garage uses this portal to see which circuit board is installed in each vehicle. Each revision includes a record of what changed, why and how much it cost.</p>
+      <p>At The Usual Suspects Garage, a question about a circuit board could send the team searching through spreadsheets, design files and messages. I built a private portal that connects each vehicle to its hardware revisions, supplier costs and engineering decisions.</p>
     </article>
 
-    <article class="entry">
-      <div class="heading">
-        <h3><a href="https://opsadvisor.netlify.app/">OpsAdvisor</a></h3>
-        <a class="action" href="https://opsadvisor.netlify.app/">Try the prototype ↗</a>
+    <article class="entry bakery" id="bakery">
+      <div>
+        <h3><a href="https://mariescaribbeanbakery.com/">Marie’s Caribbean Bakery</a></h3>
+        <p>Customers can choose a cake size and flavor, add a message and arrange pickup from their phone. I built the ordering system so staff can manage online, phone and walk-in orders together without exceeding the bakery’s daily capacity.</p>
+        <a class="action" href="https://mariescaribbeanbakery.com/order.html">Explore the cake builder ↗</a>
       </div>
-      <p>I developed OpsAdvisor for an Anthropic hackathon. The prototype uses AI to investigate delays in a workflow and suggest changes a team can test.</p>
-      <Screenshot screen="baseline" />
+      <Screenshot screen="bakery" />
+    </article>
+    <article class="entry" id="nba">
+      <h3><a href="https://nbatmz.netlify.app/">NBA Trade Machine</a></h3>
+      <p>I translated the NBA’s trade rules into a simulator for deals involving up to seven teams. When a trade fails a salary check, the simulator shows the shortfall, cites the rule and tests possible fixes.</p>
+      <div class="resources">
+        <a href="https://nbatmz.netlify.app/trade/pa974oWnxs">Explore a Boston–Dallas trade</a>
+        <a href="https://nbatmz.netlify.app/">Build a trade</a>
+        <a href="https://github.com/tanis226-hue/nba-trade-machine">View source ↗</a>
+      </div>
     </article>
   </section>
 
   <section class="group" id="projects">
     <h2>Open source</h2>
+    <article class="entry" id="opsadvisor">
+      <h3><a href="https://opsadvisor.netlify.app/">OpsAdvisor</a></h3>
+      <p>I built OpsAdvisor for an Anthropic hackathon to explore how AI could support a Lean Six Sigma review. The interactive demo uses 120 sample leads to show where a sales team loses potential customers between first contact and booking a meeting.</p>
+      <div class="resources">
+        <a href="https://opsadvisor.netlify.app/">Explore the sample report</a>
+        <a href="https://github.com/tanis226-hue/operator-agent">Source code ↗</a>
+        <a href="https://github.com/tanis226-hue/operator-agent/blob/main/LICENSE">MIT license ↗</a>
+      </div>
+      <Screenshot screen="baseline" />
+    </article>
+
     <article class="entry" id="teaching">
-      <h3>Business math teaching tools</h3>
-      <p>I teach Business Mathematics at Florida SouthWestern State College. I built two tools so my students can compare retirement projections anonymously on a shared dashboard and explore how housing costs affect the decision to rent or buy.</p>
+      <h3>Time value of money tools</h3>
+      <p>I teach Business Mathematics at Florida SouthWestern State College. In class, students scan a QR code to share retirement projections anonymously. We compare the results on a live dashboard and discuss which assumptions made the biggest difference.</p>
+      <p>A second tool lets students change housing costs and see when buying becomes less expensive than renting. Instructors can adapt both tools for their own classes.</p>
       <div class="resources">
         <a href="https://tvm-tools.netlify.app/retirement">Retirement calculator</a>
         <a href="https://tvm-tools.netlify.app/rentbuy">Rent vs. buy</a>
+        <a href="https://tvm-tools.netlify.app/instructor">Start a class</a>
         <a href="https://github.com/tanis226-hue/tvm-teaching-tools">Source code ↗</a>
-      </div>
-    </article>
-    <article class="entry">
-      <h3>NBA Trade Machine</h3>
-      <p>I built a simulator that checks proposed trades against the NBA’s collective bargaining agreement. If a team takes on too much salary, the simulator shows the amount over the limit, cites the relevant rule and tests possible adjustments.</p>
-      <div class="resources">
-        <a href="https://nbatmz.netlify.app/trade/pa974oWnxs">View a sample Boston–Dallas trade</a>
-        <a href="https://nbatmz.netlify.app/">Trade builder</a>
-        <a href="https://github.com/tanis226-hue/nba-trade-machine">Source code ↗</a>
+        <a href="https://github.com/tanis226-hue/tvm-teaching-tools/blob/main/LICENSE">MIT license ↗</a>
       </div>
     </article>
   </section>
@@ -127,7 +158,7 @@ const essays = [
       <p>My background is in operations, from hospital administration to equipment maintenance in the U.S. Navy Reserve.</p>
       <p>At Studio+, an architecture and design firm, I managed finances for more than 150 active projects. A billing audit I introduced across the firm’s six offices reduced missed billings by 80%.</p>
       <p>I later worked with a physician group to replace about 20 spreadsheets with one system for staffing, credentialing and compliance. I led the rollout and trained the ten administrators who supported more than 80 physicians.</p>
-      <p>I also co-founded <a href="https://zldagroup.com/">ZLDA Group</a>, where I build software for small businesses. For <a href="https://mariescaribbeanbakery.com/">Marie’s Caribbean Bakery</a>, I designed an ordering system that gives staff a single pickup schedule for online, phone and in-store orders.</p>
+      <p>I also co-founded <a href="https://zldagroup.com/">ZLDA Group</a>, where I work directly with small business owners to understand their day-to-day operations, design software and support their teams after launch.</p>
       <a class="action" href="/David-Tanis-Resume.pdf">View my résumé (PDF) ↗</a>
     </div>
   </section>

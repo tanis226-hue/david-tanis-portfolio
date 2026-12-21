@@ -1,5 +1,11 @@
 ---
 const screens = {
+  bakery: {
+    file: 'bakery-cake-builder.png',
+    width: 688, height: 900,
+    alt: 'Cake builder with size, flavor and custom message options. The customer has selected chocolate.',
+    caption: 'Cake customization'
+  },
   principal: {
     file: 'iep-principal.jpg',
     width: 2400, height: 1425,
@@ -22,7 +28,7 @@ const screens = {
     file: 'ops-baseline.jpg',
     width: 2400, height: 1425,
     alt: 'OpsAdvisor sample report showing 120 leads, a 9.6-hour median response and a four-hour target.',
-    caption: 'In this example, the median response time for new leads was 9.6 hours, more than twice the four-hour target.'
+    caption: 'In this earlier sample report, the median response time was 9.6 hours, more than twice the four-hour target.'
   }
 };
 interface Props { screen: keyof typeof screens }
@@ -33,7 +39,7 @@ const src = '/screens/' + file;
 <a class="capture" href={src}>
   <figure>
     <div class:list={['capture-link', screen]}>
-      <img src={src} width={width} height={height} alt={alt} loading={screen === 'principal' ? 'eager' : 'lazy'} />
+      <img src={src} width={width} height={height} alt={alt} loading={screen === 'review' ? 'lazy' : 'eager'} fetchpriority="low" />
     </div>
     <figcaption>
       <span>{caption}</span>
