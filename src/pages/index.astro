@@ -27,13 +27,40 @@ const essays = [
 ];
 ---
 <Layout
-  title="David Tanis · AI & Enterprise Solutions Architect"
+  title="David Tanis, MBA · AI & Enterprise Solutions Architect"
   description="David Tanis is a solutions architect, co-founder and educator whose work spans business strategy, applied AI, analytics and enterprise architecture."
 >
   <div class="intro">
     <h1>Shaping technology strategy and building enterprise systems.</h1>
     <p>I learned to build software because I wanted to see my recommendations through. I enjoy working with business leaders to decide where technology is worth the investment, then designing the systems their teams will use. That’s taken me from modeling staffing needs for a physician group to helping teachers draft learning goals with AI.</p>
   </div>
+
+  <section class="group" id="education">
+    <h2>Education</h2>
+    <h3 class="school-name">Florida Gulf Coast University</h3>
+    <p class="school-location">Fort Myers, Florida</p>
+    <ul class="credentials">
+      {education.map(({degree, detail, date, expected}) => (
+        <li>
+          <div>{degree}{detail && <small>{detail}</small>}</div>
+          <span class:list={{expected}}>{expected && 'Expected '}{date}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="group" id="certifications">
+    <h2>Certifications</h2>
+    <ul class="credentials">
+      {certifications.map(([title, issuer, year]) => (
+        <li>
+          <div>{title}<small>{issuer}</small></div>
+          <span>{year}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="commission">My Florida notary public commission is valid through September 2027.</p>
+  </section>
 
   <section id="work" class="group">
     <h2>Selected work</h2>
@@ -103,33 +130,6 @@ const essays = [
       <p>I also co-founded <a href="https://zldagroup.com/">ZLDA Group</a>, where I build software for small businesses. For <a href="https://mariescaribbeanbakery.com/">Marie’s Caribbean Bakery</a>, I designed an ordering system that gives staff a single pickup schedule for online, phone and in-store orders.</p>
       <a class="action" href="/David-Tanis-Resume.pdf">View my résumé (PDF) ↗</a>
     </div>
-  </section>
-
-  <section class="group" id="education">
-    <h2>Education</h2>
-    <h3 class="school-name">Florida Gulf Coast University</h3>
-    <p class="school-location">Fort Myers, Florida</p>
-    <ul class="credentials">
-      {education.map(({degree, detail, date, expected}) => (
-        <li>
-          <div>{degree}{detail && <small>{detail}</small>}</div>
-          <span class:list={{expected}}>{expected && 'Expected '}{date}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="group" id="certifications">
-    <h2>Certifications</h2>
-    <ul class="credentials">
-      {certifications.map(([title, issuer, year]) => (
-        <li>
-          <div>{title}<small>{issuer}</small></div>
-          <span>{year}</span>
-        </li>
-      ))}
-    </ul>
-    <p class="commission">My Florida notary public commission is valid through September 2027.</p>
   </section>
 
   <section class="group" id="writing">
