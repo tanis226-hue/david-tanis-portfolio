@@ -55,19 +55,20 @@ img { display: block; max-width: 100%; height: auto }
 .profile-actions { margin-top: 1.65rem }
 .button { display: inline-flex; align-items: center; gap: .7rem; background: var(--ink); color: white; padding: .58rem 1rem; border-radius: 7px }
 .button:hover { text-decoration: none; background: var(--accent); color: white }
-.profile nav { position: relative; display: grid; grid-auto-rows: 1fr; margin: 2.8rem 0 2.4rem; border-left: 1px solid var(--line) }
-.profile nav a { padding: .46rem 1.1rem; width: fit-content; margin-left: -1px; border-left: 2px solid transparent }
+.profile nav { position: relative; display: grid; grid-auto-rows: 1fr; margin: 2.1rem 0 1.7rem; border-left: 1px solid var(--line) }
+.profile nav a { padding: .34rem 1.1rem; width: fit-content; margin-left: -1px; border-left: 2px solid transparent }
 .profile nav a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 640 }
 .profile nav a:hover { text-decoration: none; color: var(--accent) }
 .socials a, .footer-links a { text-decoration: underline; text-decoration-color: var(--line) }
 .socials a:hover, .footer-links a:hover { text-decoration-color: currentColor }
-@media (min-width: 48.01rem) and (max-height: 810px) {
+@media (min-width: 48.01rem) and (max-height: 840px) {
   .profile { top: 1.4rem }
   .portrait { width: clamp(10rem, 28vh, 14rem); margin-bottom: .95rem }
-  .profile nav { margin: 1.45rem 0 }
+  .profile nav { margin: 1.2rem 0 }
+  .profile nav a { padding-block: .23rem }
   .profile-actions { margin-top: 1.2rem }
 }
-@media (max-height: 655px) { .profile { position: static } }
+@media (max-height: 700px) { .profile { position: static } }
 h1, .story h2, footer h2 { font-family: var(--display); font-weight: normal; text-wrap: balance }
 h1 { font-size: clamp(2.75rem, 4.4vw, 3.65rem); line-height: 1.08; letter-spacing: -.042em }
 p { color: var(--body); letter-spacing: -.009em; text-wrap: pretty }
@@ -116,6 +117,17 @@ html:has(dialog[open]) { overflow: hidden }
 .viewport.zoomed img { max-width: none; max-height: none; width: max(150%, 75rem); cursor: zoom-out }
 .background { padding: 1.4rem 0 0 }
 .background p+p, .story p+p { margin-top: 1em }
+.school-name { margin-top: 1.5rem; font-size: 1.35rem; letter-spacing: -.03em }
+.school-location, .commission { margin-top: .25rem; color: var(--quiet); font-size: .925rem }
+.credentials { margin: .4rem 0 0; padding: 0; list-style: none }
+.credentials li { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; align-items: baseline; padding: 1.05rem 0; line-height: 1.45 }
+.credentials li + li, .commission { border-top: 1px solid var(--line) }
+.credentials li div { font-weight: 570; letter-spacing: -.015em; text-wrap: pretty }
+.credentials small, .credentials span { font-size: .9rem; color: var(--quiet); font-weight: 400; letter-spacing: normal }
+.credentials small { display: block; margin-top: .23rem }
+.credentials span { font-variant-numeric: tabular-nums }
+.credentials .expected { color: var(--accent) }
+.commission { padding-top: 1rem; margin: 0 }
 .background .action, .story .action { display: inline-block; margin-top: 1.3rem }
 .essays { list-style: none; padding: 0 }
 .essays li+li { border-top: 1px solid var(--line) }
@@ -173,12 +185,19 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
   .resources { row-gap: .9rem }
   footer { margin-top: 2.7rem }
 }
+@media (max-width: 37rem) {
+  .profile nav { display: grid; grid-template-columns: repeat(3, auto); font-size: .84rem; row-gap: 0 }
+  .profile nav a, .profile nav a[aria-current] { padding-block: .58rem }
+}
+@media (max-width: 37rem), (min-width: 48.01rem) and (max-width: 56rem) {
+  #education .credentials li { grid-template-columns: 1fr }
+  .credentials li { column-gap: .75rem }
+}
 @media (max-width: 25rem) {
-  .profile nav { font-size: .762rem }
   .name { font-size: 1.85rem }
 }
 @media (max-width: 22rem) {
-  .profile nav { display: grid; grid-template-columns: 1fr 1fr; font-size: .87rem }
+  .profile nav { font-size: .78rem }
 }
 
 /* Animate the existing navigation rule as the active section changes. */
@@ -188,7 +207,7 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
     position: absolute;
     inset: 0 auto auto -1px;
     width: 2px;
-    height: 25%;
+    height: calc(100% / var(--section-count));
     background: var(--accent);
     transform: translateY(calc(var(--section-index, 0) * 100%));
   }
