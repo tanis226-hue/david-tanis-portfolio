@@ -1,22 +1,46 @@
 ---
 const screens = {
   coverage: {
-    file: 'coverage.jpg',
-    width: 2400, height: 1425,
-    alt: 'The calculator uses annual consultations and the share of daytime shifts to estimate volume by shift.',
-    caption: 'Sample staffing assumptions and the resulting workload per shift.'
+    file: 'coverage-model.png',
+    width: 1440, height: 1636,
+    alt: 'Sliders for consultations, fees, pay and shifts update a chart comparing revenue with operating costs.',
+    caption: 'In this example, 1,107 consultations a year cover the cost of staffing.'
   },
   trade: {
-    file: 'trade-builder.jpg',
-    width: 1920, height: 1200,
-    alt: 'NBA Trade Machine with a salary cap year selector and a choice of 30 teams for a proposed deal.',
-    caption: 'Choosing teams and a salary cap year in an earlier version of the trade builder.'
+    file: 'trade-review.png',
+    width: 1100, height: 840,
+    alt: 'A proposed swap of Naji Marshall and Payton Pritchard passes the simulator’s checks for the supplied assumptions.',
+    caption: 'In this simulation, Boston takes on $1.7 million in salary and Dallas sheds the same amount.'
+  },
+  cluster: {
+    file: 'cluster-interactive.png',
+    width: 1440, height: 780,
+    alt: 'Interactive digital instrument cluster for a BMW E30 with controls for needle movement and lighting.',
+    caption: 'Drivers can test the gauges in daylight and at night before ordering.'
+  },
+  garage: {
+    file: 'garage-shop.jpg',
+    width: 1440, height: 844,
+    alt: 'The garage homepage features a classic BMW and separate links for services, parts and visit requests.',
+    caption: 'Customers can buy a part directly or request a visit to discuss a repair.'
+  },
+  visit: {
+    file: 'garage-visit.jpg',
+    width: 390, height: 820,
+    alt: 'The visit request form asks about the vehicle and the work needed. The garage follows up to schedule a time.',
+    caption: 'Visit request'
   },
   bakery: {
-    file: 'bakery-cake-builder.png',
-    width: 688, height: 900,
-    alt: 'Cake builder with size, flavor and custom message options. The customer has selected chocolate.',
-    caption: 'Cake customization'
+    file: 'bakery-order.png',
+    width: 390, height: 844,
+    alt: 'Marie’s mobile order form shows pickup days, quantity discounts, a custom quote option and cake flavors.',
+    caption: 'Cake selection'
+  },
+  studio: {
+    file: 'studio-schedule.jpg',
+    width: 390, height: 900,
+    alt: 'The KT Style Studio booking preview shows sample availability for a three-hour appointment and the selected service price.',
+    caption: 'Booking preview'
   },
   principal: {
     file: 'iep-principal.jpg',
@@ -36,11 +60,17 @@ const screens = {
     alt: 'An editable AI draft with parent and student previews, followed by the teacher’s Approve Goal button.',
     caption: 'The teacher can preview both versions before approving the goal.'
   },
-  baseline: {
-    file: 'ops-baseline.jpg',
-    width: 2400, height: 1425,
-    alt: 'OpsAdvisor sample report showing 120 leads, a 9.6-hour median response and a four-hour target.',
-    caption: 'In this earlier sample report, the median response time was 9.6 hours, more than twice the four-hour target.'
+  leads: {
+    file: 'opsadvisor-leads.png',
+    width: 1330, height: 816,
+    alt: 'An interactive flow chart groups leads by outcome and lets the reader filter by time to first response.',
+    caption: 'Of 120 sample leads, 53 booked meetings, 31 stalled and 36 were lost.'
+  },
+  classroom: {
+    file: 'classroom-demo.png',
+    width: 1440, height: 950,
+    alt: 'Classroom charts compare income goals and monthly savings across retirement ages.',
+    caption: 'The class can compare savings needs across 24 fictional retirement plans.'
   }
 };
 interface Props { screen: keyof typeof screens }
@@ -51,7 +81,7 @@ const src = '/screens/' + file;
 <a class="capture" href={src}>
   <figure>
     <div class:list={['capture-link', screen]}>
-      <img src={src} width={width} height={height} alt={alt} loading={screen === 'plan' ? 'eager' : 'lazy'} fetchpriority="low" />
+      <img src={src} width={width} height={height} alt={alt} loading={screen === 'plan' || screen === 'visit' ? 'eager' : 'lazy'} />
     </div>
     <figcaption>
       <span>{caption}</span>

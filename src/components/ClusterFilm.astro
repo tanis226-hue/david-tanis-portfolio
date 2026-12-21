@@ -1,14 +1,15 @@
-<figure class="prototype">
+<div class="prototype">
   <a class="play" href="/screens/prototype-film.mp4" aria-haspopup="dialog">
-    <img src="/screens/e30-workbench.jpg" width="1899" height="1068"
-      alt="The illuminated BMW E30 prototype on the workshop bench." />
+    <span class="still">
+      <img src="/screens/e30-workbench.jpg" width="1899" height="1068" loading="lazy" alt="" />
+      <svg aria-hidden="true" width="12" height="13" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14Z"/></svg>
+    </span>
     <span>
-      <svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14Z"/></svg>
-      Watch the prototype · 0:49
+      Watch the prototype <span class="duration">0:49</span>
+      <small>Bench test by Usual Suspects Garage</small>
     </span>
   </a>
-  <figcaption>BMW E30 bench test. Photo and footage courtesy of Usual Suspects Garage.</figcaption>
-</figure>
+</div>
 <dialog class="viewer film" aria-label="BMW E30 prototype demonstration">
   <div class="viewer-bar">
     <span>BMW E30 bench test</span>
@@ -37,23 +38,26 @@
 </script>
 
 <style>
-  .prototype { margin: 1.4rem 0 0 }
-  .play { display: block; position: relative; overflow: hidden; border-radius: .7rem }
-  .play span {
-    position: absolute;
-    left: 4%; bottom: 7%;
-    display: flex;
+  .prototype { margin-top: 1.25rem }
+  .play {
+    display: grid;
+    grid-template-columns: clamp(5.5rem, 12vw, 8.5rem) 1fr;
+    column-gap: 1rem;
     align-items: center;
-    gap: .65rem;
-    padding: .68rem 1rem;
-    color: white;
-    font-weight: 600;
-    font-size: clamp(.8rem, 2vw, .94rem);
-    background: #12141bee;
-    border: 1px solid #ffffff66;
-    border-radius: 2rem;
+    color: var(--accent);
+    font-weight: 580;
+    font-size: .95rem;
+    line-height: 1.4;
   }
-  .play:is(:hover,:focus-visible) span { background: var(--accent) }
+  .duration, small { font-size: .8rem; font-weight: 440; color: var(--quiet) }
+  .duration { margin-left: .3em }
+  small { display: block; margin-top: .3rem }
+  .still { display: grid; place-items: center }
+  .still img, .still svg { grid-area: 1 / 1 }
+  .still img { border-radius: .5rem }
+  .still svg { box-sizing: content-box; padding: .65rem; background: #12141be8; color: white; border-radius: 50% }
+  .play:is(:hover,:focus-visible) svg { background: var(--accent) }
+  @media (max-width: 28rem) { .play { font-size: .86rem; column-gap: .75rem } }
   .film.viewer { width: min(92vw, max(19rem, 42dvh)) }
   video { display: block; width: 100%; aspect-ratio: 9/16; max-height: min(75dvh, 96dvh - 6.5rem); background: #000 }
   .film .viewer-bar { display: flex; flex-wrap: nowrap }
@@ -65,6 +69,6 @@
     video { max-height: calc(96dvh - 5rem) }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .play span { transition: background .2s }
+    .play svg { transition: background .2s }
   }
 </style>
