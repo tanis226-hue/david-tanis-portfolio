@@ -5,17 +5,19 @@ interface Props {
   heading: string;
   summary: string;
   role: string;
+  period?: string;
   facts: [[string, string], [string, string]];
   next: string;
   nextName: string;
 }
-const {name, heading, summary, role, facts, next, nextName} = Astro.props;
+const {name, heading, summary, role, period, facts, next, nextName} = Astro.props;
+const secondary = ['iepOS', 'Customer orders and bookings'].includes(name);
 ---
 <Layout title={name + ' · David Tanis, MBA'} description={summary}>
   <article class="story">
-    <a class="back" href="/#work">← Selected work</a>
+    <a class="back" href={secondary ? '/#more' : '/#work'}>← {secondary ? 'More projects' : 'Selected work'}</a>
     <div class="opening">
-      <p class="byline">{name}</p>
+      <p class="byline">{name}{period && <span>{period}</span>}</p>
       <h1>{heading}</h1>
       <p class="lead">{summary}</p>
       <dl class="facts" aria-label="Project overview">
@@ -25,13 +27,15 @@ const {name, heading, summary, role, facts, next, nextName} = Astro.props;
     </div>
     <slot />
     <nav class="next" aria-label="Case studies">
-      <a href="/#work">All work</a>
+      <a href="/#work">Selected work</a>
       <a href={'/work/' + next + '/'}>{nextName} →</a>
     </nav>
   </article>
 </Layout>
 
 <style>
+  .byline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem }
+  .byline span { color: var(--quiet); font-size: .88rem; font-weight: 470 }
   .facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

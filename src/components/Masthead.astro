@@ -1,14 +1,15 @@
 ---
 const home = Astro.url.pathname === '/';
 const sections = [
-  ['education', 'Education'],
-  ['certifications', 'Certifications'],
+  ['top', 'Overview'],
   ['work', 'Selected work'],
-  ['projects', 'Open source'],
   ['experience', 'Experience'],
+  ['more', 'More projects'],
+  ['projects', 'Open source'],
   ['writing', 'Writing']
 ];
-const initialSection = home ? 0 : sections.findIndex(([id]) => id === 'work');
+const section = /^\/work\/(iepos|customer-systems)\/?$/.test(Astro.url.pathname) ? 'more' : 'work';
+const initialSection = home ? 0 : sections.findIndex(([id]) => id === section);
 ---
 <header class:list={['profile', {'story-profile': !home}]}>
   <a class="identity" href={home ? '#top' : '/'}>
@@ -53,7 +54,8 @@ const initialSection = home ? 0 : sections.findIndex(([id]) => id === 'work');
         if (el!.getBoundingClientRect().top < window.innerHeight * .32) current = i;
       });
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = targets.length - 1;
+        const target = targets.findIndex(el => '#' + el!.id === window.location.hash && el!.getBoundingClientRect().top >= 0);
+        current = target === -1 ? targets.length - 1 : target;
       }
       if (active === current) return;
       links[active]?.removeAttribute('aria-current');
@@ -64,5 +66,7 @@ const initialSection = home ? 0 : sections.findIndex(([id]) => id === 'work');
     update();
     window.addEventListener('scroll', update, {passive: true});
     window.addEventListener('resize', update);
+    window.addEventListener('hashchange', update);
+    new ResizeObserver(update).observe(document.querySelector('main')!);
   }
 </script>

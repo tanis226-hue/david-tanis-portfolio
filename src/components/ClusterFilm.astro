@@ -1,12 +1,12 @@
 <div class="prototype">
   <a class="play" href="/screens/prototype-film.mp4" aria-haspopup="dialog">
     <span class="still">
-      <img src="/screens/e30-workbench.jpg" width="1899" height="1068" loading="lazy" alt="" />
-      <svg aria-hidden="true" width="12" height="13" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14Z"/></svg>
+      <img src="/screens/e30-workbench.jpg" width="1899" height="1068" alt="Four illuminated digital gauges in the original BMW E30 housing on a workbench." />
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14Z"/></svg>
     </span>
-    <span>
-      Watch the prototype <span class="duration">0:49</span>
-      <small>Bench test by Usual Suspects Garage</small>
+    <span class="description">
+      <span>Watch the prototype <span class="duration">0:49</span></span>
+      <small>Bench test by The Usual Suspects Garage</small>
     </span>
   </a>
 </div>
@@ -38,24 +38,22 @@
 </script>
 
 <style>
-  .prototype { margin-top: 1.25rem }
+  .prototype { margin-top: .55rem }
   .play {
-    display: grid;
-    grid-template-columns: clamp(5.5rem, 12vw, 8.5rem) 1fr;
-    column-gap: 1rem;
-    align-items: center;
+    display: block;
     color: var(--accent);
     font-weight: 580;
-    font-size: .95rem;
+    font-size: .92rem;
     line-height: 1.4;
   }
-  .duration, small { font-size: .8rem; font-weight: 440; color: var(--quiet) }
+  .description { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .32rem 1rem; margin-top: .7rem }
+  .duration, small { font-size: .82rem; font-weight: 440; color: var(--quiet) }
   .duration { margin-left: .3em }
   small { display: block; margin-top: .3rem }
-  .still { display: grid; place-items: center }
+  .still { display: grid; place-items: end start }
   .still img, .still svg { grid-area: 1 / 1 }
   .still img { border-radius: .5rem }
-  .still svg { box-sizing: content-box; padding: .65rem; background: #12141be8; color: white; border-radius: 50% }
+  .still svg { box-sizing: content-box; margin: clamp(.8rem,2vw,1.35rem); padding: 1rem .95rem 1rem 1.17rem; background: #12141be8; color: white; border-radius: 50%; border: 1px solid #ffffff80 }
   .play:is(:hover,:focus-visible) svg { background: var(--accent) }
   @media (max-width: 28rem) { .play { font-size: .86rem; column-gap: .75rem } }
   .film.viewer { width: min(92vw, max(19rem, 42dvh)) }

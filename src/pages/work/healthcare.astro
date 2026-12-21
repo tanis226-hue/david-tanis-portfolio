@@ -1,24 +1,39 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import Screenshot from '../../components/Screenshot.astro';
 ---
 <CaseStudy
   name="Physician group operations"
+  period="February – May 2026"
   heading="One shared record for a team supporting 80+ physicians"
-  summary="Staffing, credentialing and compliance information lived in roughly 20 spreadsheets. Two administrators could update separate copies and each believe theirs was current. I led the move to a shared system."
-  role="AI & Process Automation Lead"
-  facts={[['Discovery', 'Three departments'], ['Rollout', 'All ten administrators trained']]}
-  next="billing-audit" nextName="Studio+ billing audit"
+  summary="Two administrators could update different copies of a staffing spreadsheet and both believe theirs was current. As the group’s first AI and process automation lead, I worked with three departments to replace roughly 20 spreadsheets with a shared system on Microsoft Azure."
+  role="AI & Process Automation Lead, contract"
+  facts={[['Scope', 'Staffing, credentialing and compliance'], ['Rollout', 'All ten administrators trained']]}
+  next="billing-audit" nextName="Studio+"
 >
-  <h2>Deciding what belonged in one place</h2>
-  <p>I joined as the group’s first dedicated AI and process automation lead. There was no existing administrative platform to build on. I worked with three departments to understand which records they shared, who could update them and where an approval was necessary.</p>
-  <p>I turned those conversations into requirements and acceptance criteria. That gave the team a way to test each phase against the work people actually did.</p>
+  <h2>Deciding who can change a record</h2>
+  <p>Before automating anything, I asked the teams to walk me through how they shared records, where approvals were required and who needed to see each change. We turned those answers into criteria the administrators could use to test the system.</p>
+  <p>Now each person works from the same record with access based on their role. When an enrollment changes status, the system adds a dated note and checks which documents are still missing. Staff can follow the history without comparing spreadsheet copies.</p>
 
-  <h2>One record, different responsibilities</h2>
-  <p>I designed and delivered the platform on Microsoft Azure. Staff could work from the same record while their roles determined what they could see and change. I added approval steps and a history of changes so the team could trace a decision back to the person who made it.</p>
-  <p>I led testing, rollout and training for all ten administrators. Moving the work into one system removed the version conflicts that came from maintaining separate copies.</p>
+  <h2>When a reminder becomes an escalation</h2>
+  <p>A certification due in three months calls for a different response from one due on Friday. I used a simple rule based on the expiration date. Staff can run a 90-day check, and the system limits how often it repeats a notice.</p>
+  <table class="review-table">
+    <caption>Certification renewal reminders</caption>
+    <thead><tr><th scope="col">Time to expiration</th><th scope="col">Earliest repeat notice</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">61–90 days</th><td>After 14 days</td></tr>
+      <tr><th scope="row">31–60 days</th><td>After 7 days</td></tr>
+      <tr><th scope="row">8–30 days</th><td>After 3 days</td></tr>
+      <tr><th scope="row">Final week</th><td>After 1 day, with leadership included</td></tr>
+    </tbody>
+  </table>
+  <p>Part of my job was advising leadership on where AI could help. For renewals, the date tells us exactly when to act. A fixed rule also gave the ten administrators I trained a clear way to check that a notice went out at the right time.</p>
 
-  <h2>A separate decision for leadership</h2>
-  <p>Leadership needed to know how many consultations would cover the cost of staffing day and night shifts. I replaced their multi-tab Excel model with a calculator that lets them vary patient volume, provider pay and reimbursement together.</p>
-  <p>The public calculator uses sample assumptions. The group’s administrative records stay private.</p>
-  <a class="action" href="https://pcm.zldagroup.com/#demo">Try the coverage model ↗</a>
+  <div id="coverage">
+    <h2>What would it cost to cover a shift?</h2>
+    <p>Leadership also needed to know how many consultations would cover the cost of staffing day and night shifts. I replaced a multi-tab workbook with a calculator that shows how changes in volume, reimbursement and physician pay affect both the hospital’s cost and the group’s margin.</p>
+    <Screenshot screen="coverage" />
+    <p>The public model uses sample assumptions. Change the pay rate or volume to see where the break-even point moves.</p>
+    <a class="action" href="https://pcm.zldagroup.com/#demo">Try the coverage model ↗</a>
+  </div>
 </CaseStudy>

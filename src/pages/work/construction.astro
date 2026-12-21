@@ -1,24 +1,64 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import Architecture from '../../components/Architecture.astro';
 ---
 <CaseStudy
   name="Chris-Tel Construction"
-  heading="From three project pipelines to one forecast"
-  summary="Three directors tracked potential projects separately. Leadership could see the latest forecast, but couldn’t easily tell what had changed since the last review. I combined the pipelines and added a history of each forecast."
+  period="September 2026 – Present"
+  heading="Setting technology strategy for a regional contractor"
+  summary="I joined Chris-Tel to manage HubSpot and reporting for business development. One of my first decisions was which work we could handle in-house. I went on to write the company’s technology strategy and lead the rollout of its internal platform on Microsoft Azure."
   role="Business Analytics Specialist"
-  facts={[['Platform launch', 'Under three months'], ['Rollout', 'Company-wide, in stages']]}
-  next="healthcare" nextName="Physician operations"
+  facts={[['Scope', 'Strategy, architecture and delivery'], ['Production launch', 'Under three months']]}
+  next="not-so-classic-cluster" nextName="Not So Classic Cluster"
 >
-  <h2>Where to invest</h2>
-  <p>I worked with executives, marketing and business development to set priorities for a phased technology plan. For each build-or-buy decision, I compared licensing and implementation costs with the cost of developing, maintaining and supporting our own software.</p>
-  <p>Across the technology budget, that analysis identified <strong>more than $78,000 in projected first-year savings</strong>.</p>
+  <h2 id="investment">What we could do in-house</h2>
+  <p>An outside firm had proposed configuring HubSpot for us. I compared its proposal line by line with what our business development team needed. We took on the implementation ourselves, avoided the consulting fees and covered work the proposal had left out.</p>
+  <p>I used the same approach across the technology budget. For each option, I weighed licensing and implementation against the cost of developing and supporting it internally. The broader review identified <strong>over $78,000 in projected first-year savings</strong>.</p>
 
-  <h2>From lead to proposal</h2>
-  <p>I built dashboards that let leadership compare forecasts over time and review wins and losses. As the HubSpot administrator, I flag duplicate opportunities and inconsistent records that could distort those figures.</p>
-  <p>The business development team also gets a weekly digest of leads from land sales and county development filings. When the team decides to pursue a project, a qualifications library I built generates staff résumés and project sheets for the proposal.</p>
+  <h2>Designing the dashboard around the meeting</h2>
+  <p>The monthly executive meeting gave me the outline for the dashboard. Three directors tracked their own project pipelines. Leaders needed to see them together, then drill into an individual pipeline without losing their place.</p>
+  <p>I organized the HubSpot dashboards around the questions leadership asks, from which jobs we’re pursuing to where we win and lose. In the internal platform, executives can switch between the total value and a forecast weighted by the likelihood of winning. A daily snapshot lets them explain what changed since the last review.</p>
 
-  <h2>How I managed the rollout</h2>
-  <p>I designed the internal operations platform and put it into production on Microsoft Azure in under three months. We piloted it with live data, then opened access to all employees in stages. I manage automated testing, staged releases and rollback. I can keep a new module switched off until its department is ready.</p>
-  <h2>Giving staff access through Claude</h2>
-  <p>I built a connector that checks every request against the employee’s existing permissions. It logs each call and waits for confirmation before changing a record. I also train staff on the AI tools we’ve approved for company work.</p>
+  <h2>Deciding what comes next</h2>
+  <p>I worked with executives on priorities and wrote a four-phase plan. Marketing and business development came first. The roadmap then moves to field operations and client reporting, followed by finance and selected HR workflows. The last phase focuses on improving the experience and making releases easier to manage.</p>
+  <p>Testing and recovery mattered from the first release. I kept later features switched off until the people responsible for each workflow were ready to use them.</p>
+
+  <Architecture title="How the platform works" paths={[
+    {
+      label: 'Forecast history',
+      steps: [
+        ['HubSpot', 'Staff update each opportunity in the CRM.'],
+        ['Azure platform', 'A nightly import preserves a dated copy of the pipeline.'],
+        ['Executive review', 'Leaders compare two dates and inspect the underlying records.']
+      ],
+      check: 'A rehearsal caught an older import overwriting current deal details. I gave HubSpot priority for those fields. Running the imports in either order then produced the same values.'
+    },
+    {
+      label: 'AI permissions',
+      steps: [
+        ['Employee', 'A signed-in employee asks Claude a question.'],
+        ['Access check', 'The connector applies the employee’s permissions to the request.'],
+        ['Records and history', 'Only permitted records return to Claude. The platform logs the request.']
+      ],
+      check: 'One test compares two requests. A person asking for a restricted record should learn no more about it than if the record didn’t exist.'
+    },
+    {
+      label: 'Release checks',
+      steps: [
+        ['Automated tests', 'Checks run against the version scheduled for release.'],
+        ['Staged access', 'A department can pilot a feature before wider rollout.'],
+        ['Recovery', 'I can switch off a feature or roll back the release.']
+      ],
+      check: 'I also tested a separate failure scenario by restoring a production backup in an isolated environment and comparing the recovered data with the source.'
+    }
+  ]} />
+
+  <h2 id="ai">Controlling AI costs and checking answers</h2>
+  <p>I trained the business development team to use Claude for opportunity intake and executive updates. For the executive assistant, I added a monthly spending limit. Administrators get a warning as usage approaches the limit, and new requests pause once the budget is spent.</p>
+  <p>To test answer quality, I designed questions around fictional records and checked the expected answers against the data. One asks for costs held in an accounting system the assistant can’t access. A believable estimate fails. The right response is to say the data is unavailable.</p>
+
+  <h2 id="rollout">What changed after launch</h2>
+  <p>We piloted the platform with live data and opened access to staff in stages. The team now prepares recurring reports from CRM records and uses a shared library to generate résumés and project sheets for proposals.</p>
+  <p>To see whether the library saves time, I chose two measures. Starting when the team opens a proposal, we can track how long it takes to download the first document and how long it takes to assemble the full set.</p>
+  <a class="action" href="https://www.zldagroup.com/insights/cost-discipline-for-ai">Read my approach to evaluating AI costs ↗</a>
 </CaseStudy>

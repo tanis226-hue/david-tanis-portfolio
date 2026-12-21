@@ -1,0 +1,130 @@
+---
+import Credential from '../components/Credential.astro';
+
+const education = [
+  {
+    title: 'MS in Data Analytics and Artificial Intelligence', date: 'May 2027', expected: true,
+    explanation: 'Graduate study in statistical analysis, forecasting and the use of AI to guide business decisions.'
+  },
+  {
+    title: 'Graduate Certificate in Artificial Intelligence and Machine Learning', date: 'May 2027', expected: true,
+    explanation: 'Four graduate courses on building predictive models and applying generative AI to business problems.'
+  },
+  {
+    title: 'MBA in Information Systems', date: 'May 2026',
+    explanation: 'An MBA focused on how companies choose, finance and manage the technology that supports their operations.'
+  },
+  {
+    title: 'BA in Integrated Studies', detail: 'Minor in Economics', date: 'May 2024',
+    explanation: 'An interdisciplinary degree with an economics minor focused on markets, incentives and tradeoffs.'
+  }
+];
+
+const certifications = [
+  {
+    title: 'Project Management Professional (PMP)', detail: 'Project Management Institute', date: '2026',
+    explanation: 'PMI’s certification for experienced project managers who lead teams and manage scope, budgets, schedules and risk.'
+  },
+  {
+    title: 'Claude: AI Fluency Framework & Foundations', detail: 'Anthropic', date: '2026',
+    explanation: 'Anthropic’s framework for deciding when to use AI, giving clear instructions, verifying results and using them responsibly.'
+  },
+  {
+    title: 'Digital Marketing Analytics Certificate', detail: 'Stukent', date: '2026',
+    explanation: 'Training in measuring which campaigns generate leads and sales, and how much each new customer costs.'
+  },
+  {
+    title: 'Certified Supply Chain Professional (CSCP)', detail: 'Association for Supply Chain Management', date: '2025',
+    explanation: 'Professional certification in managing supply chains from demand planning and sourcing through inventory and delivery.'
+  },
+  {
+    title: 'Enterprise Design Thinking Practitioner', detail: 'IBM', date: '2025',
+    explanation: 'IBM’s approach to product design uses customer research and rapid prototyping to test ideas before development.'
+  },
+  {
+    title: 'Lean Six Sigma Black Belt (LSSBB)', detail: 'Educate 360', date: '2024',
+    explanation: 'Advanced certification in leading process improvements using statistical analysis to identify and reduce errors, delays and waste.'
+  },
+  {
+    title: 'Google Project Management Certificate', detail: 'Coursera', date: '2023',
+    explanation: 'Practical training in turning project goals into milestones, assigning work and keeping teams informed of risks and delays.'
+  }
+];
+
+const degrees = [education[2], education[0], education[1], education[3]];
+const credentials = [0, 5, 3, 4, 1, 2, 6].map(index => certifications[index]);
+---
+<div class="qualifications">
+  <details id="education">
+    <summary><strong>Education</strong><span>MBA in Information Systems, FGCU</span></summary>
+    <div class="school">
+      <h3>Florida Gulf Coast University</h3>
+      <p>Fort Myers, Florida</p>
+    </div>
+    <ul class="credentials">
+      {degrees.map((item, i) => <Credential id={'degree-' + i} {...item} />)}
+    </ul>
+  </details>
+  <details id="certifications">
+    <summary><strong>Certifications</strong><span>PMP, Lean Six Sigma Black Belt, CSCP</span></summary>
+    <ul class="credentials">
+      {credentials.map((item, i) => <Credential id={'cert-' + i} {...item} />)}
+    </ul>
+    <Credential standalone id="notary" title="Florida Notary Public" date="Through September 2027"
+      explanation="Florida notaries verify signers’ identities, witness signatures and administer oaths." />
+  </details>
+</div>
+
+<script>
+  // Preserve direct links to the original education and certification sections.
+  const reveal = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const group = target.closest('details');
+    if (group && !group.open) {
+      group.open = true;
+      group.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  };
+  reveal();
+  window.addEventListener('hashchange', reveal);
+</script>
+
+<style>
+  .qualifications { margin-top: 1.85rem; border-top: 1px solid var(--line) }
+  details { border-bottom: 1px solid var(--line) }
+  summary {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 7.7rem 1fr auto;
+    gap: .25rem .75rem;
+    align-items: center;
+    font-size: .95rem;
+    line-height: 1.45;
+    letter-spacing: -.015em;
+    padding: .92rem .22rem .92rem 0;
+  }
+  summary::-webkit-details-marker { display: none }
+  summary strong { color: var(--accent); font-weight: 590 }
+  summary::after {
+    content: '';
+    width: .5rem;
+    height: .5rem;
+    border-right: 1.6px solid var(--accent);
+    border-bottom: 1.6px solid var(--accent);
+    transform: translate(-.14rem,-.12rem) rotate(45deg);
+  }
+  details[open] summary::after { transform: translate(-.14rem,.12rem) rotate(225deg) }
+  summary:is(:hover,:focus-visible) span { color: var(--accent) }
+  .school { margin: .85rem 0 .2rem }
+  .school h3 { font-size: 1.17rem; letter-spacing: -.03em }
+  .school p { font-size: .9rem; color: var(--quiet) }
+  details[open] { padding-bottom: .4rem }
+  @media (prefers-reduced-motion: no-preference) { summary::after { transition: transform .24s } }
+  @media (max-width: 36rem), (min-width: 48.01rem) and (max-width: 54rem) {
+    .qualifications { margin-top: 1.4rem }
+    summary { grid-template-columns: 1fr 1rem; font-size: .89rem; padding: .77rem 0; row-gap: .12rem }
+    summary span { grid-column: 1 }
+    summary::after { grid-area: 1 / 2 / 3 / 3; justify-self: end }
+  }
+</style>

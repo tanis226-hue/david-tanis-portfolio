@@ -1,58 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Screenshot from '../components/Screenshot.astro';
-import ClusterFilm from '../components/ClusterFilm.astro';
-import Credential from '../components/Credential.astro';
-
-const education = [
-  {
-    title: 'MS in Data Analytics and Artificial Intelligence', date: 'May 2027', expected: true,
-    explanation: 'Graduate study in statistical analysis, forecasting and the use of AI to guide business decisions.'
-  },
-  {
-    title: 'Graduate Certificate in Artificial Intelligence and Machine Learning', date: 'May 2027', expected: true,
-    explanation: 'Four graduate courses on building predictive models and applying generative AI to business problems.'
-  },
-  {
-    title: 'MBA in Information Systems', date: 'May 2026',
-    explanation: 'An MBA focused on how companies choose, finance and manage the technology that supports their operations.'
-  },
-  {
-    title: 'BA in Integrated Studies', detail: 'Minor in Economics', date: 'May 2024',
-    explanation: 'An interdisciplinary degree with an economics minor focused on markets, incentives and tradeoffs.'
-  }
-];
-
-const certifications = [
-  {
-    title: 'Project Management Professional (PMP)', detail: 'Project Management Institute', date: '2026',
-    explanation: 'PMI’s certification for experienced project managers who lead teams and manage scope, budgets, schedules and risk.'
-  },
-  {
-    title: 'Claude: AI Fluency Framework & Foundations', detail: 'Anthropic', date: '2026',
-    explanation: 'Anthropic’s framework for deciding when to use AI, giving clear instructions, verifying results and using them responsibly.'
-  },
-  {
-    title: 'Digital Marketing Analytics Certificate', detail: 'Stukent', date: '2026',
-    explanation: 'Training in measuring which campaigns generate leads and sales, and how much each new customer costs.'
-  },
-  {
-    title: 'Certified Supply Chain Professional (CSCP)', detail: 'Association for Supply Chain Management', date: '2025',
-    explanation: 'Professional certification in managing supply chains from demand planning and sourcing through inventory and delivery.'
-  },
-  {
-    title: 'Enterprise Design Thinking Practitioner', detail: 'IBM', date: '2025',
-    explanation: 'IBM’s approach to product design uses customer research and rapid prototyping to test ideas before development.'
-  },
-  {
-    title: 'Lean Six Sigma Black Belt (LSSBB)', detail: 'Educate 360', date: '2024',
-    explanation: 'Advanced certification in leading process improvements using statistical analysis to identify and reduce errors, delays and waste.'
-  },
-  {
-    title: 'Google Project Management Certificate', detail: 'Coursera', date: '2023',
-    explanation: 'Practical training in turning project goals into milestones, assigning work and keeping teams informed of risks and delays.'
-  }
-];
+import Impact from '../components/Impact.astro';
+import Qualifications from '../components/Qualifications.astro';
 
 const essays = [
   ['Building With AI as a Tool', 'building-with-ai-as-a-tool'],
@@ -65,167 +15,167 @@ const essays = [
   title="David Tanis, MBA · AI & Enterprise Solutions Architect"
   description="David Tanis is a solutions architect, co-founder and educator whose work spans business strategy, applied AI, analytics and enterprise architecture."
 >
+
   <div class="intro">
     <h1>Shaping technology strategy and building enterprise systems.</h1>
-    <p>I learned to build software because I wanted to see my recommendations through. I work with business leaders to decide <a href="/work/construction/">what to build or buy</a> and <a href="/work/iepos/">where AI can help</a>.</p>
-    <p>Sometimes a change in process is enough. At Studio+, a billing audit I introduced <strong>cut missed billings by 80%</strong>. At a physician group, I replaced about 20 spreadsheets with one system for ten administrators supporting <strong>more than 80 physicians</strong>.</p>
+    <p>My background in healthcare, project finance and business operations shapes how I approach technology. I’m as interested in <a href="/work/construction/">where a company should invest</a> as I am in how its systems work.</p>
+    <p>I work with executives to set priorities, then lead the design and rollout of enterprise systems. My work ranges from making revenue forecasts easier to verify to defining <a href="/work/construction/#ai">how AI can use company data</a>.</p>
   </div>
 
-  <section class="group" id="education">
-    <h2>Education</h2>
-    <h3 class="school-name">Florida Gulf Coast University</h3>
-    <p class="school-location">Fort Myers, Florida</p>
-    <ul class="credentials">
-      {education.map((item, i) => <Credential id={'degree-' + i} {...item} />)}
-    </ul>
-  </section>
-
-  <section class="group" id="certifications">
-    <h2>Certifications</h2>
-    <ul class="credentials">
-      {certifications.map((item, i) => <Credential id={'cert-' + i} {...item} />)}
-    </ul>
-    <Credential standalone id="notary" title="Florida Notary Public" date="Through September 2027"
-      explanation="Florida notaries verify signers’ identities, witness signatures and administer oaths." />
-  </section>
+  <Impact />
+  <Qualifications />
 
   <section id="work" class="group">
     <h2>Selected work</h2>
     <article class="entry" id="construction">
-      <p class="discipline">Enterprise architecture</p>
-      <div class="heading">
-        <h3><a href="/work/construction/">Chris-Tel Construction</a></h3>
-        <a class="action" href="/work/construction/" aria-label="Read the Chris-Tel case study">Read case study →</a>
-      </div>
-      <p>I launched an internal Azure platform in under three months and built a way for staff to query company records in Claude using their existing permissions. My analysis of software costs identified more than $78,000 in projected first-year savings.</p>
+      <p class="discipline">Chris-Tel Construction</p>
+      <h3><a href="/work/construction/">Setting technology strategy for a regional contractor</a></h3>
+      <p>I handled the HubSpot implementation in-house, avoiding consultant fees and giving executives a single view of three directors’ pipelines. I also wrote the company’s four-phase technology plan and launched its Azure platform in <strong>under three months</strong>.</p>
+      <a class="action" href="/work/construction/">Explore the strategy and rollout →</a>
     </article>
 
-    <article class="entry" id="healthcare">
-      <p class="discipline">Systems implementation</p>
-      <div class="heading">
-        <h3><a href="/work/healthcare/">Physician group operations</a></h3>
-        <a class="action" href="/work/healthcare/" aria-label="Read the physician group case study">Read case study →</a>
+    <article class="entry illustrated" id="cluster">
+      <div>
+        <p class="discipline">Not So Classic Cluster</p>
+        <h3><a href="/work/not-so-classic-cluster/">Taking a BMW E30 prototype to market</a></h3>
+        <p>As co-founder, I led the Kickstarter relaunch. Backers’ choices helped us narrow the first production run to one model. By December 21, 2026, pledges had passed our <strong>$100,000 goal</strong>.</p>
+        <a class="action" href="/work/not-so-classic-cluster/">Read the launch story →</a>
       </div>
-      <p>I worked with three departments to replace roughly 20 spreadsheets with one system for staffing, credentialing and compliance. I designed the approval process, led testing and trained all ten administrators.</p>
-    </article>
-
-    <article class="entry" id="billing">
-      <p class="discipline">Financial controls</p>
-      <div class="heading">
-        <h3><a href="/work/billing-audit/">Studio+</a></h3>
-        <a class="action" href="/work/billing-audit/" aria-label="Read the Studio+ billing case study">Read case study →</a>
-      </div>
-      <p>Across six offices and more than 150 active projects, I standardized how teams checked their billing. The project audit I introduced reduced missed billings by 80%.</p>
-    </article>
-
-    <article class="entry" id="iepos">
-      <p class="discipline">Applied AI in education</p>
-      <div class="heading">
-        <h3><a href="/work/iepos/">iepOS</a></h3>
-        <a class="action" href="/work/iepos/" aria-label="Read the iepOS case study">Read case study →</a>
-      </div>
-      <p>I designed iepOS so AI can draft a learning goal while fixed rules calculate progress and educators control approval. The demo shows how teachers review drafts and how principals spot plans that need more evidence.</p>
-      <Screenshot screen="principal" />
-    </article>
-
-    <article class="entry" id="coverage">
-      <p class="discipline">Healthcare analytics</p>
-      <div class="heading">
-        <h3><a href="https://pcm.zldagroup.com/">ZLDA Coverage Calculator</a></h3>
-        <a class="action" href="https://pcm.zldagroup.com/#demo">Try the model ↗</a>
-      </div>
-      <p>A physician group needed to know how many consultations would cover the cost of day and night shifts. I replaced a multi-tab spreadsheet with a model that shows how patient volume, fees and pay affect both the hospital’s cost and the physician group’s margin.</p>
-      <Screenshot screen="coverage" />
+      <Screenshot screen="workbench" />
     </article>
 
     <article class="entry" id="portal">
-      <p class="discipline">Data architecture</p>
-      <div class="heading">
-        <h3><a href="/work/project-portal/">Product Development Portal</a></h3>
-        <a class="action" href="/work/project-portal/" aria-label="Read the hardware portal case study">Read case study →</a>
-      </div>
-      <p>I built a private portal for The Usual Suspects Garage that connects vehicles, circuit boards and engineering decisions across two product lines. We tested how it handles duplicate requests from AI tools and verified that we could restore the database from a backup.</p>
+      <p class="discipline">Product Development Portal</p>
+      <h3><a href="/work/project-portal/">Tracing a circuit board back to a design decision</a></h3>
+      <p>Our team can trace a vehicle to the exact circuit board revision and see why it changed. I designed the data model and tested what happens when an AI assistant submits a task twice.</p>
+      <a class="action" href="/work/project-portal/">See the architecture and recovery test →</a>
     </article>
 
-    <article class="entry" id="cluster">
-      <p class="discipline">Product strategy and launch</p>
-      <div class="heading">
-        <h3><a href="https://notsoclassiccluster.com/">Not So Classic Cluster</a></h3>
-        <a class="action" href="https://notsoclassiccluster.com/">Explore the cluster ↗</a>
-      </div>
-      <p>As a co-founder, I led the Kickstarter relaunch for our BMW E30 digital instrument cluster. Backers pledged more than $69,000 in the first week.</p>
-      <p>I built the product site and helped develop a simulator so we could test gauge designs before loading them onto the hardware. Visitors can now explore the cluster in 3D and compare day and night lighting.</p>
-      <Screenshot screen="cluster" />
-      <ClusterFilm />
-    </article>
-
-    <article class="entry" id="bakery">
-      <p class="discipline">Commerce and scheduling</p>
-      <div class="heading">
-        <h3><a href="/work/customer-systems/">Customer orders and bookings</a></h3>
-        <a class="action" href="/work/customer-systems/" aria-label="Read the customer systems case study">Read case study →</a>
-      </div>
-      <p>I built separate paths for parts sales and repair requests at The Usual Suspects Garage. At <a class="text-link" href="/work/customer-systems/#bakery">Marie’s Caribbean Bakery</a> and <a class="text-link" href="/work/customer-systems/#studio">KT Style Studio</a>, I designed the ordering and booking steps around how much time each job takes.</p>
-      <Screenshot screen="garage" />
-    </article>
-
-    <article class="entry" id="nba">
-      <p class="discipline">Rules engine design</p>
-      <div class="heading">
-        <h3><a href="https://nbatmz.netlify.app/">NBA Trade Machine</a></h3>
-        <a class="action" href="https://nbatmz.netlify.app/trade/pa974oWnxs">Review a proposed trade ↗</a>
-      </div>
-      <p>I translated the NBA’s collective bargaining agreement into checks for trades involving up to seven teams. When salaries don’t match, the simulator shows the shortfall, cites the rule and lets users compare fixes before changing the deal.</p>
+    <article class="entry" id="healthcare">
+      <p class="discipline">Physician group operations</p>
+      <h3><a href="/work/healthcare/">One system for a team supporting 80+ physicians</a></h3>
+      <p>I worked with three departments to consolidate roughly 20 spreadsheets and led testing and training for all ten administrators. They could track staffing, credentialing and compliance without comparing separate copies.</p>
       <div class="resources">
-        <a href="https://nbatmz.netlify.app/">Build a trade</a>
-        <a href="https://github.com/tanis226-hue/nba-trade-machine">View source ↗</a>
+        <a class="action" href="/work/healthcare/">Read about the transition →</a>
+        <a class="action" id="coverage" href="/work/healthcare/#coverage">Explore the staffing model →</a>
       </div>
-      <Screenshot screen="trade" />
-    </article>
-  </section>
-
-  <section class="group" id="projects">
-    <h2>Open source</h2>
-    <article class="entry" id="opsadvisor">
-      <p class="discipline">Process improvement</p>
-      <div class="heading">
-        <h3><a href="https://opsadvisor.netlify.app/">OpsAdvisor</a></h3>
-        <a class="action" href="https://opsadvisor.netlify.app/">Explore the sample ↗</a>
-      </div>
-      <p>I built OpsAdvisor for an Anthropic hackathon to explore how AI could support a Lean Six Sigma review. In the public demo, a sales manager can compare booking rates by response time and see why the report recommends flagging leads after four hours without a reply.</p>
-      <div class="resources">
-        <a href="https://github.com/tanis226-hue/operator-agent">Source code ↗</a>
-        <a href="https://github.com/tanis226-hue/operator-agent/blob/main/LICENSE">MIT license ↗</a>
-      </div>
-      <Screenshot screen="leads" />
     </article>
 
-    <article class="entry" id="teaching">
-      <p class="discipline">Teaching and data visualization</p>
-      <div class="heading">
-        <h3><a href="https://tvm-tools.netlify.app/">Time Value of Money</a></h3>
-        <a class="action" href="https://tvm-tools.netlify.app/demo">Try the classroom demo ↗</a>
-      </div>
-      <p>I built these tools for my Business Mathematics students at Florida SouthWestern State College. They can submit retirement projections anonymously, then use a shared dashboard to see how changing one assumption affects the whole class.</p>
-      <div class="resources">
-        <a href="https://tvm-tools.netlify.app/retirement">Retirement calculator</a>
-        <a href="https://tvm-tools.netlify.app/rentbuy">Rent vs. buy</a>
-        <a href="https://github.com/tanis226-hue/tvm-teaching-tools">Source code ↗</a>
-        <a href="https://github.com/tanis226-hue/tvm-teaching-tools/blob/main/LICENSE">MIT license ↗</a>
-      </div>
-      <Screenshot screen="classroom" />
+    <article class="entry" id="billing">
+      <p class="discipline">Studio+</p>
+      <h3><a href="/work/billing-audit/">Closing the gap between project delivery and billing</a></h3>
+      <p>Across six offices and more than 150 active projects, I introduced an audit that helped project managers and finance catch completed work that had yet to be invoiced.</p>
+      <a class="action" href="/work/billing-audit/">See how the audit worked →</a>
     </article>
   </section>
 
   <section class="group" id="experience">
     <h2>Experience</h2>
-    <div class="background">
-      <p>My background is in operations, from hospital administration to equipment maintenance in the U.S. Navy Reserve.</p>
-      <p>At <a href="/work/billing-audit/">Studio+</a>, I worked with principals and project managers to review budgets, forecast revenue and catch gaps in billing.</p>
-      <p>As the first AI and Process Automation Lead for a <a href="/work/healthcare/">physician group</a>, I helped leadership decide where automation would be useful and what controls to put in place before introducing AI.</p>
-      <p>Alongside my role at Chris-Tel, I teach Business Mathematics and work with small business owners through <a href="https://zldagroup.com/">ZLDA Group</a>, which I co-founded. I stay involved from the first conversation about a problem through rollout and support.</p>
-      <a class="action" href="/David-Tanis-Resume.pdf">View my résumé (PDF) ↗</a>
+    <div class="career">
+      <article>
+        <div class="position"><h3>Chris-Tel Construction</h3><span>Sep 2026 – Present</span></div>
+        <p class="job">Business Analytics Specialist · Full-time</p>
+        <p>I work with executive leadership on technology investments, oversee releases and train business development staff on HubSpot and Claude.</p>
+      </article>
+      <article>
+        <div class="position"><h3>Physician group</h3><span>Feb – May 2026</span></div>
+        <p class="job">AI &amp; Process Automation Lead · Contract</p>
+        <p>As the first person in this role, I advised leadership on which workflows to automate and where staff should retain approval.</p>
+      </article>
+      <article>
+        <div class="position"><h3>Studio+</h3><span>Jun 2024 – Oct 2025</span></div>
+        <p class="job">Project Administrator</p>
+        <p>I managed project finances from contract setup through billing and reviewed budgets, staffing and forecasts with eight principals, project managers and the finance team.</p>
+      </article>
+      <article id="legal">
+        <div class="position"><h3>The Sheppard Law Firm</h3><span>Jul 2022 – Jan 2024</span></div>
+        <p class="job">Administrative Assistant, then Intake Coordinator</p>
+        <p>AI-assisted dictation cut transcription turnaround by about 50%. After moving into intake, I redesigned how staff collected client information and worked with IT to connect the firm’s client records with Outlook calendars.</p>
+      </article>
+      <article>
+        <div class="position"><h3>Naples Community Hospital</h3><span>Feb 2018 – Jul 2022</span></div>
+        <p class="job">Telemetry Monitor, Unit Secretary and Patient Registrar</p>
+        <p>While monitoring heart rhythms, I spotted an alarm setting that delayed critical alerts. The hospital adopted my recommendation across <strong>eight units and about 250 beds</strong>.</p>
+      </article>
     </div>
+    <h3 class="concurrent">Business ventures and teaching</h3>
+    <div class="career">
+      <article>
+        <div class="position"><h3>Not So Classic Cluster</h3><span>May 2026 – Present</span></div>
+        <p class="job">Co-Founder, Operations &amp; Business Systems</p>
+        <p>My co-founder leads hardware development. I handle pricing, vendor coordination, backer communications and fulfillment planning.</p>
+      </article>
+      <article>
+        <div class="position"><h3>ZLDA Group</h3><span>Jun 2024 – Present</span></div>
+        <p class="job">Co-Founder &amp; Business Systems Architect · Part-time</p>
+        <p>I scope and price engagements, manage contracts and finances, and stay involved with clients after their systems go live.</p>
+      </article>
+      <article>
+        <div class="position"><h3>Florida SouthWestern State College</h3><span>Aug 2026 – Present</span></div>
+        <p class="job">Adjunct Professor of Business &amp; Technology · Contract</p>
+        <p>In Business Mathematics, my students use <a class="text-link" href="#teaching">interactive models</a> to explore the cost of borrowing, housing decisions and retirement planning.</p>
+      </article>
+    </div>
+    <a class="action" href="/David-Tanis-Resume.pdf">Full employment history and military service (PDF) ↗</a>
+  </section>
+
+  <section class="group" id="more">
+    <h2>More projects</h2>
+    <article class="entry illustrated" id="iepos">
+      <div>
+        <h3><a href="/work/iepos/">iepOS</a></h3>
+        <p>Teachers can review AI suggestions for a learning goal while a separate set of rules measures student progress. The demo shows how the system flags unsupported claims. A two-school pilot is awaiting funding.</p>
+        <a class="action" href="/work/iepos/">See how the demo handles evidence →</a>
+      </div>
+      <Screenshot screen="principal" />
+    </article>
+
+    <article class="entry illustrated" id="bakery">
+      <div>
+        <h3><a href="/work/customer-systems/">Customer orders and bookings</a></h3>
+        <p>When can a customer check out immediately, and when does someone need to review the request? A garage, a bakery and a stylist each needed a different answer.</p>
+        <a class="action" href="/work/customer-systems/">Compare the three workflows →</a>
+      </div>
+      <Screenshot screen="garage" />
+    </article>
+  </section>
+
+  <section class="group" id="projects">
+    <h2>Open source</h2>
+    <article class="entry illustrated" id="opsadvisor">
+      <div>
+        <h3><a href="https://opsadvisor.netlify.app/">OpsAdvisor</a></h3>
+        <p>For an Anthropic hackathon, I explored how AI could help a sales manager investigate stalled leads. The demo uses a prepared report on 120 sample leads to compare response times and booking rates.</p>
+        <div class="resources">
+          <a href="https://opsadvisor.netlify.app/">Explore the report ↗</a>
+          <a href="https://github.com/tanis226-hue/operator-agent">Source code ↗</a>
+        </div>
+      </div>
+      <Screenshot screen="leads" />
+    </article>
+    <article class="entry illustrated" id="nba">
+      <div>
+        <h3><a href="https://nbatmz.netlify.app/">NBA Trade Machine</a></h3>
+        <p>The simulator checks selected rules from the NBA’s collective bargaining agreement for trades involving up to seven teams. Each finding cites the rule so fans can see why a deal falls short.</p>
+        <div class="resources">
+          <a href="https://nbatmz.netlify.app/trade/pa974oWnxs">Boston–Dallas example ↗</a>
+          <a href="https://github.com/tanis226-hue/nba-trade-machine">Source code ↗</a>
+        </div>
+      </div>
+      <Screenshot screen="trade" />
+    </article>
+    <article class="entry illustrated" id="teaching">
+      <div>
+        <h3><a href="https://tvm-tools.netlify.app/">Time Value of Money</a></h3>
+        <p>My students submit retirement projections anonymously. On the classroom dashboard, we can see how changing a single assumption affects everyone’s savings target.</p>
+        <div class="resources">
+          <a href="https://tvm-tools.netlify.app/demo">Classroom demo ↗</a>
+          <a href="https://tvm-tools.netlify.app/rentbuy">Rent vs. buy ↗</a>
+          <a href="https://github.com/tanis226-hue/tvm-teaching-tools">Source code ↗</a>
+        </div>
+      </div>
+      <Screenshot screen="classroom" />
+    </article>
   </section>
 
   <section class="group" id="writing">

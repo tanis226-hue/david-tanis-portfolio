@@ -5,25 +5,25 @@ import Screenshot from '../../components/Screenshot.astro';
 <CaseStudy
   name="iepOS"
   heading="Keeping teachers in control of AI drafts"
-  summary="I designed iepOS around three distinct decisions. Fixed rules calculate progress from student work. AI suggests how to phrase a learning goal. Educators decide whether the goal belongs in the plan."
+  summary="A student’s score should stay the same even if the AI model changes. I designed iepOS so teachers can use AI to draft learning goals while a separate set of rules measures progress."
   role="Product design and engineering"
-  facts={[['Scope', 'Three types of learning plans'], ['Pilot status', 'Two schools proposed, funding pending']]}
-  next="project-portal" nextName="Product Development Portal"
+  facts={[['Scope', 'Classroom, IEP and Section 504 plans'], ['Pilot status', 'Proposed for two schools, pending funding']]}
+  next="customer-systems" nextName="Customer orders and bookings"
 >
-  <h2>What counts as progress?</h2>
-  <p>In the demo, Jordan is a fictional seventh grader whose goal is to read more fluently. His teacher has recorded his current reading speed, but the plan leaves two questions open. What would count as progress, and how often should the teacher check?</p>
+  <h2>Turning a reading goal into something measurable</h2>
+  <p>Jordan, a fictional seventh grader, reads 85 words per minute with 90% accuracy. His goal is to “read faster and more smoothly.” His teacher still needs a target and a schedule for checking progress.</p>
   <Screenshot screen="plan" />
 
-  <h2>What the software can check</h2>
-  <p>I kept the language model out of scoring so the same inputs produce the same result. For writing, I required six fields in each draft. The system checks for a baseline, a target, a way to measure progress and three versions of the goal for the teacher, family and student.</p>
-  <p>For Jordan, the draft suggests increasing reading speed from 85 to 100 words per minute with 95% accuracy across four consecutive assessments. His teacher can revise the target and preview the wording before approving it.</p>
+  <p>The <strong>prewritten demo draft</strong> below proposes 100 words per minute with 95% accuracy across four consecutive weekly assessments. The teacher can revise the formal wording while the target and the previews for Jordan and his family remain fixed.</p>
   <Screenshot screen="review" />
-  <h2>Who can change the plan?</h2>
-  <p>I built one student profile for everyday learning plans, individualized education programs (IEPs) and Section 504 plans. For an everyday goal, a proposed target change goes to the teacher. For an IEP or 504 plan, the workflow also brings in the case manager and flags the need for parent acknowledgment.</p>
 
-  <h2>Testing the boundary between schools</h2>
-  <p>I put school access checks in the database. An automated test creates two temporary schools and checks that one cannot read the other’s records. A separate check prevents the demo settings from reaching a school deployment.</p>
-  <p>The public demo uses fictional records. The proposed two-school pilot is awaiting grant funding.</p>
+  <h2>When a draft goes beyond the evidence</h2>
+  <p>Reading speed alone can’t tell a family that a student is “below grade level.” In my tests, iepOS flagged that phrase when it appeared without a source. Citing an assessment such as NWEA MAP cleared the warning. The teacher still has to verify the claim.</p>
+  <p>The audit log records which model handled the request, whether the software used a fallback template and how many warnings it raised. Approval is a separate step. The system checks the reviewer’s role and access to the student’s record before saving a goal.</p>
+
+  <h2>Testing the scoring rules</h2>
+  <p>In one test, I reversed the order of three reading results and got the same score. In another, a single result of 80% met the target, but the system still asked for more evidence before reporting a trend.</p>
+  <p>A separate database test checks that a request from one school cannot retrieve another school’s records.</p>
   <a class="action" href="https://iepos.zldagroup.com/">Explore the iepOS demo ↗</a>
-  <p class="stack-note">Built with Next.js, TypeScript, Prisma and PostgreSQL.</p>
+  <p class="stack-note">Next.js, TypeScript, Prisma and PostgreSQL.</p>
 </CaseStudy>

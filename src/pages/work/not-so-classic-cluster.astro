@@ -1,0 +1,43 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import ClusterFilm from '../../components/ClusterFilm.astro';
+import Screenshot from '../../components/Screenshot.astro';
+---
+<CaseStudy
+  name="Not So Classic Cluster"
+  period="November – December 2026"
+  heading="Taking a digital dashboard from the workshop to Kickstarter"
+  summary="At The Usual Suspects Garage in Naples, my co-founder Jean Stanis developed a digital instrument cluster that keeps the familiar look of a classic BMW. I led the business side of our launch, from pricing and supplier planning to the website and conversations with backers."
+  role="Co-founder, business operations"
+  facts={[['Relaunch goal', '$100,000'], ['December 21, 2026', '$112,498 pledged by 71 backers']]}
+  next="project-portal" nextName="Product Development Portal"
+>
+  <ClusterFilm />
+
+  <h2>What the first campaign told us</h2>
+  <p>When we closed the original campaign, 67 of the 69 backers who chose a complete cluster had picked the E30. Another 16 had reserved a place for a future model. Nobody had selected any of the three supporter-only options.</p>
+  <p>For the November 25 relaunch, I dropped those three options. We focused the first production run on the E30 and gave owners of five other BMW models a way to reserve a place in a future run.</p>
+
+  <h2>What we promised at each price</h2>
+  <p>We kept the E30 pricing intact. Offering a $150 discount on the first 100 clusters gave backers a reason to commit early while keeping the hardware identical across the run.</p>
+  <table class="review-table">
+    <caption>Rewards offered at relaunch</caption>
+    <thead><tr><th scope="col">Pledge</th><th scope="col">What it covered</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">$1,349</th><td>Founder’s Edition, limited to the first 100 E30 clusters.</td></tr>
+      <tr><th scope="row">$1,499</th><td>The same E30 cluster for the remaining 400 places in the first run.</td></tr>
+      <tr><th scope="row">$100</th><td>A place in a future run for the E28, E24, E36, E34 or E10. The reservation applied to the final price and was refundable until the balance was paid.</td></tr>
+    </tbody>
+  </table>
+  <p>Reservations gave us a way to compare interest across models before committing to parts and production dates. For the E30, I modeled how supplier costs and campaign fees would affect our margins at each price, allowing for costs to come in higher than expected.</p>
+
+  <h2>Showing people what they were backing</h2>
+  <p>I coordinated the relaunch across Kickstarter, our subscriber list and both the product and garage websites. The prototype footage showed the physical gauges. I also helped develop a simulator so we could review changes to the dials before testing them on hardware.</p>
+  <Screenshot screen="cluster" />
+  <p>By December 21, <strong>71 backers had pledged $112,498</strong> against our $100,000 goal. The campaign was still open. At that point the team was road-testing the E30 cluster and checking the production wiring harness and compatibility with the car’s factory electronics.</p>
+  <div class="resources">
+    <a href="https://www.kickstarter.com/projects/tanis226/not-so-classic-cluster-the-e30-cluster-reimagined">View the Kickstarter campaign ↗</a>
+    <a href="https://notsoclassiccluster.com/about">Meet the team ↗</a>
+    <a href="https://notsoclassiccluster.com/">Try the interactive gauges ↗</a>
+  </div>
+</CaseStudy>
