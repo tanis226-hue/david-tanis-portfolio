@@ -4,23 +4,26 @@ import Screenshot from '../../components/Screenshot.astro';
 ---
 <CaseStudy
   name="iepOS"
-  heading="How teachers use AI to draft learning goals"
-  summary="In iepOS, teachers can use AI to draft learning goals based on a student’s progress. They review the evidence, revise the draft and decide what belongs in the student’s plan."
-  next="construction" nextName="Chris-Tel Construction"
+  heading="Keeping teachers in control of AI drafts"
+  summary="I designed iepOS around three distinct decisions. Fixed rules calculate progress from student work. AI suggests how to phrase a learning goal. Educators decide whether the goal belongs in the plan."
+  role="Product design and engineering"
+  facts={[['Scope', 'Three types of learning plans'], ['Pilot status', 'Two schools proposed, funding pending']]}
+  next="project-portal" nextName="Product Development Portal"
 >
-  <h2>What makes a goal measurable?</h2>
-  <p>I designed iepOS around a student profile that brings together learning goals, examples of student work and the support a student receives. Teachers can use it for everyday planning as well as formal individualized education programs (IEPs) and 504 plans.</p>
+  <h2>What counts as progress?</h2>
   <p>In the demo, Jordan is a fictional seventh grader whose goal is to read more fluently. His teacher has recorded his current reading speed, but the plan leaves two questions open. What would count as progress, and how often should the teacher check?</p>
   <Screenshot screen="plan" />
 
-  <h2>From draft to approved goal</h2>
-  <p>The AI draft suggests increasing Jordan’s reading speed from 85 to 100 words per minute with 95% accuracy across four consecutive assessments. His teacher can revise those targets and preview how the goal will appear to Jordan and his family.</p>
+  <h2>What the software can check</h2>
+  <p>I kept the language model out of scoring so the same inputs produce the same result. For writing, I required six fields in each draft. The system checks for a baseline, a target, a way to measure progress and three versions of the goal for the teacher, family and student.</p>
+  <p>For Jordan, the draft suggests increasing reading speed from 85 to 100 words per minute with 95% accuracy across four consecutive assessments. His teacher can revise the target and preview the wording before approving it.</p>
   <Screenshot screen="review" />
-  <p>The goal becomes part of Jordan’s plan only after his teacher approves it. I applied the same review process to AI-generated progress notes and included an audit trail so staff can trace each approval.</p>
+  <h2>Who can change the plan?</h2>
+  <p>I built one student profile for everyday learning plans, individualized education programs (IEPs) and Section 504 plans. For an everyday goal, a proposed target change goes to the teacher. For an IEP or 504 plan, the workflow also brings in the case manager and flags the need for parent acknowledgment.</p>
 
-  <h2>How school records stay separate</h2>
-  <p>I built access checks into the database layer. If the system can’t determine which school a request belongs to, it denies access. Automated tests flag new code that bypasses those checks.</p>
-  <p>The public demo uses fictional records. A separate check prevents us from deploying the demo configuration to a school. A proposed pilot with two schools is awaiting grant funding.</p>
+  <h2>Testing the boundary between schools</h2>
+  <p>I put school access checks in the database. An automated test creates two temporary schools and checks that one cannot read the other’s records. A separate check prevents the demo settings from reaching a school deployment.</p>
+  <p>The public demo uses fictional records. The proposed two-school pilot is awaiting grant funding.</p>
   <a class="action" href="https://iepos.zldagroup.com/">Explore the iepOS demo ↗</a>
   <p class="stack-note">Built with Next.js, TypeScript, Prisma and PostgreSQL.</p>
 </CaseStudy>

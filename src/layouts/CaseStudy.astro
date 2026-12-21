@@ -1,6 +1,15 @@
 ---
 import Layout from './Layout.astro';
-const {name, heading, summary, next, nextName} = Astro.props;
+interface Props {
+  name: string;
+  heading: string;
+  summary: string;
+  role: string;
+  facts: [[string, string], [string, string]];
+  next: string;
+  nextName: string;
+}
+const {name, heading, summary, role, facts, next, nextName} = Astro.props;
 ---
 <Layout title={name + ' · David Tanis, MBA'} description={summary}>
   <article class="story">
@@ -9,6 +18,10 @@ const {name, heading, summary, next, nextName} = Astro.props;
       <p class="byline">{name}</p>
       <h1>{heading}</h1>
       <p class="lead">{summary}</p>
+      <dl class="facts" aria-label="Project overview">
+        <div><dt>My role</dt><dd>{role}</dd></div>
+        {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
     </div>
     <slot />
     <nav class="next" aria-label="Case studies">
@@ -17,3 +30,22 @@ const {name, heading, summary, next, nextName} = Astro.props;
     </nav>
   </article>
 </Layout>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin: 1.65rem 0 0;
+    padding: 1.1rem 0;
+    border-block: 1px solid var(--line);
+    line-height: 1.42;
+  }
+  dt { color: var(--quiet); font-size: .83rem }
+  dd { margin: .28rem 0 0; font-size: .96rem; font-weight: 570; letter-spacing: -.015em; text-wrap: pretty }
+  @media (max-width: 38rem), (min-width: 48.01rem) and (max-width: 56rem) {
+    .facts { grid-template-columns: 1fr; gap: .7rem; margin-top: 1.25rem }
+    .facts div { display: grid; grid-template-columns: 34% 1fr; gap: .8rem; align-items: baseline }
+    dd { margin: 0; font-size: .91rem }
+  }
+</style>

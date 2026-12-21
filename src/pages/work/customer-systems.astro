@@ -4,15 +4,17 @@ import Screenshot from '../../components/Screenshot.astro';
 ---
 <CaseStudy
   name="Customer orders and bookings"
-  heading="When can a customer get an immediate answer?"
-  summary="The hard part of designing these three sites was deciding what the software could confirm on its own. I started with the people doing the work and the information they needed before committing to a price or a time."
-  next="iepos" nextName="iepOS"
+  heading="What can the business promise online?"
+  summary="A shop can sell a part immediately, but a mechanic needs to review a restoration request. I worked with three businesses to decide when software could commit to a price or a time and when staff needed to step in."
+  role="Business Systems Architect, ZLDA Group"
+  facts={[['In production', 'Garage and bakery'], ['Booking prototype', 'KT Style Studio']]}
+  next="construction" nextName="Chris-Tel Construction"
 >
   <section class="workflow" id="garage">
     <div>
       <h2>The Usual Suspects Garage</h2>
-      <p>A customer who knows which part they need can buy it directly. A restoration is harder to quote. The team needs to know the car, its condition and the work the owner has in mind.</p>
-      <p>I separated parts checkout from visit requests. When someone asks about a build they saw on the site, the form carries that reference into the message. The garage can review the request before arranging a time.</p>
+      <p>I separated parts checkout from service requests. When a customer asks about a build they saw on the site, the form carries that reference into the message. Staff can review the vehicle and the work involved before arranging a visit.</p>
+      <p>For parts sales, I saved the price and selected option with each order. Staff can change the catalog without changing what a customer’s order history shows.</p>
       <a class="action" href="https://usualsuspectsgarage.com/">Visit the garage ↗</a>
     </div>
     <Screenshot screen="visit" />
@@ -21,8 +23,8 @@ import Screenshot from '../../components/Screenshot.astro';
   <section class="workflow" id="bakery">
     <div>
       <h2>Marie’s Caribbean Bakery</h2>
-      <p>For a standard cake, the bakery already knows the price and how much notice it needs. A custom design needs a conversation.</p>
-      <p>I gave the bakery one place to manage prices, quantity discounts and pickup dates. The order form uses those settings to show customers their options. Before payment, the server checks the date and recalculates the price using the latest settings.</p>
+      <p>I replaced a manual process with one queue for online, phone and walk-in orders. Staff set prices, discounts and pickup rules in one place. A standard cake can go straight to checkout. Custom designs go to the baker for a quote.</p>
+      <p>Before payment, the server checks the pickup date and recalculates the total. I also designed it to recognize repeat notifications from the payment provider so a retry won’t send the customer a second confirmation.</p>
       <a class="action" href="https://mariescaribbeanbakery.com/order.html">Explore the cake builder ↗</a>
     </div>
     <Screenshot screen="bakery" />
@@ -31,12 +33,14 @@ import Screenshot from '../../components/Screenshot.astro';
   <section class="workflow" id="studio">
     <div>
       <h2>KT Style Studio</h2>
-      <p>A two-hour opening won’t work for a three-hour appointment. Even for the same hairstyle, extras can change both the price and the time the stylist needs.</p>
-      <p>I put style selection before the calendar. Clients choose their extras, then see the total price and duration alongside the available times. They can adjust the service without starting over.</p>
+      <p>A two-hour opening won’t work for a three-hour appointment. I put style selection and extras before the calendar because both choices affect how long the appointment takes.</p>
+      <p>The prototype shows the full duration and price alongside the available times. Clients can adjust the service without starting over.</p>
       <p class="stack-note">This prototype uses sample availability. It doesn’t book appointments or charge clients.</p>
     </div>
     <Screenshot screen="studio" />
   </section>
+  <h2>Checking each release</h2>
+  <p>For the garage, I used sample customer data to check order history, messages and saved builds after the account redesign. For the bakery, I verified the live ordering flow on a phone, checking that prices stayed consistent from cake selection through checkout.</p>
 </CaseStudy>
 
 <style>
@@ -46,8 +50,9 @@ import Screenshot from '../../components/Screenshot.astro';
     gap: clamp(1.5rem, 4vw, 3.25rem);
     align-items: center;
     padding: 2.2rem 0;
-    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
+  .workflow:first-of-type { padding-top: 0 }
   .workflow h2, .workflow :global(.capture) { margin: 0 }
   .workflow h2 { margin-bottom: 1rem; text-wrap: balance }
   .action { display: inline-block; margin-top: 1rem }

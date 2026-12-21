@@ -3,23 +3,25 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 ---
 <CaseStudy
   name="Product Development Portal"
-  heading="Tracking hardware revisions across two product lines"
-  summary="The Usual Suspects Garage restores cars and develops automotive hardware. To find out why a circuit board had changed, the team often had to piece together information from spreadsheets, design files and message threads."
+  heading="Tracing a circuit board back to a decision"
+  summary="When a board design changed at The Usual Suspects Garage, the reason could be buried in a message thread while the cost sat in a spreadsheet. I built an internal portal that lets the team follow a vehicle back to the exact board revision and the decision behind it."
+  role="System design and development"
+  facts={[['Scope', 'Three people, two product lines'], ['Recovery test', 'All 74 tables restored']]}
   next="customer-systems" nextName="Customer orders and bookings"
 >
   <h2>A history for each board</h2>
-  <p>I built an internal portal for the three people managing hardware development. From a vehicle record, they can see which board is installed, what it cost and why the team chose that revision.</p>
-  <p>Each engineering decision has its own record. If the team revisits a decision, they can see every board revision it affected. If they start with a board, they can trace its design back to the original decision.</p>
+  <p>I gave each engineering decision its own record. Starting with a vehicle, the team can trace why that board was chosen. Starting with the decision, they can find every revision they may need to revisit.</p>
+  <p>Each product line has its own workspace. A shared link opens the right record for anyone with access, even if they were working on the other product line.</p>
 
   <h2>How the records connect</h2>
   <p>I used a single database table to store the relationships among vehicles, components, suppliers and decisions. That lets the portal retrieve everything related to a decision in one query.</p>
   <p>There’s a tradeoff. With one table, the database can’t use a separate foreign key for every type of relationship. I routed all new links through one component and added a unique index to prevent duplicates. The portal also logs each change.</p>
 
-  <h2>Working across product lines</h2>
-  <p>Each product line has its own workspace. When a colleague shares a link, anyone with permission can open the record directly, even if they’re working on the other product line.</p>
+  <h2>What happens when an AI tool retries?</h2>
+  <p>We tested a common failure case by submitting the same task twice through an AI assistant. The second request returned the original task. The database contained one record, and the activity log identified both the assistant and the team member it acted for.</p>
 
-  <h2>Testing without changing live records</h2>
-  <p>I set up a separate database branch for testing. A startup check prevents the test environment from connecting to the production database.</p>
+  <h2>Proving we could recover the data</h2>
+  <p>We restored a backup in an isolated environment and compared all 74 tables with the live database. All 74 were present. Row counts matched in 72. We traced the two differences to records created after the backup.</p>
   <p>The team’s designs, supplier prices and revision history are private. I can demonstrate the same workflow using sample data.</p>
   <a class="action" href="mailto:tanis226@gmail.com?subject=Product%20portal%20walkthrough">Request a walkthrough ↗</a>
   <p class="stack-note">Built with Next.js, TypeScript, Neon PostgreSQL, Drizzle and Auth.js. The portal uses Microsoft Graph to index the team’s SharePoint files.</p>

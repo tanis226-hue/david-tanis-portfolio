@@ -3,20 +3,22 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 ---
 <CaseStudy
   name="Chris-Tel Construction"
-  heading="Building an internal operations platform"
-  summary="I worked with Chris-Tel’s leadership, marketing and business development teams to decide where to invest in software. I designed the internal operations platform and launched it on Microsoft Azure in under three months."
-  next="project-portal" nextName="Product Development Portal"
+  heading="From three project pipelines to one forecast"
+  summary="Three directors tracked potential projects separately. Leadership could see the latest forecast, but couldn’t easily tell what had changed since the last review. I combined the pipelines and added a history of each forecast."
+  role="Business Analytics Specialist"
+  facts={[['Platform launch', 'Under three months'], ['Rollout', 'Company-wide, in stages']]}
+  next="healthcare" nextName="Physician operations"
 >
-  <h2>What to buy and what to build</h2>
-  <p>I compared licensing and implementation costs with the time and expense of developing and maintaining our own tools. Across the broader technology budget, I identified more than $78,000 in potential first-year savings. That figure was a planning estimate.</p>
-  <p>For the internal platform, we started with a pilot using live company data and rolled it out to all employees in stages. Each employee’s role determines which records they can access.</p>
+  <h2>Where to invest</h2>
+  <p>I worked with executives, marketing and business development to set priorities for a phased technology plan. For each build-or-buy decision, I compared licensing and implementation costs with the cost of developing, maintaining and supporting our own software.</p>
+  <p>Across the technology budget, that analysis identified <strong>more than $78,000 in projected first-year savings</strong>.</p>
 
-  <h2>A shared view of the project pipeline</h2>
-  <p>Three directors tracked prospective projects separately. Our reports showed the current forecast but gave leadership no easy way to compare it with earlier estimates.</p>
-  <p>I brought all three pipelines into a shared set of dashboards and added historical data. Leadership can now see how the forecast has changed over time and review which projects we won or lost.</p>
-  <p>I also built a library of company qualifications that the business development team uses to assemble proposal packages.</p>
+  <h2>From lead to proposal</h2>
+  <p>I built dashboards that let leadership compare forecasts over time and review wins and losses. As the HubSpot administrator, I flag duplicate opportunities and inconsistent records that could distort those figures.</p>
+  <p>The business development team also gets a weekly digest of leads from land sales and county development filings. When the team decides to pursue a project, a qualifications library I built generates staff résumés and project sheets for the proposal.</p>
 
-  <h2>Using Claude with company records</h2>
-  <p>Employees can ask Claude questions about company data through a connector I built. It checks each request against the employee’s existing permissions, keeps an audit log and asks for confirmation before changing a record.</p>
-  <p>I also train staff on how to use the AI tools we’ve approved for company work.</p>
+  <h2>How I managed the rollout</h2>
+  <p>I designed the internal operations platform and put it into production on Microsoft Azure in under three months. We piloted it with live data, then opened access to all employees in stages. I manage automated testing, staged releases and rollback. I can keep a new module switched off until its department is ready.</p>
+  <h2>Giving staff access through Claude</h2>
+  <p>I built a connector that checks every request against the employee’s existing permissions. It logs each call and waits for confirmation before changing a record. I also train staff on the AI tools we’ve approved for company work.</p>
 </CaseStudy>

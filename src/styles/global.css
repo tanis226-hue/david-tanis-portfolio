@@ -194,7 +194,7 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
   footer { margin-top: 2.7rem }
 }
 @media (max-width: 37rem) {
-  .profile nav { display: grid; grid-template-columns: repeat(3, auto); font-size: .84rem; row-gap: 0 }
+  .profile:not(.story-profile) nav { display: grid; grid-template-columns: repeat(3, auto); font-size: .84rem; row-gap: 0 }
   .profile nav a, .profile nav a[aria-current] { padding-block: .58rem }
 }
 @media (max-width: 22rem) {
