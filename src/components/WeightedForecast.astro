@@ -1,0 +1,122 @@
+<div class="example">
+  <div class="forecast">
+    <div class="heading">
+      <div class="title">
+        <strong>Weighted forecast</strong>
+        <span>Fictional bid data</span>
+      </div>
+      <fieldset aria-label="Forecast month">
+        <input type="radio" id="forecast-oct" name="forecast-month" />
+        <label for="forecast-oct">October</label>
+        <input type="radio" id="forecast-nov" name="forecast-month" checked />
+        <label for="forecast-nov">November</label>
+      </fieldset>
+    </div>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div class="amount">
+        <span class="oct">$3.5 million</span>
+        <span class="nov">$3.8 million</span>
+        <span class="comparison oct">Starting forecast</span>
+        <span class="comparison nov">Up $300,000</span>
+      </div>
+      <div class="scale" aria-hidden="true"></div>
+      <div class="legend">
+        <span>Other bids <b>$3.2M</b></span>
+        <span>Library renovation <b class="oct">$300K</b><b class="nov">$600K</b></span>
+      </div>
+      <div class="detail oct">In October, the team gave a $1 million library renovation a 30% chance of closing. That added $300,000 to the forecast.</div>
+      <div class="detail nov">In November, the chance of winning the $1 million library renovation rose from 30% to 60%. That one bid explains the entire increase.</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .example {
+    container-type: inline-size;
+    margin-top: 1.1rem;
+    --base: #626eb2;
+    --bid: #147865;
+  }
+  .forecast {
+    border: 1px solid #d7daea;
+    border-radius: .65rem;
+    padding: 1.2rem 1.45rem;
+    background: #f6f7fc;
+    line-height: 1.45;
+  }
+  .heading, .amount, .legend { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between }
+  .heading { gap: .75rem 1rem }
+  .title { display: grid; gap: .13rem; letter-spacing: -.016em }
+  .title strong { font-weight: 625; font-size: 1.06rem }
+  .title span { font-size: .83rem; color: var(--quiet) }
+  fieldset {
+    display: flex;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid #c5c9df;
+    border-radius: .4rem;
+  }
+  input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%) }
+  label {
+    display: grid;
+    flex: 1;
+    min-height: 2.65rem;
+    padding: .5rem .95rem;
+    place-items: center;
+    cursor: pointer;
+    font-size: .875rem;
+    font-weight: 560;
+    color: var(--accent);
+    border-radius: .34rem;
+  }
+  label:hover { background: #e6e9f8 }
+  input:checked + label { background: var(--accent); color: #fff }
+  input:focus-visible + label { outline: 3px solid #606ccb; outline-offset: 3px }
+  .forecast:has(#forecast-nov:checked) .oct, .forecast:has(#forecast-oct:checked) .nov { display: none }
+  .amount { margin-top: 1rem; gap: .2rem .8rem; align-items: baseline }
+  .amount > :first-child, .amount > :nth-child(2) {
+    font: 400 clamp(1.9rem, 6cqw, 2.5rem)/1.14 var(--display);
+    letter-spacing: -.045em;
+  }
+  .comparison { color: var(--quiet); font-size: .9rem; font-weight: 580 }
+  .comparison.nov { color: #116755 }
+  /* One scale for both months. Of $4M, $3.2M is fixed, plus 30% or 60% of $1M. */
+  .scale {
+    display: flex;
+    height: 1.06rem;
+    margin-block: .75rem;
+    background: #e3e5f0;
+    border-radius: .2rem;
+    overflow: hidden;
+  }
+  .scale::before, .scale::after { content: ""; width: 80%; background: var(--base) }
+  .scale::after { background: var(--bid); width: 15%; box-shadow: inset 2px 0 #f6f7fc }
+  .forecast:has(#forecast-oct:checked) .scale::after { width: 7.5% }
+  @media (prefers-reduced-motion: no-preference) {
+    .scale::after { transition: width .28s ease }
+  }
+  .legend { gap: .45rem 1rem; color: var(--body); font-size: .84rem }
+  .legend > span { display: flex; align-items: center; gap: .38rem }
+  .legend > span::before { content: ""; width: .64rem; height: .64rem; border-radius: 2px; background: var(--base) }
+  .legend > span + span::before { background: var(--bid) }
+  .legend b { color: var(--ink); font-weight: 610 }
+  .detail { color: var(--body); font-size: .94rem; line-height: 1.58; text-wrap: pretty; margin-top: .95rem }
+  @container (max-width: 28rem) {
+    .forecast { padding: 1rem }
+    .title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .12rem .5rem; width: 100% }
+    .title strong { font-size: 1rem }
+    .title span { font-size: .78rem }
+    fieldset { width: 100% }
+    label { padding-inline: .3rem }
+    .comparison { font-size: .81rem }
+    .legend { display: grid; font-size: .84rem }
+    .legend b { margin-left: auto }
+    .detail { font-size: .89rem }
+    .scale { height: .85rem }
+  }
+  @container (max-width: 21rem) {
+    .amount { display: grid; justify-content: start }
+  }
+</style>

@@ -107,13 +107,10 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.68rem); font-weight: 625; line-height: 1.
 .capture:hover .capture-link { border-color: #858cc7 }
 .capture-link img { width: 100% }
 /* Keep the relevant controls in view. Enlarge shows the original capture. */
-.capture-link.coverage { aspect-ratio: 1440/1080 }
-.capture-link.leads { aspect-ratio: 1330/641 }
+.capture-link picture { display:block }
 .capture-link.cluster { aspect-ratio: 1440/600 }
 .capture-link.garage { aspect-ratio: 1440/730 }
 .capture-link.classroom { aspect-ratio: 1440/922 }
-.capture-link.principal { aspect-ratio: 2304/1368 }
-.capture-link.principal img { max-width: none; width: 104.17% }
 .capture-link.studio { aspect-ratio: 390/646 }
 .capture-link.studio img { transform: translateY(-14.5%) }
 .capture-link.review { aspect-ratio: 670/567 }
@@ -155,7 +152,6 @@ html:has(dialog[open]) { overflow: hidden }
 .illustrated .resources { gap: .38rem 1rem; margin-top: .72rem; font-size: .86rem }
 .story .capture-link.cluster { aspect-ratio: 1440/780 }
 .story .resources { margin-top: 1.4rem }
-.illustrated .capture-link.leads { aspect-ratio: 1330/816 }
 .review-table { margin: 1.35rem 0; width: 100%; border-collapse: collapse; font-size: .96rem; text-align: left; line-height: 1.45 }
 .review-table caption { text-align: left; color: var(--accent); font-weight: 605; margin-bottom: .52rem }
 .review-table :is(th,td) { padding: .75rem .5rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top }

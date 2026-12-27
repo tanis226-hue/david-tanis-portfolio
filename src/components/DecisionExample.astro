@@ -1,0 +1,80 @@
+---
+interface Props { type: 'access' | 'renewal' }
+const { type } = Astro.props;
+const access = type === 'access';
+const samples = [
+  ['Assigned to this bid','The team submitted the revised proposal on Friday. The client review is scheduled for Wednesday.','The employee can read the opportunity. The answer uses its two most recent CRM notes.'],
+  ['Outside the bid team','I couldn’t find a matching opportunity in the records available to you.','The connector returns no records. The response gives the same answer as a search for a nonexistent opportunity.'],
+  ['Accounting question','I can’t verify the actual costs from the information available to me.','The assistant has access to the CRM only. It must leave the cost unknown, even if it knows the proposed price.'],
+]
+---
+<section class="scenario" data-scenario={type} aria-label={access ? 'Try the AI access example' : 'Try the reminder schedule'}>
+  <div class="label"><strong>{access ? 'Check an answer' : 'Renewal schedule'}</strong><span>Fictional example</span></div>
+  {access ? <>
+    <div class="choices" role="group" aria-label="Choose a test">
+      {samples.map(([name],i) => <button type="button" aria-pressed={i===0?'true':'false'} data-test-case={i}>{name}</button>)}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {samples.map(([,answer,rule],i) => <div data-response={i} hidden={i!==0}>
+        <div class="speaker">{i===2?'What did the Harbor Avenue job cost us?':'What’s the latest on the Harbor Avenue bid?'}</div>
+        <div class="answer">{answer}</div>
+        <div class="rule"><strong>What I’d check</strong> {rule}</div>
+      </div>)}
+    </div>
+  </> : <>
+    <label for="expiry">Days until certification expires</label>
+    <div class="range"><input type="range" id="expiry" min="1" max="90" value="14" step="1" /><output for="expiry">14 days</output></div>
+    <div class="choices" role="group" aria-label="Try another deadline">
+     {[5,14,45,75].map(n=><button type="button" data-day={n} aria-pressed={n===14?'true':'false'}>{n} days</button>)}
+    </div>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div><span>Earliest repeat notice</span><strong data-freq>After 3 days</strong></div>
+      <div><span>Include leadership</span><strong data-alert>No</strong></div>
+    </div>
+    <div class="rule" data-reason>The deadline is within a month. Staff can follow up more often while there’s still time to collect the paperwork.</div>
+  </>}
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scenario]').forEach(box=>{
+    const controls = Array.from(box.querySelectorAll<HTMLButtonElement>('button'));
+    if(box.dataset.scenario==='access'){
+      const answers = box.querySelectorAll<HTMLElement>('[data-response]');
+      controls.forEach((button,i)=>button.addEventListener('click',()=>{
+        controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+        answers.forEach((a,j)=>a.hidden=i!==j);
+      }));
+      return;
+    }
+    const range=box.querySelector<HTMLInputElement>('input')!;
+    function show(){
+      const n=range.valueAsNumber;
+      const frequency=n<=7?1:n<=30?3:n<=60?7:14;
+      box.querySelector('output')!.value=n+' day'+(n===1?'':'s');
+      box.querySelector('[data-freq]')!.textContent=frequency===1?'After 1 day':'After '+frequency+' days';
+      box.querySelector('[data-alert]')!.textContent=n<=7?'Yes':'No';
+      box.querySelector('[data-reason]')!.textContent=n<=7?'The final week triggers a daily check and brings leadership into the conversation.':n<=30?'The deadline is within a month. Staff can follow up more often while there’s still time to collect the paperwork.':n<=60?'A weekly reminder keeps the renewal on the team’s schedule.':'With more than two months left, the team waits two weeks before sending another reminder.';
+      controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.day===range.value)));
+    }
+    range.addEventListener('input',show);
+    controls.forEach(b=>b.addEventListener('click',()=>{range.value=b.dataset.day!;show()}));
+    show();
+  });
+</script>
+<style>
+.scenario{margin:1.7rem 0;border:1px solid #d7d9e4;background:#fff;padding:clamp(16px,3vw,28px);border-radius:10px;line-height:1.5;color:var(--ink);font-size:.96rem}
+.label,.choices,.range,.result{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.label{justify-content:space-between;margin-bottom:1rem}
+.label strong{font-size:1.11rem;letter-spacing:-.035em}
+.label span,.rule,.result span,label{color:#575c6a;font-size:.88rem}
+.choices{border-bottom:1px solid #d8dbea;gap:4px;margin-bottom:1rem;padding-bottom:10px}
+.choices button{border-radius:5px;background:transparent;border:1px solid transparent;font-size:.86rem;padding:8px 10px;color:#484d5d;font-weight:560;min-height:40px;line-height:1.25}
+.choices button:hover{background:#f4f5fa}
+.choices button[aria-pressed=true]{background:#e9edf9;color:#303b89;border-color:#cbd2eb}
+.speaker{font-weight:610;margin-bottom:.7rem}
+.answer{padding:12px 16px;background:#f6f7fb;border-left:3px solid var(--accent)}
+.rule{margin-top:1rem}.rule strong{display:block;margin-bottom:.24rem;color:var(--ink)}
+.range{margin:.5rem 0 1rem}input{accent-color:var(--accent);flex:1;min-width:95px;cursor:pointer}
+output{text-align:right;width:5.5em;font-weight:600;font-variant-numeric:tabular-nums}
+.result{gap:1rem 2rem}.result span,.result strong{display:block}.result strong{font-size:1.3rem;letter-spacing:-.04em;margin-top:.15rem}
+@media(max-width:520px){.choices button{flex:auto}.result{gap:12px 18px}.result strong{font-size:1.1rem}.result span{font-size:.81rem}}
+</style>

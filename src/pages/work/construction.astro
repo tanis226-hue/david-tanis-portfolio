@@ -1,6 +1,7 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Architecture from '../../components/Architecture.astro';
+import DecisionExample from '../../components/DecisionExample.astro';
 ---
 <CaseStudy
   name="Chris-Tel Construction"
@@ -57,6 +58,7 @@ import Architecture from '../../components/Architecture.astro';
   <p>I trained the business development team to use Claude for opportunity intake and executive updates. For the executive assistant, I added a monthly spending limit. Administrators get a warning as usage approaches the limit, and new requests pause once the budget is spent.</p>
   <p>To test answer quality, I designed questions around fictional records and checked the expected answers against the data. One asks for costs held in an accounting system the assistant can’t access. A believable estimate fails. The right response is to say the data is unavailable.</p>
 
+  <DecisionExample type="access" />
   <h2 id="rollout">What changed after launch</h2>
   <p>We piloted the platform with live data and opened access to staff in stages. The team now prepares recurring reports from CRM records and uses a shared library to generate résumés and project sheets for proposals.</p>
   <p>To see whether the library saves time, I chose two measures. Starting when the team opens a proposal, we can track how long it takes to download the first document and how long it takes to assemble the full set.</p>

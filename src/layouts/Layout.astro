@@ -72,9 +72,7 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
       </main>
     </div>
     <script>
-      // Animate only as new material arrives. The page starts fully visible
-      // so anchors, browser search and pages without scripts still work.
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (document.querySelector('.story') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const observer = new IntersectionObserver(entries => {
           for (const {target, isIntersecting} of entries) {
             if (!isIntersecting) continue;
@@ -85,7 +83,7 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
           }
         });
         const blocks = document.querySelectorAll(
-          '.group > h2, .entry, .background, .essays li, .story > h2, .story .capture, footer'
+          '.story > h2, .story .capture, footer'
         );
         for (const block of blocks) {
           if (block.getBoundingClientRect().top >= innerHeight) observer.observe(block);
@@ -94,3 +92,9 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
     </script>
   </body>
 </html>
+
+<style>
+  @media (max-width: 48rem) {
+    .layout { padding-top: 1.2rem }
+  }
+</style>

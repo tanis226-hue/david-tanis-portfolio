@@ -24,6 +24,12 @@ import Screenshot from '../../components/Screenshot.astro';
   <h2>Testing the scoring rules</h2>
   <p>In one test, I reversed the order of three reading results and got the same score. In another, a single result of 80% met the target, but the system still asked for more evidence before reporting a trend.</p>
   <p>A separate database test checks that a request from one school cannot retrieve another school’s records.</p>
-  <a class="action" href="https://iepos.zldagroup.com/">Explore the iepOS demo ↗</a>
+  <h2>Following a student’s progress</h2>
+  <p>In the school demo, choose a student from the roster and compare their results across subjects. The progress chart gives the teacher a record to check against any proposed wording.</p>
+  <Screenshot screen="principal" />
+  <div class="resources">
+    <a class="action" href="https://www.zldagroup.com/labs/iepos/#admin">Try the student roster ↗</a>
+    <a class="action" href="https://iepos.zldagroup.com/">Explore iepOS ↗</a>
+  </div>
   <p class="stack-note">Next.js, TypeScript, Prisma and PostgreSQL.</p>
 </CaseStudy>

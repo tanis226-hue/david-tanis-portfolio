@@ -7,10 +7,10 @@ const screens = {
     caption: 'E30 prototype on the bench. Photo by The Usual Suspects Garage.'
   },
   coverage: {
-    file: 'coverage-model.png',
-    width: 1440, height: 1636,
-    alt: 'Sliders for consultations, fees, pay and shifts update a chart comparing revenue with operating costs.',
-    caption: 'In this example, 1,107 consultations a year cover the cost of staffing.'
+    file: 'coverage-model.webp',
+    width: 2100, height: 1310,
+    alt: 'Sample consultations, pay and staffing assumptions alongside the estimated costs and earnings.',
+    caption: 'Change the number of consultations to see how the staffing plan affects costs and earnings.'
   },
   trade: {
     file: 'trade-review.png',
@@ -49,10 +49,10 @@ const screens = {
     caption: 'Booking preview'
   },
   principal: {
-    file: 'iep-principal.jpg',
-    width: 2400, height: 1425,
-    alt: "The principal’s dashboard lists seven items for the week, including two students whose goals need supporting evidence.",
-    caption: 'A principal’s weekly dashboard with sample school data.'
+    file: 'iepos-progress.webp',
+    width: 2100, height: 1396,
+    alt: 'A fictional student’s plan with a review date and six months of progress in reading, writing and math.',
+    caption: 'A teacher can compare six months of progress with the goals in the plan. All student records are fictional.'
   },
   plan: {
     file: 'iep-plan.png',
@@ -67,10 +67,10 @@ const screens = {
     caption: 'The teacher can edit the formal wording and preview the family and student versions.'
   },
   leads: {
-    file: 'opsadvisor-leads.png',
-    width: 1330, height: 816,
-    alt: 'An interactive flow chart groups leads by outcome and lets the reader filter by time to first response.',
-    caption: 'Of 120 sample leads, 53 booked meetings, 31 stalled and 36 were lost.'
+    file: 'opsadvisor-analysis.webp',
+    width: 2100, height: 1320,
+    alt: 'OpsAdvisor compares first reply times with the percentage of sales inquiries that led to a meeting.',
+    caption: 'The sample report groups inquiries by how quickly the sales team replied.'
   },
   classroom: {
     file: 'classroom-demo.png',
@@ -83,11 +83,15 @@ interface Props { screen: keyof typeof screens }
 const { screen } = Astro.props;
 const {file, width, height, alt, caption} = screens[screen];
 const src = '/screens/' + file;
+const mobile = screen === 'principal' || screen === 'leads' ? src.replace('.webp','-mobile.webp') : null;
 ---
 <a class="capture" href={src}>
   <figure>
     <div class:list={['capture-link', screen]}>
-      <img src={src} width={width} height={height} alt={alt} loading={screen === 'plan' || screen === 'visit' ? 'eager' : 'lazy'} />
+      <picture>
+        {mobile && <source media="(max-width: 520px)" srcset={mobile} width="840" height={screen==='leads'?1320:1064}/>}
+        <img src={src} width={width} height={height} alt={alt} loading={screen === 'plan' || screen === 'visit' ? 'eager' : 'lazy'} />
+      </picture>
     </div>
     <figcaption>
       <span>{caption}</span>

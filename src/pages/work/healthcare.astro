@@ -1,6 +1,7 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import DecisionExample from '../../components/DecisionExample.astro';
 ---
 <CaseStudy
   name="Physician group operations"
@@ -17,6 +18,8 @@ import Screenshot from '../../components/Screenshot.astro';
 
   <h2>When a reminder becomes an escalation</h2>
   <p>A certification due in three months calls for a different response from one due on Friday. I used a simple rule based on the expiration date. Staff can run a 90-day check, and the system limits how often it repeats a notice.</p>
+  <DecisionExample type="renewal" />
+  <details class="rules"><summary>See all four reminder intervals</summary>
   <table class="review-table">
     <caption>Certification renewal reminders</caption>
     <thead><tr><th scope="col">Time to expiration</th><th scope="col">Earliest repeat notice</th></tr></thead>
@@ -26,7 +29,7 @@ import Screenshot from '../../components/Screenshot.astro';
       <tr><th scope="row">8–30 days</th><td>After 3 days</td></tr>
       <tr><th scope="row">Final week</th><td>After 1 day, with leadership included</td></tr>
     </tbody>
-  </table>
+  </table></details>
   <p>Part of my job was advising leadership on where AI could help. For renewals, the date tells us exactly when to act. A fixed rule also gave the ten administrators I trained a clear way to check that a notice went out at the right time.</p>
 
   <div id="coverage">
@@ -34,6 +37,7 @@ import Screenshot from '../../components/Screenshot.astro';
     <p>Leadership also needed to know how many consultations would cover the cost of staffing day and night shifts. I replaced a multi-tab workbook with a calculator that shows how changes in volume, reimbursement and physician pay affect both the hospital’s cost and the group’s margin.</p>
     <Screenshot screen="coverage" />
     <p>The public model uses sample assumptions. Change the pay rate or volume to see where the break-even point moves.</p>
-    <a class="action" href="https://pcm.zldagroup.com/#demo">Try the coverage model ↗</a>
+    <a class="action" href="https://www.zldagroup.com/labs/zlda-health/#coverage">Try the coverage model ↗</a>
   </div>
 </CaseStudy>
+<style>.rules{margin:1rem 0 1.4rem}.rules summary{cursor:pointer;color:var(--accent);font-weight:570}</style>

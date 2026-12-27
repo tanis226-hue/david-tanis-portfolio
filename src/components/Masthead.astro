@@ -2,14 +2,11 @@
 const home = Astro.url.pathname === '/';
 const sections = [
   ['top', 'Overview'],
-  ['work', 'Selected work'],
+  ['work', 'Work'],
   ['experience', 'Experience'],
-  ['more', 'More projects'],
-  ['projects', 'Open source'],
   ['writing', 'Writing']
 ];
-const section = /^\/work\/(iepos|customer-systems)\/?$/.test(Astro.url.pathname) ? 'more' : 'work';
-const initialSection = home ? 0 : sections.findIndex(([id]) => id === section);
+const initialSection = home ? 0 : sections.findIndex(([id]) => id === 'work');
 ---
 <header class:list={['profile', {'story-profile': !home}]}>
   <a class="identity" href={home ? '#top' : '/'}>
@@ -17,7 +14,7 @@ const initialSection = home ? 0 : sections.findIndex(([id]) => id === section);
       <img
         src="/david-tanis-480.webp"
         srcset="/david-tanis-480.webp 480w, /david-tanis-960.webp 960w"
-        sizes="(max-width: 48rem) min(30vw, 9rem), 14rem"
+        sizes="(max-width: 48rem) min(24vw, 7rem), 14rem"
         width="224" height="224" alt="" fetchpriority="high"
       />
     </span>
@@ -51,7 +48,7 @@ const initialSection = home ? 0 : sections.findIndex(([id]) => id === section);
     function update() {
       let current = 0;
       targets.forEach((el, i) => {
-        if (el!.getBoundingClientRect().top < window.innerHeight * .32) current = i;
+        if (window.scrollY > 2 && el!.getBoundingClientRect().top < Math.min(window.innerHeight * .32, 220)) current = i;
       });
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         const target = targets.findIndex(el => '#' + el!.id === window.location.hash && el!.getBoundingClientRect().top >= 0);
@@ -70,3 +67,20 @@ const initialSection = home ? 0 : sections.findIndex(([id]) => id === section);
     new ResizeObserver(update).observe(document.querySelector('main')!);
   }
 </script>
+
+<style>
+  @media (max-width: 48rem) {
+    .profile .portrait { width: min(24vw, 7rem) }
+    .profile .identity { gap: .9rem }
+    .profile .profile-actions { display: flex; margin-top: .85rem }
+    .profile .profile-actions > a { min-height: 2.65rem; display: inline-flex; align-items: center }
+    .profile:not(.story-profile) nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .5rem;
+      font-size: clamp(.78rem, 3.6vw, .925rem);
+      margin: .95rem 0 1.55rem;
+    }
+    .profile nav a { display: inline-flex; align-items: center; min-height: 2.75rem }
+  }
+</style>
