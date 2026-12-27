@@ -3,12 +3,12 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 import Screenshot from '../../components/Screenshot.astro';
 ---
 <CaseStudy
-  name="iepOS"
-  heading="Keeping teachers in control of AI drafts"
-  summary="A student’s score should stay the same even if the AI model changes. I designed iepOS so teachers can use AI to draft learning goals while a separate set of rules measures progress."
+  name="iepOS prototype"
+  heading="Prototyping an IEP drafting tool"
+  summary="We built a prototype to test whether AI could help teachers write learning goals while separate rules measured student progress. The proposed school pilot never began. The examples below use fictional students."
   role="Product design and engineering"
-  facts={[['Scope', 'Classroom, IEP and Section 504 plans'], ['Pilot status', 'Proposed for two schools, pending funding']]}
-  next="customer-systems" nextName="Customer orders and bookings"
+  facts={[['Scope', 'Classroom, IEP and Section 504 plans'], ['Project status', 'Prototype only. No school rollout.']]}
+  next="project-portal" nextName="Engineering portal"
 >
   <h2>Turning a reading goal into something measurable</h2>
   <p>Jordan, a fictional seventh grader, reads 85 words per minute with 90% accuracy. His goal is to “read faster and more smoothly.” His teacher still needs a target and a schedule for checking progress.</p>
@@ -18,18 +18,18 @@ import Screenshot from '../../components/Screenshot.astro';
   <Screenshot screen="review" />
 
   <h2>When a draft goes beyond the evidence</h2>
-  <p>Reading speed alone can’t tell a family that a student is “below grade level.” In my tests, iepOS flagged that phrase when it appeared without a source. Citing an assessment such as NWEA MAP cleared the warning. The teacher still has to verify the claim.</p>
+  <p>Reading speed alone can’t tell a family that a student is “below grade level.” In testing, iepOS flagged that phrase when it appeared without a source. Citing an assessment such as NWEA MAP cleared the warning. The teacher still has to verify the claim.</p>
   <p>The audit log records which model handled the request, whether the software used a fallback template and how many warnings it raised. Approval is a separate step. The system checks the reviewer’s role and access to the student’s record before saving a goal.</p>
 
   <h2>Testing the scoring rules</h2>
-  <p>In one test, I reversed the order of three reading results and got the same score. In another, a single result of 80% met the target, but the system still asked for more evidence before reporting a trend.</p>
+  <p>Reversing the order of three reading results in one test left the score unchanged. In another test, a single result of 80% met the target, but the system still asked for more evidence before reporting a trend.</p>
   <p>A separate database test checks that a request from one school cannot retrieve another school’s records.</p>
   <h2>Following a student’s progress</h2>
-  <p>In the school demo, choose a student from the roster and compare their results across subjects. The progress chart gives the teacher a record to check against any proposed wording.</p>
+  <p>The prototype let teachers select a student from a sample roster and compare progress across subjects before reviewing a draft.</p>
   <Screenshot screen="principal" />
   <div class="resources">
-    <a class="action" href="https://www.zldagroup.com/labs/iepos/#admin">Try the student roster ↗</a>
-    <a class="action" href="https://iepos.zldagroup.com/">Explore iepOS ↗</a>
+    <a class="action" href="https://www.zldagroup.com/labs/iepos/#admin">View the sample roster ↗</a>
+    <a class="action" href="https://iepos.zldagroup.com/">View the prototype ↗</a>
   </div>
   <p class="stack-note">Next.js, TypeScript, Prisma and PostgreSQL.</p>
 </CaseStudy>

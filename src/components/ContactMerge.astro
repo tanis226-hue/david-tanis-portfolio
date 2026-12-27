@@ -1,0 +1,91 @@
+---
+const stored = { value: 'Rina Bell', source: 'Contact form', confidence: 80 };
+const incoming = { value: 'Rina M. Bell', source: 'Meeting notes' };
+const scores = [65, 80, 95];
+---
+
+<div class="merge" data-contact-merge>
+  <div class="intro">
+    <strong>Contact name</strong>
+    <span>Fictional example</span>
+  </div>
+  <dl>
+    <div>
+      <dt>Stored at {stored.confidence}%</dt>
+      <dd>{stored.value}<span>{stored.source}</span></dd>
+    </div>
+    <div>
+      <dt>Incoming</dt>
+      <dd>{incoming.value}<span>{incoming.source}</span></dd>
+    </div>
+  </dl>
+  <fieldset>
+    <legend>Incoming confidence</legend>
+    <div class="scores">
+      {scores.map(score => (
+        <label data-score={score}>
+          <input type="radio" name="merge-confidence" value={score} checked={score === scores[0]} />
+          <span>{score}%</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="outcome" role="status" aria-atomic="true">
+    {scores.map(score => {
+      const replace = score > stored.confidence;
+      const symbol = replace ? '>' : score === stored.confidence ? '=' : '<';
+      const alternate = replace ? stored : { ...incoming, confidence: score };
+      return (
+        <div class="decision" data-result={score}>
+          <div class="summary">
+            <strong data-current>{replace ? 'Update to' : 'Keep'} {replace ? incoming.value : stored.value}</strong>
+            <code>{score}% {symbol} {stored.confidence}%</code>
+          </div>
+          <div data-history>
+            Field history retains <b>{alternate.value}</b> from {replace ? 'the ' : ''}{alternate.source.toLowerCase()} at {alternate.confidence}% confidence.
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .merge { container-type:inline-size; margin:1.45rem 0 1.65rem; padding:clamp(1rem,3vw,1.75rem); background:var(--wash); border-radius:18px; line-height:1.45; font-variant-numeric:tabular-nums }
+  .intro, .summary { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem }
+  .intro strong { font-size:1.22rem; letter-spacing:-.034em }
+  .intro span, dt, dd span { color:var(--quiet); font-size:.87rem; font-weight:450 }
+  dl { display:grid; grid-template-columns:1fr 1fr; margin:1.08rem 0 0; padding:1rem 0; border-block:1px solid #d2def3 }
+  dl > div + div { border-left:1px solid #d2def3; padding-left:clamp(.8rem,4cqi,2rem) }
+  dd { margin:.18rem 0 0; font-size:1.09rem; font-weight:630; letter-spacing:-.02em }
+  dd span { display:block; margin-top:.08rem; letter-spacing:normal }
+  fieldset { min-width:0; margin:1.1rem 0; padding:0; border:0 }
+  legend { float:left; padding:0; line-height:44px; font-size:.96rem; font-weight:590; letter-spacing:-.014em }
+  .scores { display:grid; grid-template-columns:repeat(3,1fr); width:48%; margin-left:auto; gap:.35rem }
+  label { position:relative; cursor:pointer }
+  input { position:absolute; width:1px; height:1px; clip-path:inset(50%) }
+  label span { display:grid; place-items:center; min-height:44px; background:var(--paper); color:var(--accent); font-size:.93rem; font-weight:620; border:1px solid #c9d6ed; border-radius:8px }
+  label:hover span { border-color:var(--accent) }
+  input:focus-visible + span { outline:3px solid var(--accent); outline-offset:2px }
+  input:checked + span { background:var(--accent); color:white; border-color:var(--accent) }
+  .outcome { padding:1rem 1.1rem; background:var(--paper); border-radius:12px }
+  .decision { display:none }
+  .merge:has([value="65"]:checked) [data-result="65"],
+  .merge:has([value="80"]:checked) [data-result="80"],
+  .merge:has([value="95"]:checked) [data-result="95"] { display:block }
+  .summary { color:var(--accent); font-size:1.09rem; letter-spacing:-.02em }
+  code { font:550 .92rem/1.4 ui-monospace,Consolas,monospace }
+  [data-history] { margin-top:.35rem; color:var(--body); font-size:.93rem; text-wrap:pretty }
+  b { font-weight:620 }
+  @container (max-width:26rem) {
+    legend { float:none; line-height:1.4; margin-bottom:.6rem }
+    .scores { width:100% }
+    .outcome { padding:.85rem }
+    .intro strong { font-size:1.1rem }
+    dd, .summary { font-size:1rem }
+    .intro span, dt, dd span { font-size:.81rem }
+  }
+  @container (max-width:21rem) {
+    .summary { flex-direction:column }
+  }
+</style>

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
 	// Keep in sync with the Sitemap line in public/robots.txt.
-	site: 'https://tanis.zldagroup.com',
+	site: 'https://david-tanis.netlify.app',
 	output: 'static',
 	integrations: [sitemap()],
 	build: {

@@ -1,29 +1,23 @@
 ---
+import BillingReview from '../../components/BillingReview.astro';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 ---
 <CaseStudy
   name="Studio+"
   period="June 2024 – October 2025"
   heading="Cutting missed billings by 80% across six offices"
-  summary="A project manager knew when the design team reached a milestone. Finance knew what the contract allowed the firm to invoice. I introduced a billing audit that brought those two pieces of information together and reduced missed billings by 80%."
+  summary="A project manager knew when a design team reached a milestone. Finance knew what the contract allowed the firm to bill. A weekly audit gave both teams a way to catch completed work that still needed an invoice."
   role="Project Administrator"
   facts={[['Portfolio', '150+ active projects across six offices'], ['Review cycle', 'Weekly with project and finance leaders']]}
-  next="iepos" nextName="iepOS"
+  next="not-so-classic-cluster" nextName="Not So Classic Cluster"
 >
   <h2>Where the gap appeared</h2>
-  <p>My responsibilities ran from contract setup and time tracking through invoicing and forecasting. That gave me a view of the same project at different stages. A phase could be complete in the project manager’s eyes while finance was still waiting for the information it needed to bill.</p>
-  <p>I reviewed the checks teams used and standardized how they compared the work completed with the work already billed. For a milestone contract, three questions illustrate the audit.</p>
-  <table class="review-table">
-    <caption>Example of a milestone review</caption>
-    <thead><tr><th scope="col">Record</th><th scope="col">Question to resolve</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Contract</th><td>Which milestone allows us to invoice?</td></tr>
-      <tr><th scope="row">Project status</th><td>Has the team completed that phase?</td></tr>
-      <tr><th scope="row">Billing history</th><td>Has the invoice gone out?</td></tr>
-    </tbody>
-  </table>
+  <p>A project manager could mark a phase complete while finance was still waiting for the details it needed to bill. Managing contract setup, time tracking, invoicing and forecasting gave me a view of where that handoff broke down.</p>
+  <p>My weekly audit combined the checks individual teams already used into one review that worked across all six offices. For a milestone contract, three questions tell the team whether an invoice is due.</p>
+  <div class="example" id="review"><BillingReview /></div>
 
   <h2>How the weekly reviews worked</h2>
-  <p>I worked with four managing principals, four principals, about ten project managers and finance leadership. Each week we compared spending with the budget, reviewed staffing needs and updated revenue forecasts as milestones changed.</p>
-  <p>Those reviews brought two questions together. What work did we expect to finish next, and had we invoiced everything we’d already earned?</p>
+  <p>Four managing principals, four principals, about ten project managers and finance leadership took part in the reviews. Each week we compared spending with the budget, reviewed staffing needs and updated revenue forecasts as milestones changed.</p>
+  <p>That put two questions on the same agenda. What work did we expect to finish next? Had we invoiced everything we’d already earned?</p>
 </CaseStudy>
+<style>.example {margin-block:1.25rem}</style>

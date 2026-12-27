@@ -64,37 +64,10 @@ const ogImage = new URL('/og-david-tanis.jpg', Astro.site).href;
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
-    <div class="layout">
-      <Masthead />
-      <main id="main">
-        <slot />
-        <SiteFooter />
-      </main>
-    </div>
-    <script>
-      if (document.querySelector('.story') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(entries => {
-          for (const {target, isIntersecting} of entries) {
-            if (!isIntersecting) continue;
-            observer.unobserve(target);
-            if (target.getBoundingClientRect().top > 0 && !target.matches(':focus-within, :target')) {
-              target.classList.add('arriving');
-            }
-          }
-        });
-        const blocks = document.querySelectorAll(
-          '.story > h2, .story .capture, footer'
-        );
-        for (const block of blocks) {
-          if (block.getBoundingClientRect().top >= innerHeight) observer.observe(block);
-        }
-      }
-    </script>
+    <Masthead />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>
-
-<style>
-  @media (max-width: 48rem) {
-    .layout { padding-top: 1.2rem }
-  }
-</style>

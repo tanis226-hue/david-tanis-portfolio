@@ -7,25 +7,21 @@ const results = [
 ];
 ---
 <section id="impact" class="impact" aria-labelledby="impact-title">
+  <div class="wrap">
   <h2 id="impact-title">Selected impact</h2>
   <ul>
     {results.map(({value,label,href}) => (
       <li><a href={href}><span>{value}</span>{label}</a></li>
     ))}
   </ul>
+</div>
 </section>
 
 <style>
-  .impact { margin-top: 1.7rem; container-type: inline-size }
-  h2 { color: var(--accent); font-size: 1rem; font-weight: 600; letter-spacing: -.014em }
-  ul { padding: 0; margin-top: .75rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.7rem; list-style: none }
-  a { display: grid; grid-template-columns: var(--number, 7.85rem) 1fr; height: 100%; align-items: center; color: var(--body); font-size: .9rem; line-height: 1.43; text-wrap: pretty; letter-spacing: -.01em }
-  li:nth-child(even) { --number: 4.8rem }
-  span { color: var(--ink); font: 400 1.76rem/1.15 var(--display); letter-spacing: -.042em; white-space: nowrap }
-  a:is(:hover,:focus-visible), a:is(:hover,:focus-visible) span { color: var(--accent) }
-  @container (max-width: 39rem) {
-    ul { gap: 1.05rem 1.1rem }
-    a { grid-template-columns: 1fr; gap: .22rem; font-size: .86rem }
-    span { font-size: clamp(1.38rem, 7.8cqw, 1.75rem) }
-  }
+  .impact { padding-block: 2.5rem; background:var(--wash) }
+  h2 { font-size:1.2rem; margin-bottom:1.38rem; letter-spacing:-.025em }
+  ul { padding:0; display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:1.75rem; list-style:none }
+  a { display:block; color:var(--body); line-height:1.42; letter-spacing:-.012em; text-wrap:pretty }
+  span { display:block; color:var(--accent); margin-bottom:.52rem; font-weight:660; font-size:clamp(1.9rem,3vw,2.62rem); line-height:1.15; letter-spacing:-.05em }
+  @media(max-width:53rem) { ul { grid-template-columns:1fr 1fr; gap:1.55rem 1rem } a { font-size:.9rem } span { font-size:clamp(1.48rem,5.6vw,2rem) } }
 </style>

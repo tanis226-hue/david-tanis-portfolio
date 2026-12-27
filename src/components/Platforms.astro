@@ -1,0 +1,90 @@
+---
+import AdminArchitecture from './AdminArchitecture.astro';
+import Screenshot from './Screenshot.astro';
+
+interface Props { preview?:boolean }
+const {preview=false} = Astro.props;
+const views = [
+  {
+    screen: 'systems', label: 'Monitoring',
+    note: 'The dashboard tracks uptime, response times and errors. A gap in health reports triggers an outage alert.',
+    icon: 'M2 12h5l3-8 4 16 3-8h5'
+  },
+  {
+    screen: 'design', label: 'Architecture',
+    note: 'React and React Native share a Node.js API. It connects sales and operations by ID, keeping each set of records separate.',
+    icon: 'M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4 M5 16v-4h14v4'
+  },
+  {
+    screen: 'client', label: 'Client portal',
+    note: 'The API checks membership before returning a client’s documents, invoices and requests.',
+    icon: 'M3 5h18v14H3z M3 9h18 M9 9v10'
+  },
+  {
+    screen: 'support', label: 'Support desk',
+    note: 'Staff can triage tickets across accounts. Clients see only conversations for their own organization.',
+    icon: 'M5 17H3V4h18v13h-9l-5 4v-4H5z M7 9h10 M7 12h6'
+  }
+] as const;
+
+---
+<div id={preview ? "admin-views" : "admin"} data-admin-views class:list={[{"preview":preview}]}>
+  <div class="views" role="group" aria-label="ZLDA Admin views">
+    {views.map(({screen,label,icon},i) => (
+      <button type="button" aria-pressed={String(i===0)} aria-controls={'screen-'+screen} data-view={screen}>
+        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+        {label}
+      </button>
+    ))}
+  </div>
+  {views.map(({screen,note}) => (
+    <div id={'screen-'+screen}>
+      {screen === 'design' ? <AdminArchitecture/> : <Screenshot screen={screen}/>}
+      {!preview && <p>{note}</p>}
+    </div>
+  ))}
+</div>
+
+<script>
+  const admin = document.querySelector<HTMLElement>('[data-admin-views]')!;
+  const controls = Array.from(admin.querySelectorAll<HTMLButtonElement>('button[data-view]'));
+  const show = (next: HTMLButtonElement) => {
+    for (const button of controls) {
+      const selected = button === next;
+      button.setAttribute('aria-pressed',String(selected));
+      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = !selected;
+    }
+  };
+  controls.forEach(button=>button.addEventListener('click',()=>show(button)));
+  show(controls[0]);
+  admin.classList.add('ready');
+</script>
+
+<style>
+  #admin {margin-block:1.8rem}
+  .preview {display:flex;flex-direction:column;container-type:inline-size}
+  .preview :global(.capture){margin:0}
+  .preview :global(.capture-link),.preview :global(.diagram){aspect-ratio:1.78}
+  .preview :global(.diagram){display:grid;align-items:center}
+  .preview :global(.map){margin:0 13cqw}
+  .preview :global(.map .node){padding-inline:1.25cqw}
+  .preview :global(figcaption){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .preview .views{order:1;margin:6px 0 0}
+  .preview .views button{font-size:.85rem;min-height:42px;padding:0 .2rem;border-bottom-color:transparent;white-space:nowrap}
+  .preview .views button[aria-pressed=true], .preview .views button:hover {border-color:currentColor}
+  .preview button svg{display:none}
+  @container(max-width:513px){
+    .preview :global(.map){margin:0 3cqw;grid-template-rows:15cqw 5cqw 13cqw 5cqw 15cqw}
+    .preview :global(.node:not(.service) svg){display:none}
+    .preview :global(.map .node){padding:0;gap:0}
+    .preview :global(.map .service){padding-inline:3cqw;gap:1.6cqw}
+    .preview.ready .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  #admin :global(.capture){margin:0}
+  #admin p {font-size:.96rem;line-height:1.5;margin-top:.65rem}
+  .views {display:none; margin-bottom:1rem}
+  .ready .views {display:grid;grid-template-columns:repeat(4,1fr)}
+  button {display:flex;align-items:center;justify-content:center;gap:.42rem;min-height:48px;font-size:.93rem;letter-spacing:-.02em;color:var(--body);font-weight:560;background:none;border:none;border-bottom:2px solid var(--line)}
+  button:hover,button[aria-pressed=true] {color:var(--accent); border-color:currentColor}
+  @media (max-width:43rem) { .ready .views {grid-template-columns:repeat(2,1fr)} button {font-size:.865rem} }
+</style>

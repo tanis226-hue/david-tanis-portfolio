@@ -1,4 +1,5 @@
 ---
+import WeightedForecast from '../../components/WeightedForecast.astro';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Architecture from '../../components/Architecture.astro';
 import DecisionExample from '../../components/DecisionExample.astro';
@@ -6,23 +7,25 @@ import DecisionExample from '../../components/DecisionExample.astro';
 <CaseStudy
   name="Chris-Tel Construction"
   period="September 2026 – Present"
-  heading="Setting technology strategy for a regional contractor"
-  summary="I joined Chris-Tel to manage HubSpot and reporting for business development. One of my first decisions was which work we could handle in-house. I went on to write the company’s technology strategy and lead the rollout of its internal platform on Microsoft Azure."
+  heading="One sales forecast for three directors"
+  summary="At Chris-Tel’s monthly review, executives can now trace a change in the forecast to a single bid. My role grew from managing HubSpot and business development reporting to writing the company’s technology strategy and leading the launch of its internal platform on Microsoft Azure."
   role="Business Analytics Specialist"
   facts={[['Scope', 'Strategy, architecture and delivery'], ['Production launch', 'Under three months']]}
-  next="not-so-classic-cluster" nextName="Not So Classic Cluster"
+  next="healthcare" nextName="Physician operations"
 >
-  <h2 id="investment">What we could do in-house</h2>
-  <p>An outside firm had proposed configuring HubSpot for us. I compared its proposal line by line with what our business development team needed. We took on the implementation ourselves, avoided the consulting fees and covered work the proposal had left out.</p>
-  <p>I used the same approach across the technology budget. For each option, I weighed licensing and implementation against the cost of developing and supporting it internally. The broader review identified <strong>over $78,000 in projected first-year savings</strong>.</p>
+  <h2 id="investment">Which work belonged in-house?</h2>
+  <p>An outside firm offered to configure HubSpot. A line-by-line comparison with the business development team’s requirements revealed gaps in the proposal. We handled the implementation in-house, covered the missing work and avoided the consulting fees.</p>
+  <p>The same comparison applied to the rest of the technology budget. For each option, we compared licensing and implementation fees with the cost of building and supporting the software internally. The review identified <strong>over $78,000 in projected first-year savings</strong>.</p>
 
-  <h2>Designing the dashboard around the meeting</h2>
-  <p>The monthly executive meeting gave me the outline for the dashboard. Three directors tracked their own project pipelines. Leaders needed to see them together, then drill into an individual pipeline without losing their place.</p>
-  <p>I organized the HubSpot dashboards around the questions leadership asks, from which jobs we’re pursuing to where we win and lose. In the internal platform, executives can switch between the total value and a forecast weighted by the likelihood of winning. A daily snapshot lets them explain what changed since the last review.</p>
+  <h2>What changed since last month?</h2>
+  <p>Each of the three directors tracked a separate pipeline. Executives needed to see the company total and still be able to follow a change back to one director’s projects. The HubSpot dashboards show which jobs the company is pursuing and where it wins or loses.</p>
+  <p>On the internal platform, executives can switch between the full value of the bids and a forecast that accounts for the likelihood of winning each one. A nightly snapshot preserves both views. If the forecast rises while the bid total stays flat, leaders can check which odds changed.</p>
+
+  <div id="forecast"><WeightedForecast /></div>
 
   <h2>Deciding what comes next</h2>
-  <p>I worked with executives on priorities and wrote a four-phase plan. Marketing and business development came first. The roadmap then moves to field operations and client reporting, followed by finance and selected HR workflows. The last phase focuses on improving the experience and making releases easier to manage.</p>
-  <p>Testing and recovery mattered from the first release. I kept later features switched off until the people responsible for each workflow were ready to use them.</p>
+  <p>Executive priorities shaped the four-phase plan. Marketing and business development came first. Field operations and client reporting come next, followed by finance and selected HR workflows. The final phase focuses on making the platform easier for staff to use and releases easier to manage.</p>
+  <p>Testing and recovery were part of the first release. Later features stayed off until the teams responsible for each workflow were ready to use them.</p>
 
   <Architecture title="How the platform works" paths={[
     {
@@ -32,7 +35,7 @@ import DecisionExample from '../../components/DecisionExample.astro';
         ['Azure platform', 'A nightly import preserves a dated copy of the pipeline.'],
         ['Executive review', 'Leaders compare two dates and inspect the underlying records.']
       ],
-      check: 'A rehearsal caught an older import overwriting current deal details. I gave HubSpot priority for those fields. Running the imports in either order then produced the same values.'
+      check: 'A rehearsal caught an older import overwriting current deal details. Once HubSpot took priority for those fields, running the imports in either order produced the same values.'
     },
     {
       label: 'AI permissions',
@@ -48,19 +51,20 @@ import DecisionExample from '../../components/DecisionExample.astro';
       steps: [
         ['Automated tests', 'Checks run against the version scheduled for release.'],
         ['Staged access', 'A department can pilot a feature before wider rollout.'],
-        ['Recovery', 'I can switch off a feature or roll back the release.']
+        ['Recovery', 'The team can switch off a feature or roll back the release.']
       ],
-      check: 'I also tested a separate failure scenario by restoring a production backup in an isolated environment and comparing the recovered data with the source.'
+      check: 'A separate recovery test restored a production backup in an isolated environment and compared the recovered data with the source.'
     }
   ]} />
 
   <h2 id="ai">Controlling AI costs and checking answers</h2>
-  <p>I trained the business development team to use Claude for opportunity intake and executive updates. For the executive assistant, I added a monthly spending limit. Administrators get a warning as usage approaches the limit, and new requests pause once the budget is spent.</p>
-  <p>To test answer quality, I designed questions around fictional records and checked the expected answers against the data. One asks for costs held in an accounting system the assistant can’t access. A believable estimate fails. The right response is to say the data is unavailable.</p>
+  <p>The business development team learned to use Claude to record new opportunities and prepare executive updates. The executive assistant has a monthly spending limit. Administrators get a warning as usage approaches the limit, and new requests pause once the budget runs out.</p>
+  <p>Fictional records make it possible to verify each answer against a known result. One test asks for costs from an accounting system the assistant can’t access. Even a plausible estimate fails that test. The assistant should explain that the data is unavailable.</p>
 
   <DecisionExample type="access" />
   <h2 id="rollout">What changed after launch</h2>
   <p>We piloted the platform with live data and opened access to staff in stages. The team now prepares recurring reports from CRM records and uses a shared library to generate résumés and project sheets for proposals.</p>
-  <p>To see whether the library saves time, I chose two measures. Starting when the team opens a proposal, we can track how long it takes to download the first document and how long it takes to assemble the full set.</p>
+  <p>Two measures can tell us whether the library saves time. Both start when the team opens a proposal. The first tracks the time to download one document and the second tracks the time to assemble the full set.</p>
   <a class="action" href="https://www.zldagroup.com/insights/cost-discipline-for-ai">Read my approach to evaluating AI costs ↗</a>
 </CaseStudy>
+<style>#forecast {margin-top:1.45rem}</style>

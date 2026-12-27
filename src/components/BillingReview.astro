@@ -1,0 +1,93 @@
+<div class="review" data-billing-review>
+  <div class="review-title">
+    <h3>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4.5" width="16" height="17" rx="2" />
+        <rect x="8" y="2" width="8" height="5" rx="1.5" fill="var(--wash, #eff4fe)" />
+        <path d="m8.5 14 2.3 2.3 4.7-5" />
+      </svg>
+      Milestone review
+    </h3>
+    <span>Sample project</span>
+  </div>
+  <fieldset aria-label="Design phase billing checklist" disabled>
+    <label><input type="checkbox" name="allowed" checked /> The contract allows billing for this phase.</label>
+    <label><input type="checkbox" name="completed" checked /> The team finished the design work.</label>
+    <label><input type="checkbox" name="invoiced" /> Finance sent the invoice.</label>
+  </fieldset>
+  <div class="result" role="status" aria-atomic="true">
+    <strong>Ready to invoice</strong>
+    <span>2 of 3 checked</span>
+  </div>
+  <progress max="3" value="2" aria-label="Billing conditions met"></progress>
+</div>
+
+<script>
+  for (const panel of document.querySelectorAll('[data-billing-review]')) {
+    const checks = panel.querySelector('fieldset')!;
+    const action = panel.querySelector('.result strong')!;
+    const count = panel.querySelector('.result span')!;
+    const bar = panel.querySelector('progress')!;
+    const update = () => {
+      const allowed = checks.querySelector<HTMLInputElement>('[name="allowed"]')!.checked;
+      const completed = checks.querySelector<HTMLInputElement>('[name="completed"]')!.checked;
+      const invoiced = checks.querySelector<HTMLInputElement>('[name="invoiced"]')!.checked;
+      const total = checks.querySelectorAll(':checked').length;
+      let next = 'Ready to invoice';
+      if (invoiced) next = allowed && completed ? 'Billing complete' : 'Review the invoice with finance';
+      else if (!allowed) next = 'Check the contract terms';
+      else if (!completed) next = 'Wait for design completion';
+      action.textContent = next;
+      count.textContent = `${total} of 3 checked`;
+      bar.value = total;
+    };
+    checks.disabled = false;
+    checks.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .review {
+    container-type: inline-size;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(18px, 2vw, 28px);
+    background: var(--wash, #eff4fe);
+    border-radius: 18px;
+    color: var(--ink);
+    font: 1rem/1.4 var(--sans);
+  }
+  .review-title, .result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1.25rem; font-weight: 660; letter-spacing: -.035em }
+  svg { color: var(--accent); flex: none }
+  span { font-size: .875rem; color: var(--quiet); font-variant-numeric: tabular-nums }
+  fieldset { min-width: 0; margin: 17px 0; border: 0; padding: 0 16px; background: white; border-radius: 12px }
+  label { display: flex; align-items: center; min-height: 50px; padding-block: 11px; gap: 12px; cursor: pointer; font-size: .96rem; letter-spacing: -.012em }
+  label + label { border-top: 1px solid #e1e7f2 }
+  label:hover, label:focus-within { color: var(--accent) }
+  input { margin: 0; width: 19px; height: 19px; flex: none; accent-color: var(--accent); cursor: pointer }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+  strong { color: var(--accent); font-size: 1.08rem; font-weight: 640; letter-spacing: -.025em }
+  progress { display: block; appearance: none; width: 100%; height: 6px; margin-top: 10px; border: 0; border-radius: 6px; background: #d7e1f6; color: var(--accent); overflow: hidden }
+  progress::-webkit-progress-bar { background: transparent }
+  progress::-webkit-progress-value { background: var(--accent); border-radius: 6px }
+  progress::-moz-progress-bar { background: var(--accent); border-radius: 6px }
+  @media (prefers-reduced-motion: no-preference) {
+    progress::-webkit-progress-value { transition: width .22s ease }
+    progress::-moz-progress-bar { transition: width .22s ease }
+  }
+  @container (max-width: 21rem) {
+    h3 { font-size: 1.125rem }
+    .review-title span { width: 100%; padding-left: 31px }
+    span { font-size: .81rem }
+    fieldset { padding-inline: 12px }
+    label { font-size: .9rem; gap: 10px }
+  }
+</style>

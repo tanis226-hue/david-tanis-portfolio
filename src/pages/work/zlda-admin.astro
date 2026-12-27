@@ -1,0 +1,51 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Platforms from '../../components/Platforms.astro';
+import ContactMerge from '../../components/ContactMerge.astro';
+---
+<CaseStudy
+  name="ZLDA Admin"
+  heading="Building ZLDA Admin"
+  summary="At ZLDA Group, a sale starts in our CRM and a client’s work lives in a separate system. My job was to connect the two without copying internal notes, costs or another customer’s records into the portal."
+  role="Co-founder and business systems architect"
+  facts={[['Web and mobile', 'React, React Native and Expo'], ['API and data', 'Node.js and PostgreSQL']]}
+  next="project-portal" nextName="Engineering portal"
+>
+  <Platforms />
+  <h2>From a website inquiry to a client account</h2>
+  <p>The CRM and the operations platform keep separate records. Linking a lead ID to an organization ID lets staff follow a client back to the original conversation without copying private notes into the client’s workspace.</p>
+  <ol class="sequence">
+    <li><strong>Receive the inquiry</strong>The webhook recognizes a repeated submission and avoids creating a second lead.</li>
+    <li><strong>Link the account</strong>Staff select an existing organization or create one. A second conversion of that lead returns an HTTP 409 conflict.</li>
+    <li><strong>Start onboarding</strong>The team can start a checklist for the linked organization. An audit entry records who made the connection.</li>
+  </ol>
+
+  <h2 id="merge">What happens when an AI tool disagrees with the CRM?</h2>
+  <p>A tool might find a new website and a less reliable spelling of a contact’s name in the same request. The API evaluates each field separately. It can save the website and keep the original name.</p>
+  <p>Try changing the confidence score for the incoming name. The stored value wins a tie. The field history keeps the alternate value and its source so the team can check the decision later.</p>
+  <ContactMerge />
+  <p>The score comes from the tool that supplied the field. It helps resolve a conflict, but it doesn’t prove the spelling is correct. A PostgreSQL transaction locks the matched record during the comparison and saves the changes and field history together.</p>
+
+  <h2>One ticket, two views</h2>
+  <p>Look for “Slow queue at Dock B” in both screenshots. It’s ticket 218 for Bayline Boatworks, a fictional client. The support team can compare its priority with other clients’ tickets. Bayline sees its own requests and replies.</p>
+  <a class="action" href="#admin">Compare the support desk and client portal</a>
+
+  <h2>Monitoring the apps behind the tickets</h2>
+  <p>Business apps report traffic, errors and response times to ZLDA Admin. If a server stops reporting, the monitoring service can open an outage. A support lead can check the timing against a client’s report before responding.</p>
+  <div class="resources">
+    <a href="https://www.zldagroup.com/work/#admin">Try the ZLDA Admin walkthrough ↗</a>
+    <a href="https://www.zldagroup.com/labs/zlda-crm/">Explore the CRM demo ↗</a>
+  </div>
+</CaseStudy>
+<style>
+  .sequence {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem; margin:1.35rem 0; padding:1.6rem 0; border-block:1px solid var(--line); list-style:none;counter-reset:step}
+  .sequence li {color:var(--body);line-height:1.55;font-size:.96rem;counter-increment:step}
+  .sequence strong {display:block;color:var(--ink);letter-spacing:-.02em;line-height:1.3;font-size:1.03rem; margin-bottom:.55rem}
+  .sequence li::before {content:counter(step, decimal-leading-zero);display:block;margin-bottom:.55rem;color:var(--accent);font-size:.9rem;font-weight:650}
+  @media(max-width:44rem) {
+    .sequence {grid-template-columns:1fr;gap:1.2rem}
+    .sequence li {padding-left:2.2rem;position:relative}
+    .sequence li::before {position:absolute;left:0;top:0}
+    .sequence strong {margin-bottom:.25rem}
+  }
+</style>

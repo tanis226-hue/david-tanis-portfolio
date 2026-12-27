@@ -1,0 +1,135 @@
+---
+import Platforms from './Platforms.astro';
+import ClusterFilm from './ClusterFilm.astro';
+import WeightedForecast from './WeightedForecast.astro';
+import PortalDemo from './PortalDemo.astro';
+import BillingReview from './BillingReview.astro';
+import DecisionExample from './DecisionExample.astro';
+const pieces = [
+  {
+    id:'admin', link:'/work/zlda-admin/', title:'ZLDA Admin',
+    role:'Co-founder and systems architect',
+    text:'My work on ZLDA Admin connects our CRM to the client portal. The Node.js API checks AI edits field by field and logs each change in PostgreSQL.'
+  },
+  {
+    id:'cluster', link:'/work/not-so-classic-cluster/', title:'BMW E30 digital cluster',
+    role:'Co-founder, Not So Classic Cluster',
+    text:'Jean Stanis built the hardware. For our Kickstarter relaunch, my pricing model showed how supplier costs and campaign fees would affect margins on the first 500 units.'
+  },
+  {
+    id:'garage', link:'/work/customer-systems/#garage', title:'The Usual Suspects Garage',
+    role:'Parts storefront and order management',
+    text:'Drivers can order the same part with different mounting instructions. The Next.js checkout saves each configuration and its price in PostgreSQL so the crew knows exactly what to build.',
+    web:'garage-shop.jpg', app:'garage-store.webp', alt:'The Usual Suspects Garage website and its mobile parts store.'
+  },
+  {
+    id:'bakery', link:'/work/customer-systems/#bakery', title:'Marie’s Caribbean Bakery',
+    role:'Ordering and kitchen operations',
+    text:'My work on pickup limits included testing four simultaneous orders for two remaining slots. The checkout accepted two. Canceling one order reopened exactly one slot.',
+    web:'marie-desktop.webp', app:'marie-cakes.webp', alt:'Marie’s bakery website and mobile cake selection.'
+  },
+  {
+    id:'portal', link:'/work/project-portal/', title:'Engineering portal',
+    role:'The Usual Suspects Garage',
+    text:'My database design links a circuit board revision to the decision behind it. The team can follow the same relationship in reverse to see every board a change affects.'
+  },
+  {
+    id:'construction', link:'/work/construction/', title:'Sales forecasting',
+    role:'Chris-Tel Construction',
+    text:'At Chris-Tel, my role included leading the Azure rollout and connecting three HubSpot pipelines. Nightly snapshots let directors trace a change in the forecast back to a single bid.'
+  },
+  {
+    id:'healthcare', link:'/work/healthcare/', title:'Physician operations',
+    role:'Healthcare contract',
+    text:'Ten administrators used about 20 spreadsheets to support more than 80 physicians. My contract covered the transition to one Azure system and training the team on the new reminder rules.'
+  },
+  {
+    id:'billing', link:'/work/billing-audit/', title:'Milestone billing audit',
+    role:'Studio+',
+    text:'During weekly reviews, project managers and finance compared contracts, completed work and invoices across six offices. Missed billings fell by 80%.'
+  }
+];
+---
+<section id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Projects</h2>
+  <div id="platforms" class="gallery">
+    {pieces.map(({id,link,title,role,text,web,app,alt})=>(
+      <article id={id} class:list={[{visual:web || id==="cluster" || id==="admin"}]}>
+        <div class="heading">
+          <h3><a href={link}>{title}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p class="role">{role}</p>
+        </div>
+        <p class="note">{text}</p>
+        <div class="sample">
+          {id==='admin' && <Platforms preview/>}
+          {id==='cluster' && <ClusterFilm/>}
+          {web && app && <a class="devices" href={link} aria-label={'View project for '+title}>
+            <img class="web" src={'/screens/'+web} alt={alt} loading="lazy"/>
+            <div class="phone"><img src={'/screens/'+app} alt="" loading="lazy"/></div>
+          </a>}
+          {id==='construction' && <WeightedForecast/>}
+          {id==='healthcare' && <DecisionExample type="renewal" />}
+          {id==='billing' && <BillingReview/>}
+          {id==='portal' && <PortalDemo/>}
+        </div>
+        {id==='construction' && <a class="action" href={link+'#ai'}>See the AI access tests →</a>}
+        {id==='healthcare' && <a class="action" id="coverage" href={link+'#coverage'}>Explore the staffing model →</a>}
+        {id==='billing' && <a class="action" href={link}>Read the audit findings →</a>}
+        {id==='portal' && <a class="action" href={link}>Read the database recovery test →</a>}
+      </article>
+    ))}
+  </div>
+  <aside id="iepos">
+    <span>Prototype archive</span>
+    <a href="/work/iepos/">iepOS</a>
+    <p>An experiment in drafting learning goals with AI. The proposed school pilot never began.</p>
+  </aside>
+</section>
+<style>
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,4.35vw,4.25rem);row-gap:0}
+  article{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start;min-width:0}
+  article:nth-child(n+3){margin-top:2.7rem;padding-top:2.7rem;border-top:1px solid var(--line)}
+  h3{font-size:clamp(1.5rem,2.25vw,1.98rem);letter-spacing:-.038em;font-weight:650}
+  h3 a{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+  h3 svg{height:22px;width:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;color:var(--quiet)}
+  h3 a:hover svg{color:var(--accent)}
+  .role{font-size:.98rem;font-weight:575;letter-spacing:-.013em;color:var(--accent);margin-top:.4rem}
+  .note{line-height:1.58;font-size:clamp(1rem,1.24vw,1.075rem);margin:.8rem 0 1.45rem}
+  .sample{min-width:0}
+  .visual .sample{order:-1;margin-bottom:1.35rem}
+  .visual .note{margin-bottom:0}
+  #garage .phone img{padding-top:2.25cqw;background:#faf9f7}
+  #garage .phone::before{top:2.8%}
+  #work-title{margin-bottom:clamp(1.4rem,2.1vw,1.9rem)}
+  .sample :global(.prototype),.sample :global(.scenario),.sample :global(.architecture){margin:0}
+  .sample :global(.still img){width:100%;border-radius:10px}
+  .sample :global(.description){min-height:42px;margin-top:6px;align-items:center}
+  .sample :global(.description small){margin-top:0}
+  .sample :global(.review),.sample :global(.forecast),.sample :global(.scenario){border-radius:12px}
+  .devices{border-radius:12px;position:relative;display:block;isolation:isolate;overflow:hidden;aspect-ratio:1.65;background:linear-gradient(135deg,#ebe7e0,#c5bba9);container-type:inline-size}
+  #bakery .devices{background:linear-gradient(135deg,#f9e6da,#ecb6b7)}
+  .web{width:80%;height:80%;position:absolute;top:9%;left:5%;border-radius:1.3cqw;object-fit:cover;object-position:left top;box-shadow:0 2cqw 5cqw -1cqw #0f173947}
+  .phone{width:23%;aspect-ratio:.475;position:absolute;right:6%;bottom:6%;padding:.82cqw;border-radius:3.9cqw;background:#17171a;box-shadow:0 0 0 .18cqw #4c4d54,0 0 0 .36cqw #98999b,0 1.5cqw 3.6cqw #15141f4d}
+  .phone::before{content:'';position:absolute;background:#070708;width:28%;height:3.6%;border-radius:1cqw;top:3.6%;left:36%}
+  .phone img{width:100%;height:100%;border-radius:3.14cqw;object-fit:cover;object-position:top}
+  .action{display:block;justify-self:start;margin-top:1.1rem;padding:.35rem 0}
+  aside{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;border-top:1px solid var(--line);padding-top:1.6rem;margin-top:3.25rem;font-size:.95rem}
+  aside span{font-weight:610}
+  aside a{color:var(--accent);text-decoration:underline}
+  aside p{color:var(--quiet)}
+  @media(prefers-reduced-motion:no-preference) and (hover:hover) {
+    .web,.phone,h3 svg{transition:transform .32s var(--ease)}
+    .devices:hover .web{transform:translateY(-1.6%)}
+    .devices:hover .phone{transform:translateY(-4%)}
+    h3 a:hover svg{transform:translate(2px,-2px)}
+  }
+  @media(max-width:48rem){
+    .gallery{display:block}
+    article{display:flex;flex-direction:column}
+    .visual .sample{margin-bottom:1.1rem}
+    article+article,article:nth-child(n+3){border-top:1px solid var(--line);padding-top:2rem;margin-top:2rem}
+    .note{margin:.6rem 0 1.1rem}
+    .role{font-size:.93rem}
+    aside{margin-top:2.25rem}
+  }
+</style>

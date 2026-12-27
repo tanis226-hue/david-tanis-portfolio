@@ -1,0 +1,44 @@
+---
+import Screenshot from './Screenshot.astro';
+interface Props { business: 'garage' | 'bakery' }
+const {business} = Astro.props;
+const screens = business === 'garage' ? [
+  ['garageStore','Shop'], ['garageOrder','Staff'], ['visit','Visit request']
+] as const : [
+  ['cakes','Menu'], ['bakery','Order'], ['kitchen','Kitchen']
+] as const;
+---
+<div class="order-views">
+  <div class="pick" role="group" aria-label={business === 'garage' ? 'Garage screens' : 'Bakery screens'}>
+    {screens.map(([key,label],index)=><button aria-pressed={index ? 'false' : 'true'} aria-controls={'screen-'+key} type="button">{label}</button>)}
+  </div>
+  {screens.map(([screen])=><div id={'screen-'+screen} class="slide"><Screenshot screen={screen} /></div>)}
+</div>
+<script>
+  for (const box of document.querySelectorAll('.order-views')) {
+    const buttons = box.querySelectorAll('button');
+    const select = (active: HTMLButtonElement)=>{
+      for(const button of buttons) {
+        button.setAttribute('aria-pressed',String(active===button));
+        document.getElementById(button.getAttribute('aria-controls')!)!.hidden = active!==button;
+      }
+    };
+    for (const button of buttons) button.addEventListener('click',()=>select(button));
+    select(buttons[0]);
+    box.classList.add('ready');
+  }
+</script>
+<style>
+  .pick{display:none;margin:0 0 1.25rem;gap:.1rem}
+  .ready .pick{display:flex}
+  button{background:none;border:none;border-bottom:2px solid var(--line);flex:1 0 auto;min-height:44px;padding:0 .15rem;font-size:.86rem;letter-spacing:-.02em;color:var(--quiet);font-weight:560}
+  button[aria-pressed=true],button:hover{color:var(--accent);border-color:currentColor}
+  .slide{width:min(90%,13rem);margin:auto}
+  .slide :global(.capture){margin:0}
+  .slide :global(.capture-link){border:5px solid #212327;outline:1px solid #909398;border-radius:13% / 6.2%;box-shadow:0 9px 22px -12px #15284052;aspect-ratio: .465}
+  .slide :global(picture){height:100%}
+  .slide :global(img){width:100%;height:100%;object-fit:contain;object-position:top}
+  .slide :global(.garageOrder picture){background:#f5f6f7}
+  .slide :global(.garageOrder img){object-position:center}
+  .slide :global(figcaption){font-size:.78rem;margin-top:.9rem}
+</style>

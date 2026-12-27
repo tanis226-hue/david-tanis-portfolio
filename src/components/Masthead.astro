@@ -1,86 +1,70 @@
 ---
 const home = Astro.url.pathname === '/';
-const sections = [
-  ['top', 'Overview'],
-  ['work', 'Work'],
-  ['experience', 'Experience'],
-  ['writing', 'Writing']
-];
-const initialSection = home ? 0 : sections.findIndex(([id]) => id === 'work');
 ---
-<header class:list={['profile', {'story-profile': !home}]}>
-  <a class="identity" href={home ? '#top' : '/'}>
-    <span class="portrait">
-      <img
-        src="/david-tanis-480.webp"
-        srcset="/david-tanis-480.webp 480w, /david-tanis-960.webp 960w"
-        sizes="(max-width: 48rem) min(24vw, 7rem), 14rem"
-        width="224" height="224" alt="" fetchpriority="high"
-      />
-    </span>
-    <div>
-      <span class="name">David Tanis, MBA</span>
-      <span class="role">AI &amp; Enterprise Solutions Architect</span>
-      <span class="location">Naples, Florida</span>
-    </div>
-  </a>
-  <div class="profile-actions">
-    <a class="button" href="/David-Tanis-Resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
-    <a class="text-link" href="mailto:tanis226@gmail.com">Email me</a>
-  </div>
-  <nav aria-label="Portfolio" style={`--section-count: ${sections.length}; --section-index: ${initialSection}`}>
-    {sections.map(([id, label], index) => (
-      <a href={(home ? '' : '/') + '#' + id} data-section={id}
-         aria-current={index === initialSection ? 'location' : undefined}>{label}</a>
-    ))}
-  </nav>
-  <div class="socials">
-    <a href="https://www.linkedin.com/in/dtanis/">LinkedIn</a>
-    <a href="https://github.com/tanis226-hue">GitHub</a>
+<header>
+  <div class="wrap bar">
+    <a class="home" href={home?'#top':'/'} aria-label="David Tanis, home">
+      <svg aria-hidden="true" viewBox="0 0 50 32" width="45" height="30" fill="currentColor">
+        <path fill-rule="evenodd" d="M1 1h12a15 15 0 0 1 0 30H1zm6 6v18h6a9 9 0 0 0 0-18Z"/>
+        <path d="M24 1h25v6h-9v24h-6V7h-5z"/>
+      </svg>
+      {!home && <span>David Tanis, MBA</span>}
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="/#work">Projects</a>
+      <a href="/#projects">Open source</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#writing">Writing</a>
+    </nav>
+    <a href="/David-Tanis-Resume.pdf" class="resume">Résumé
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+    </a>
   </div>
 </header>
-
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav [data-section]')];
-  const targets = links.map(a => document.getElementById(a.dataset.section!));
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('header nav a')];
+  const targets = navLinks.map(link=>document.getElementById(link.hash.slice(1)));
+  const header = document.querySelector('header')!;
   if (targets.every(Boolean)) {
-    let active = links.findIndex(a => a.hasAttribute('aria-current'));
-    function update() {
-      let current = 0;
-      targets.forEach((el, i) => {
-        if (window.scrollY > 2 && el!.getBoundingClientRect().top < Math.min(window.innerHeight * .32, 220)) current = i;
-      });
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        const target = targets.findIndex(el => '#' + el!.id === window.location.hash && el!.getBoundingClientRect().top >= 0);
-        current = target === -1 ? targets.length - 1 : target;
-      }
-      if (active === current) return;
-      links[active]?.removeAttribute('aria-current');
-      links[current].setAttribute('aria-current', 'location');
-      links[current].parentElement!.style.setProperty('--section-index', String(current));
-      active = current;
-    }
-    update();
-    window.addEventListener('scroll', update, {passive: true});
-    window.addEventListener('resize', update);
-    window.addEventListener('hashchange', update);
-    new ResizeObserver(update).observe(document.querySelector('main')!);
+    let active = -1;
+    const markLocation = () => {
+      const cut = header.getBoundingClientRect().bottom + 70;
+      let selected = 0;
+      targets.forEach((target,i)=>{if(target!.getBoundingClientRect().top<=cut) selected=i});
+      if (window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-3) selected=targets.length-1;
+      if (selected===active) return;
+      active=selected;
+      navLinks.forEach((link,i)=>i===active ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+    };
+    markLocation();
+    window.addEventListener('scroll',markLocation,{passive:true});
+    window.addEventListener('resize',markLocation);
+    window.addEventListener('pageshow',markLocation);
   }
 </script>
-
 <style>
-  @media (max-width: 48rem) {
-    .profile .portrait { width: min(24vw, 7rem) }
-    .profile .identity { gap: .9rem }
-    .profile .profile-actions { display: flex; margin-top: .85rem }
-    .profile .profile-actions > a { min-height: 2.65rem; display: inline-flex; align-items: center }
-    .profile:not(.story-profile) nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 .5rem;
-      font-size: clamp(.78rem, 3.6vw, .925rem);
-      margin: .95rem 0 1.55rem;
-    }
-    .profile nav a { display: inline-flex; align-items: center; min-height: 2.75rem }
+  header {position:sticky;top:0;background:#fff;z-index:6;border-bottom:1px solid #192e4f14}
+  .bar,.home,nav,nav a,.resume{display:flex;align-items:center}
+  .bar{min-height:var(--bar);gap:clamp(1.5rem,3.6vw,3.5rem);font-size:.96rem;letter-spacing:-.021em;font-weight:565}
+  .home{gap:.8rem;margin-right:auto;letter-spacing:-.05em;font-size:1.22rem;font-weight:670}
+  .home svg{color:var(--accent)}
+  nav{gap:clamp(1.4rem,3vw,2.75rem)}
+  nav a,.home,.resume{min-height:44px;position:relative}
+  a:hover{text-decoration:none}
+  nav a::after{content:'';position:absolute;bottom:1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+  nav a[aria-current],nav a:hover{color:var(--accent)}
+  nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
+  .resume{gap:.45rem}
+  @media(prefers-reduced-motion:no-preference){nav a::after{transition:transform .18s}}
+  @media(max-width:57rem){.home span{display:none}}
+  @media(max-width:43rem){
+    .bar{display:grid;grid-template-columns:1fr auto;gap:0;padding-block:.22rem .16rem}
+    .home{margin:0 auto 0 0;font-size:1.05rem;gap:.65rem}
+    .home svg{width:36px}
+    .home span{display:block}
+    nav{grid-area:2/1/3/3;justify-content:space-between;gap:0;font-size:clamp(.79rem,3.5vw,.96rem)}
+    .resume{grid-area:1/2;font-size:.9rem}
+    nav a::after{bottom:0}
   }
+  @media(max-width:22rem){.home span{display:none}}
 </style>

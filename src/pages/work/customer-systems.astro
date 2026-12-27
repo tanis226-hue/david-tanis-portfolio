@@ -1,11 +1,12 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import OrderViews from '../../components/OrderViews.astro';
 ---
 <CaseStudy
   name="Customer orders and bookings"
-  heading="What can the business promise online?"
-  summary="A shop can sell a part immediately, but a mechanic needs to review a restoration request. I worked with three businesses to decide when software could commit to a price or a time and when staff needed to step in."
+  heading="Parts orders and bakery pickups"
+  summary="At ZLDA Group, my work on two online stores covered everything from how a driver specifies a custom part to how a baker sees Sunday’s orders. A separate scheduling prototype explored appointment lengths for a stylist."
   role="Business Systems Architect, ZLDA Group"
   facts={[['In production', 'Garage and bakery'], ['Booking prototype', 'KT Style Studio']]}
   next="construction" nextName="Chris-Tel Construction"
@@ -14,45 +15,54 @@ import Screenshot from '../../components/Screenshot.astro';
     <div>
       <h2>The Usual Suspects Garage</h2>
       <p>A customer who sees a restoration on the site can ask about similar work. The request includes the project they were looking at, so the mechanic has a reference before arranging a visit.</p>
-      <p>Parts purchases go straight to checkout. Each order preserves the price and selected option, even if the shop changes its catalog later.</p>
+      <p>The Next.js storefront sends parts purchases straight to checkout. Each order keeps the chosen option and price in PostgreSQL. New catalog prices leave past purchases intact.</p>
       <a class="action" href="https://usualsuspectsgarage.com/">Visit the garage ↗</a>
     </div>
-    <Screenshot screen="visit" />
+    <OrderViews business="garage" />
   </section>
 
   <section class="workflow" id="bakery">
     <div>
       <h2>Marie’s Caribbean Bakery</h2>
-      <p>The bakery needed one queue for online, phone and walk-in orders. I worked out separate paths for standard cakes, which customers can order immediately, and custom designs, which need a quote from the baker.</p>
-      <p>Before payment, the server checks the pickup date and recalculates the total. It also recognizes repeat notifications from the payment provider so a retry won’t send a second confirmation.</p>
-      <a class="action" href="https://mariescaribbeanbakery.com/order.html">Explore the cake builder ↗</a>
+      <p>The bakery needed one queue for online, phone and walk-in orders. Customers can order standard cakes immediately. A custom design goes to the baker for a quote first.</p>
+      <p>Netlify Functions check lead time, pickup capacity and closures before payment. The order moves through nine possible states in PostgreSQL. The Stripe webhook recognizes repeated payment events, so a retry won’t trigger a second confirmation.</p>
+      <a class="action" href="https://mariescaribbeanbakery.com/order">Explore the cake builder ↗</a>
     </div>
-    <Screenshot screen="bakery" />
+    <OrderViews business="bakery" />
   </section>
 
   <section class="workflow" id="studio">
     <div>
-      <h2>KT Style Studio</h2>
-      <p>A two-hour opening won’t work for a three-hour appointment. I put style selection and extras before the calendar because both choices affect how long the appointment takes.</p>
+      <h2>KT Style Studio booking prototype</h2>
+      <p>A two-hour opening won’t work for a three-hour appointment. Clients choose a style and any extras first so the calendar can show openings long enough for the full service.</p>
       <p>The prototype shows the full duration and price alongside the available times. Clients can adjust the service without starting over.</p>
       <p class="stack-note">This prototype uses sample availability. It doesn’t book appointments or charge clients.</p>
     </div>
     <Screenshot screen="studio" />
   </section>
   <h2>Checking each release</h2>
-  <p>For the garage, I used sample customer data to check order history, messages and saved builds after the account redesign. For the bakery, I verified the live ordering flow on a phone, checking that prices stayed consistent from cake selection through checkout.</p>
+  <p>After the garage account redesign, tests with sample customer data covered order history, messages and saved builds. At the bakery, a mobile test on the live site confirmed that prices stayed consistent from cake selection through checkout.</p>
 </CaseStudy>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('.story .back');
+  function linkOrigin() {
+    if (back) back.href = location.hash === '#garage' ? '/#garage' : '/#bakery';
+  }
+  linkOrigin();
+  window.addEventListener('hashchange',linkOrigin);
+</script>
 
 <style>
   .workflow {
     display: grid;
-    grid-template-columns: 1fr min(33%, 13rem);
+    grid-template-columns: 1fr min(41%, 16rem);
     gap: clamp(1.5rem, 4vw, 3.25rem);
     align-items: center;
     padding: 2.2rem 0;
     border-bottom: 1px solid var(--line);
   }
   .workflow:first-of-type { padding-top: 0 }
+  #studio :global(.capture){width:min(100%,13rem);justify-self:center}
   .workflow h2, .workflow :global(.capture) { margin: 0 }
   .workflow h2 { margin-bottom: 1rem; text-wrap: balance }
   .action { display: inline-block; margin-top: 1rem }

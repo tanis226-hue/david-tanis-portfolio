@@ -1,0 +1,67 @@
+<section class="profile" aria-labelledby="name">
+  <div class="wrap">
+    <div class="intro">
+      <div class="role">AI &amp; Enterprise Solutions Architect <span>Naples, Florida</span></div>
+      <h1 id="name">David <span>Tanis<svg viewBox="0 0 240 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14Q95 -4 238 10" pathLength="1" /></svg></span>, MBA</h1>
+      <p>My path into software ran through hospital operations and project finance. These days, you’ll find me building apps as a co-founder of <a href="#admin">ZLDA Group</a>, developing analytics at <a href="#construction">Chris-Tel Construction</a> and teaching business math at <a href="#teaching">Florida SouthWestern</a>.</p>
+      <div class="links">
+    <a href="https://github.com/tanis226-hue">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 .9a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.55v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.25-1.65-1.25-1.65-1-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.11-.29-.5-1.44.12-2.99 0 0 .94-.3 3.09 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.41.35.77 1.04.77 2.1v3.09c0 .3.21.66.78.55A11.25 11.25 0 0 0 12 .9Z"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/dtanis/">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M2 1h20q1 0 1 1v20q0 1-1 1H2q-1 0-1-1V2q0-1 1-1ZM4.5 9h3v10.5h-3zM6 4a1.8 1.8 0 1 0 .01 0ZM10 9h3v1.4c.8-1.1 1.8-1.7 3.2-1.7 3 0 3.8 1.8 3.8 4.7v6.1h-3.1v-5.7c0-1.4-.25-2.4-1.8-2.4-1.45 0-2.05 1-2.05 2.7v5.4H10z"/></svg>LinkedIn</a>
+    <a href="mailto:tanis226@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+        <a href="/David-Tanis-CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6m-6 4h5"/></svg>CV</a>
+      </div>
+    </div>
+    <img src="/david-tanis-960.webp" srcset="/david-tanis-480.webp 480w, /david-tanis-960.webp 960w" sizes="(max-width: 660px) 70vw, (max-width: 1260px) 40vw, 480px" alt="David Tanis" width="960" height="954" fetchpriority="high"/>
+  </div>
+</section>
+
+<style>
+  .profile{background:linear-gradient(120deg,#f8faff 0%,#eaf1ff 47%,#c9dcfa 100%);overflow:hidden}
+  .wrap{display:grid;grid-template-columns:55% 43%;gap:2%;align-items:center}
+  img{align-self:end;justify-self:end;width:100%;max-width:26.75rem;margin-top:1.8rem;mask:url('/portrait-shape.svg') no-repeat center/100% 100%}
+  .intro{padding:clamp(2rem,3.2vw,3.5rem) 0}
+  .role{color:var(--accent);font-size:clamp(.92rem,1.25vw,1.03rem);font-weight:620;letter-spacing:-.02em;display:flex;align-items:center;flex-wrap:wrap}
+  .role span{display:flex;align-items:center;color:var(--body);font-weight:465}
+  .role span::before {content:'';background:#849bc6;border-radius:50%;height:5px;width:5px;margin:0 .9rem}
+  h1{font-size:clamp(2.7rem,5.15vw,4.5rem);font-weight:665;line-height:1.1;letter-spacing:-.061em;margin:.93rem 0 1.75rem}
+  h1 span{position:relative;color:var(--accent)}
+  h1 svg{position:absolute;top:99%;width:100%;height:.18em;left:0;fill:none;stroke:#749bf1;stroke-width:5.6}
+  p{font-size:clamp(1.04rem,1.39vw,1.21rem);line-height:1.62;max-width:57ch}
+  p a{color:var(--ink);text-decoration:underline;text-decoration-color:#9aafd1;text-decoration-thickness:1px}
+  p a:hover{color:var(--accent);text-decoration-color:currentColor}
+  .links{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(1.2rem,2.4vw,2.4rem);margin-top:1.45rem}
+  .links a{display:flex;align-items:center;min-height:44px;gap:.45rem;font-weight:600;letter-spacing:-.023em;font-size:.98rem}
+  .links svg{width:18px;height:18px}
+  .links svg:not([fill]){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  @media(prefers-reduced-motion:no-preference){
+    h1 path{stroke-dasharray:1;animation:underline .57s .1s ease-out backwards}
+    @keyframes underline{from{stroke-dashoffset:1}}
+    .intro,img{animation:rise .48s var(--ease) backwards}
+  }
+  @media(max-width:58rem){
+    .wrap{grid-template-columns:59% 40%;gap:1%}
+    .role span{font-size:.85rem}
+    .role span::before{margin:0 .6rem}
+    .links{gap:0 1rem}
+    .links a{font-size:.925rem}
+    img{width:122%;max-width:none;transform-origin:bottom left;position:relative;left:19%}
+    .intro{z-index:1;padding:2.35rem 0}
+    p{font-size:1rem}
+  }
+  @media(max-width:44rem){
+    .wrap{display:flex;flex-direction:column;gap:0}
+    .intro{align-self:stretch;padding:1.8rem 0 .3rem}
+    .role{font-size:.92rem;gap:0 .3rem}
+    .role span{font-size:.85rem}
+    h1{font-size:clamp(2rem,9.95vw,3.55rem);margin:.6rem 0 1.1rem}
+    p{font-size:.98rem;line-height:1.55;max-width:none}
+    .links{gap:0 .72rem;justify-content:space-between;margin-top:.65rem;max-width:25rem}
+    .links a{gap:.32rem;font-size:clamp(.82rem,3.7vw,.97rem)}
+    .links svg{width:16px;height:16px}
+    img{width:min(66vw,17rem);align-self:center;left:0;margin:0 auto -1rem}
+  }
+  @media(max-width:28rem){.role span{width:100%}.role span::before{display:none}}
+  @media(max-width:22rem){.links a{gap:.22rem}.links svg{width:14px;height:14px}}
+</style>

@@ -1,97 +1,54 @@
-/* Personal portfolio. The profile stays in view alongside a single reading column. */
 :root {
-  --paper: #fcfcfb;
-  --ink: #1b1b22;
-  --body: #41434d;
-  --quiet: #646672;
-  --accent: #3d4897;
-  --line: #dedfe3;
-  --display: Georgia, 'Times New Roman', serif;
+  --paper: #fff;
+  --ink: #13223c;
+  --body: #3d4859;
+  --quiet: #5c6879;
+  --accent: #2450bb;
+  --line: #dfe4eb;
+  --wash: #eff4fe;
   --sans: 'Schibsted Grotesk Variable', 'Segoe UI', sans-serif;
+  --display: var(--sans);
+  --gutter: clamp(1.3rem,7vw,7.5rem);
+  --bar: 4.85rem;
+  --space: clamp(3rem,5vw,4.8rem);
   color: var(--ink);
   background: var(--paper);
-  font: 100%/1.68 var(--sans);
+  font: 100%/1.62 var(--sans);
   -webkit-font-smoothing: antialiased;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: calc(var(--bar) + 1.25rem);
 }
+@media(max-width: 64rem) { :root { --gutter:4.8vw } }
+@media(max-width:43rem){:root{--bar:5.95rem}}
+@media(max-width: 45rem) { :root { --gutter:5.5vw; --space:2.35rem } }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure, ul { margin: 0 }
-::selection { background: #e4e5fa; color: #211b4c }
+::selection { background: #c9dcfc; color: #0d1c36 }
 a { color: inherit; text-decoration: none; text-underline-offset: .23em }
-a:hover, .text-link, .resources a, .intro a, .background p a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: #b7bce3;
-}
+a:hover, .text-link, .resources a { color:var(--accent); text-decoration:underline; text-decoration-color:#aec3ee }
 a:hover { text-decoration-color: currentColor }
-:focus-visible { outline: 3px solid #606ccb; outline-offset: 4px; border-radius: 3px }
+:focus-visible { outline: 3px solid #3764ca; outline-offset: 4px; border-radius: 3px }
 button { font: inherit; cursor: pointer }
 img { display: block; max-width: 100%; height: auto }
 .skip { position: fixed; top: -150px; z-index: 10; padding: .75rem; background: white }
 .skip:focus { top: 10px; left: 10px }
-.layout {
-  width: min(86%, 65rem);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 16.25rem minmax(0, 1fr);
-  gap: clamp(3rem, 8vw - 1.25rem, 6.75rem);
-  align-items: start;
-  padding: clamp(3rem, 6vw, 6rem) 0 3.5rem;
-}
-.profile { position: sticky; top: 3rem }
-.identity { display: block }
-.identity:hover { text-decoration: none; color: var(--ink) }
-.portrait { border-radius: 1.1rem; width: min(100%, 14rem); aspect-ratio: 1; overflow: hidden; margin-bottom: 1.3rem }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top }
-.identity span { display: block }
-.name { font: 400 2.15rem/1.1 var(--display); letter-spacing: -.05em; white-space: nowrap }
-.role { font-size: 1.065rem; letter-spacing: -.025em; line-height: 1.44; max-width: 14rem; margin-top: .65rem; text-wrap: balance; font-weight: 540 }
-.location, .socials, .profile nav { color: var(--quiet); font-size: .94rem }
-.location { margin-top: .45rem }
-.profile-actions, .socials, .footer-links, .resources {
-  display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.3rem;
-  font-weight: 550; font-size: .9rem;
-}
-.profile-actions { margin-top: 1.65rem }
-.button { display: inline-flex; align-items: center; gap: .7rem; background: var(--ink); color: white; padding: .58rem 1rem; border-radius: 7px }
-.button:hover { text-decoration: none; background: var(--accent); color: white }
-.profile nav { position: relative; display: grid; grid-auto-rows: 1fr; margin: 2.1rem 0 1.7rem; border-left: 1px solid var(--line) }
-.profile nav a { padding: .34rem 1.1rem; width: fit-content; margin-left: -1px; border-left: 2px solid transparent }
-.profile nav a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 640 }
-.profile nav a:hover { text-decoration: none; color: var(--accent) }
-.socials a, .footer-links a { text-decoration: underline; text-decoration-color: var(--line) }
-.socials a:hover, .footer-links a:hover { text-decoration-color: currentColor }
-@media (min-width: 48.01rem) and (max-height: 840px) {
-  .profile { top: 1.4rem }
-  .portrait { width: clamp(10rem, 28vh, 14rem); margin-bottom: .95rem }
-  .profile nav { margin: 1.2rem 0 }
-  .profile nav a { padding-block: .23rem }
-  .profile-actions { margin-top: 1.2rem }
-}
-@media (max-height: 700px) { .profile { position: static } }
-h1, .story h2, footer h2 { font-family: var(--display); font-weight: normal; text-wrap: balance }
-h1 { font-size: clamp(2.75rem, 4.4vw, 3.65rem); line-height: 1.08; letter-spacing: -.042em }
-p { color: var(--body); letter-spacing: -.009em; text-wrap: pretty }
-.intro p, .lead { margin-top: 1.3rem; font-size: clamp(1.06rem, 1.4vw, 1.16rem); line-height: 1.65 }
-.intro p + p { margin-top: .8rem }
-.intro strong { font-weight: 620; color: var(--ink) }
-.group { margin-top: 3.65rem }
-.group h2, .byline { font-size: 1rem; font-weight: 600; color: var(--accent); letter-spacing: -.014em }
-.group h2 { border-bottom: 1px solid #bbbfd0; padding-bottom: .8rem }
-.entry { padding: 1.8rem 0 }
-.entry + .entry { border-top: 1px solid var(--line) }
-.entry:last-child { padding-bottom: 0 }
-.heading, .next, footer, figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap }
-h3 { font-size: clamp(1.4rem, 2.1vw, 1.68rem); font-weight: 625; line-height: 1.25; letter-spacing: -.045em }
-.action, .next, .back { color: var(--accent); font-size: .92rem; font-weight: 570 }
-.entry p { margin-top: .7rem }
-.entry p.discipline {
-  margin: 0 0 .32rem;
-  font-size: .84rem;
-  font-weight: 560;
-  color: var(--quiet);
-}
-.entry .resources { margin-top: 1rem }
+.wrap { width: min(100% - var(--gutter) * 2, 73.5rem); margin-inline:auto }
+.sr-only { position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden;height:1px;width:1px }
+#portfolio > section {margin-block:clamp(2.85rem,3.9vw,4.5rem)}
+#portfolio > section + section {padding-top:clamp(2.5rem,4vw,4rem);border-top:1px solid var(--line);scroll-margin-top:-1.3rem}
+#portfolio > section h2 {font-size:clamp(2rem,3.55vw,3rem);margin-bottom:clamp(1.7rem,3vw,2.45rem)}
+#portfolio #work-title{margin-bottom:clamp(1.4rem,2.1vw,1.9rem)}
+@media(max-width:44rem){#portfolio > section{margin-block:2.2rem}}
+h1,h2,h3 { font-weight:670; line-height:1.14; letter-spacing:-.048em; text-wrap:balance }
+h2 { font-size:clamp(2rem,3.45vw,3rem) }
+h3 { font-size:clamp(1.7rem,2.7vw,2.4rem) }
+h3 a:hover { text-decoration: none }
+p { color:var(--body); letter-spacing:-.012em; text-wrap:pretty }
+strong { font-weight:650 }
+
+.resources { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1.35rem; font-weight:590; font-size:.95rem }
+.action, .next, .back, .resources .action { color:var(--accent); text-decoration:none; font-size:.97rem; line-height:1.55; font-weight:620; letter-spacing:-.015em }
+.action:hover, .next a:hover, .back:hover { text-decoration:underline }
+.next, figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; flex-wrap:wrap }
 .capture { display: block; margin: 1.4rem 0 .17rem; cursor: zoom-in }
 .capture:hover { text-decoration: none }
 .capture:hover .expand { text-decoration-color: var(--accent) }
@@ -127,29 +84,18 @@ html:has(dialog[open]) { overflow: hidden }
 .viewport { overflow: auto; max-height: 78dvh; overscroll-behavior: contain }
 .viewport img { margin: auto; max-height: 78dvh; cursor: zoom-in }
 .viewport.zoomed img { max-width: none; max-height: none; width: max(150%, 75rem); cursor: zoom-out }
+.byline { color:var(--accent); font-weight:650; font-size:.95rem; letter-spacing:-.013em }
 .story p+p { margin-top: 1em }
-#work { margin-top: 2.55rem }
-.entry > .action, .illustrated .action { display: inline-block; margin-top: .75rem }
-#work .resources { margin-top: .75rem; gap: .4rem 1.4rem }
-#work .resources a { text-decoration: none }
-#work .resources a:hover { text-decoration: underline }
-#work .discipline { color: var(--quiet); font-size: .93rem; font-weight: 525 }
-#work .entry h3 { text-wrap: pretty }
-.entry strong, .career strong { color: var(--ink); font-weight: 610 }
-.career article { padding: 1.1rem 0; line-height: 1.58 }
-.career article + article { border-top: 1px solid var(--line) }
-.position { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .22rem .9rem }
-.position h3 { font-size: 1.16rem; letter-spacing: -.027em; font-weight: 625 }
-.position span { font-size: .87rem; color: var(--quiet); font-variant-numeric: tabular-nums }
-.career .job { margin: .18rem 0 .43rem; font-size: .92rem; font-weight: 495; color: var(--quiet) }
-.concurrent { font: 400 1.56rem/1.2 var(--display); letter-spacing: -.025em; margin: 1.4rem 0 .2rem }
-.illustrated { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,35%); align-items: center; gap: 1.6rem }
-#more .entry h3, #projects .entry h3 { font-size: 1.32rem; letter-spacing: -.035em }
-.illustrated .capture { margin: 0 }
-.illustrated figcaption { justify-content: flex-end; margin-top: .24rem }
-.illustrated figcaption > span:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-.illustrated .expand { font-size: .79rem }
-.illustrated .resources { gap: .38rem 1rem; margin-top: .72rem; font-size: .86rem }
+
+.story { width:min(100% - var(--gutter) * 2, 50rem); margin:clamp(1.7rem,3.5vw,3.5rem) auto var(--space) }
+.story .opening { margin: 1.95rem 0 2.4rem }
+.story h1 { font-size:clamp(2.35rem,4vw,3.55rem); margin-top:.8rem; line-height:1.09 }
+.story h2 { font-size:clamp(1.72rem,2.7vw,2.18rem); line-height:1.18; letter-spacing:-.04em; margin:2.45rem 0 .85rem }
+.story p:not(.lead,.byline,.stack-note) { font-size:1.065rem; line-height:1.72 }
+.story .lead { margin-top:1.25rem; font-size:clamp(1.08rem,1.6vw,1.23rem); line-height:1.62 }
+.story .action { display:inline-block; margin-top:1.3rem }
+.story .resources .action { margin:0 }
+.story .capture { margin:1.65rem 0 }
 .story .capture-link.cluster { aspect-ratio: 1440/780 }
 .story .resources { margin-top: 1.4rem }
 .review-table { margin: 1.35rem 0; width: 100%; border-collapse: collapse; font-size: .96rem; text-align: left; line-height: 1.45 }
@@ -158,103 +104,32 @@ html:has(dialog[open]) { overflow: hidden }
 .review-table thead th { color: var(--quiet); font-weight: 530; font-size: .9em; border-block: 1px solid var(--line) }
 .review-table tbody th { font-weight: 540; width: 34% }
 .review-table td { color: var(--body) }
-@media (max-width: 36rem), (min-width: 48.01rem) and (max-width: 58rem) {
-  .illustrated { grid-template-columns: 1fr; gap: 1.05rem }
-  .illustrated figcaption { justify-content: space-between; margin-top: .4rem; column-gap: .85rem }
-  .illustrated figcaption > span:first-child { position: static; width: auto; height: auto; clip-path: none }
-  .review-table { font-size: .9rem }
-  .review-table tbody th { width: 37% }
-  .review-table :is(th,td) { padding-right: .72rem }
-}
+
 .credentials { margin: .4rem 0 0; padding: 0; list-style: none }
 .credentials li + li { border-top: 1px solid var(--line) }
-.background .action, .story .action { display: inline-block; margin-top: 1.3rem }
-.essays { list-style: none; padding: 0 }
-.essays li+li { border-top: 1px solid var(--line) }
-.essays a { display: flex; gap: 1em; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 1.075rem; letter-spacing: -.026em; font-weight: 520 }
-.essays span { color: var(--accent) }
-footer { margin-top: 4.5rem; padding-top: 2.1rem; border-top: 1px solid var(--line); align-items: end; row-gap: 1.25rem }
-footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin-bottom: .6rem }
-.footer-links { font-size: .85rem; color: var(--quiet) }
-.story .opening { margin: 2.8rem 0 2.5rem }
-.story h1 { font-size: clamp(2.4rem, 4vw, 3.3rem); margin-top: .75rem; line-height: 1.09 }
-.story h2 { font-size: 2rem; line-height: 1.18; letter-spacing: -.04em; margin: 2.4rem 0 .85rem }
-.story p:not(.lead,.byline,.stack-note) { font-size: 1.055rem; line-height: 1.75 }
-.story .capture { margin: 1.65rem 0 }
+
 .stack-note { margin-top: 1.6rem; font-size: .94rem; color: var(--quiet) }
 .next { margin-top: 2.75rem; border-top: 1px solid var(--line); padding-top: 1.4rem }
-@media (max-width: 62rem) {
-  .layout { width: 91%; gap: 1.6rem; grid-template-columns: 14rem minmax(0, 1fr) }
-  .name { font-size: 1.85rem }
-  .role { font-size: 1rem }
-  .heading { align-items: start }
-}
-@media (max-width: 48rem) {
-  .layout { width: min(89%, 39rem); display: block; padding: 2rem 0 3rem }
-  .profile { position: static }
-  .identity { display: flex; gap: 1.1rem; align-items: center }
-  .portrait { width: min(30vw, 9rem); border-radius: .85rem; flex-shrink: 0; margin: 0 }
-  .name { font-size: min(6.95vw, 2rem) }
-  .role { margin-top: .28rem; font-size: .95rem; max-width: unset; line-height: 1.35; text-wrap: balance }
-  .location { margin-top: .19rem; font-size: .835rem }
-  .profile-actions { margin-top: 1.2rem; font-size: .875rem }
-  .button { padding: .44rem .9rem }
-  .socials { display: none }
-  .profile nav { margin: 1.45rem 0 2.05rem; display: flex; justify-content: space-between; border-left: none; border-block: 1px solid var(--line); font-size: .84rem }
-  .profile nav a, .profile nav a[aria-current] { color: var(--body); padding: .72rem 0; margin: 0; border: 0; font-weight: 520 }
-  .profile nav a:hover { color: var(--accent) }
-  .story-profile { padding-bottom: 1.35rem; border-bottom: 1px solid var(--line); margin-bottom: 1.2rem }
-  .story-profile nav, .story-profile .profile-actions { display: none }
-  .story-profile .portrait { width: min(24vw, 7rem) }
-  .story-profile .name { font-size: min(7.5vw, 1.65rem) }
-  .story-profile .location { display: none }
-  h1 { font-size: clamp(2.19rem, 7.5vw, 2.85rem); line-height: 1.09 }
-  .intro p, .lead, .story p:not(.lead,.byline,.stack-note) { font-size: 1rem; margin-top: .92rem }
-  .group { margin-top: 2.7rem }
-  .entry { padding: 1.45rem 0 }
-  .entry .heading { align-items: baseline }
-  .entry .action { font-size: .85rem }
-  .entry p { margin-top: .58rem }
-  .story .opening { margin: 1.65rem 0 }
-  .story h1 { font-size: clamp(2rem, 7vw, 2.7rem) }
-  .story h2 { font-size: 1.7rem }
-  .capture { margin-top: 1.1rem }
-  figcaption { font-size: .78rem }
-  .viewer-bar { flex-wrap: wrap; font-size: .83rem; gap: .7rem }
-  .viewer-bar span { flex-basis: 100% }
-  .resources { row-gap: .9rem }
-  footer { margin-top: 2.7rem }
-}
-@media (max-width: 37rem) {
-  .profile:not(.story-profile) nav { display: grid; grid-template-columns: repeat(3, auto); font-size: .84rem; row-gap: 0 }
-  .profile nav a, .profile nav a[aria-current] { padding-block: .58rem }
-}
-@media (max-width: 22rem) {
-  .profile nav { font-size: .78rem }
-}
 
-/* Animate the existing navigation rule as the active section changes. */
-@media (min-width: 48.01rem) {
-  .profile nav:has([aria-current])::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto auto -1px;
-    width: 2px;
-    height: calc(100% / var(--section-count));
-    background: var(--accent);
-    transform: translateY(calc(var(--section-index, 0) * 100%));
-  }
-  .profile nav:has([aria-current]) a[aria-current] { border-color: transparent }
-}
+@media(max-width: 50rem) {
+  h2 { font-size:clamp(1.68rem,6.85vw,2.35rem) }
 
+  .story .opening { margin:1.52rem 0 }
+  .story h1 { font-size:clamp(2rem,6.1vw,2.8rem) }
+  .story .lead, .story p:not(.lead,.byline,.stack-note) { font-size:1rem; line-height:1.62 }
+  .review-table { font-size:.9rem }
+  .review-table tbody th { width:37% }
+  .review-table :is(th,td) { padding-right:.72rem }
+  figcaption { font-size:.78rem }
+  .viewer-bar { flex-wrap:wrap; font-size:.83rem; gap:.7rem }
+  .viewer-bar span { flex-basis:100% }
+  .action, .resources .action, .back, .next { font-size:.93rem }
+}
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px) }
   to { opacity: 1; transform: none }
 }
-@keyframes settle {
-  from { opacity: .4; transform: scale(1.065) }
-  to { opacity: 1; transform: scale(1) }
-}
+
 @keyframes open-image {
   from { opacity: 0; transform: scale(.96) }
   to { opacity: 1; transform: none }
@@ -267,37 +142,31 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
   html { scroll-behavior: smooth }
   a { transition: color .18s, border-color .18s, background-color .18s, text-decoration-color .18s }
 
-  /* Keep the profile steady when opening a case study. */
-  .profile:not(.story-profile) .portrait img { animation: settle .85s var(--ease) }
-  .profile:not(.story-profile) .identity > div { animation: rise .6s var(--ease) .06s backwards }
-  .intro h1, .opening h1 { animation: rise .65s var(--ease) backwards }
-  .intro p, .opening .lead { animation: rise .62s var(--ease) .12s backwards }
-  .arriving { animation: rise .5s var(--ease) }
-  .profile nav::before { transition: transform .38s var(--ease) }
+  .opening h1 { animation: rise .65s var(--ease) backwards }
+  .opening .lead { animation: rise .62s var(--ease) .12s backwards }
 
-  .portrait, .capture-link {
+  .capture-link {
     transition: transform .44s var(--ease), box-shadow .44s var(--ease), border-color .24s;
   }
-  .portrait img { transition: transform .65s var(--ease) }
-  .button, .action, .essays a, .next a, .back {
-    transition: transform .28s var(--ease), color .2s, background-color .2s, box-shadow .28s;
+
+  .essays a, .next a, .back {
+    transition: transform .28s var(--ease), color .2s;
   }
-  .button span, .essays span { transition: transform .32s var(--ease) }
+
   .back { display: inline-block }
-  .button:active, .capture:active .capture-link { transform: scale(.98) }
+
   .viewer[open] { animation: open-image .28s var(--ease) }
   .viewer[open]::backdrop { animation: fade .22s ease-out }
 
   @media (hover: hover) and (pointer: fine) {
-    .identity:hover .portrait, .capture:hover .capture-link {
+    .capture:hover .capture-link {
       transform: translateY(-4px);
       box-shadow: 0 12px 28px -10px #272e632f;
     }
-    .identity:hover .portrait img { transform: scale(1.035) }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -5px #323f9273 }
-    .button:hover span, .essays a:hover span { transform: translate(2px, -2px) }
+
+    .essays a:hover span { transform: translate(2px, -2px) }
     .essays a:hover { transform: translateX(5px) }
-    .heading:hover .action, .next a:last-child:hover { transform: translateX(4px) }
+    .next a:last-child:hover { transform: translateX(4px) }
     .back:hover, .next a:first-child:hover { transform: translateX(-4px) }
   }
 
@@ -306,6 +175,7 @@ footer h2 { letter-spacing: -.04em; font-size: 2.15rem; line-height: 1.1; margin
     body:has(.story)::before {
       content: "";
       position: fixed;
+      z-index: 7;
       inset: 0 0 auto;
       height: 3px;
       pointer-events: none;

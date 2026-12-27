@@ -7,17 +7,17 @@ import DecisionExample from '../../components/DecisionExample.astro';
   name="Physician group operations"
   period="February – May 2026"
   heading="One shared record for a team supporting 80+ physicians"
-  summary="Two administrators could update different copies of a staffing spreadsheet and both believe theirs was current. As the group’s first AI and process automation lead, I worked with three departments to replace roughly 20 spreadsheets with a shared system on Microsoft Azure."
+  summary="Two administrators could update different copies of a staffing spreadsheet and both believe theirs was current. Three departments now share one system on Microsoft Azure in place of roughly 20 spreadsheets."
   role="AI & Process Automation Lead, contract"
   facts={[['Scope', 'Staffing, credentialing and compliance'], ['Rollout', 'All ten administrators trained']]}
   next="billing-audit" nextName="Studio+"
 >
   <h2>Deciding who can change a record</h2>
-  <p>Before automating anything, I asked the teams to walk me through how they shared records, where approvals were required and who needed to see each change. We turned those answers into criteria the administrators could use to test the system.</p>
+  <p>My work as the group’s first AI and process automation lead began with a walkthrough of how each team handled a record. Who could update it? Which changes needed approval? Who needed to know? The administrators used their answers to test the new system.</p>
   <p>Now each person works from the same record with access based on their role. When an enrollment changes status, the system adds a dated note and checks which documents are still missing. Staff can follow the history without comparing spreadsheet copies.</p>
 
   <h2>When a reminder becomes an escalation</h2>
-  <p>A certification due in three months calls for a different response from one due on Friday. I used a simple rule based on the expiration date. Staff can run a 90-day check, and the system limits how often it repeats a notice.</p>
+  <p>A certification due in three months calls for a different response from one due on Friday. Staff can check the next 90 days of renewals at once. The closer the deadline, the sooner the system can send another reminder.</p>
   <DecisionExample type="renewal" />
   <details class="rules"><summary>See all four reminder intervals</summary>
   <table class="review-table">
@@ -30,11 +30,11 @@ import DecisionExample from '../../components/DecisionExample.astro';
       <tr><th scope="row">Final week</th><td>After 1 day, with leadership included</td></tr>
     </tbody>
   </table></details>
-  <p>Part of my job was advising leadership on where AI could help. For renewals, the date tells us exactly when to act. A fixed rule also gave the ten administrators I trained a clear way to check that a notice went out at the right time.</p>
+  <p>Leadership wanted guidance on where AI could help. For renewals, the expiration date alone determines when to act. During training, all ten administrators could use the same four intervals to verify when a notice should go out.</p>
 
   <div id="coverage">
     <h2>What would it cost to cover a shift?</h2>
-    <p>Leadership also needed to know how many consultations would cover the cost of staffing day and night shifts. I replaced a multi-tab workbook with a calculator that shows how changes in volume, reimbursement and physician pay affect both the hospital’s cost and the group’s margin.</p>
+    <p>How many consultations would cover the cost of a day shift? What about a night shift? A calculator replaced the group’s multi-tab workbook so leaders could vary patient volume, reimbursement and physician pay and see the effect on both the hospital’s cost and the group’s margin.</p>
     <Screenshot screen="coverage" />
     <p>The public model uses sample assumptions. Change the pay rate or volume to see where the break-even point moves.</p>
     <a class="action" href="https://www.zldagroup.com/labs/zlda-health/#coverage">Try the coverage model ↗</a>

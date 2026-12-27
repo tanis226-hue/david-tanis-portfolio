@@ -11,11 +11,18 @@ interface Props {
   nextName: string;
 }
 const {name, heading, summary, role, period, facts, next, nextName} = Astro.props;
-const secondary = ['iepOS', 'Customer orders and bookings'].includes(name);
+const anchors: Record<string,string> = {
+  'zlda-admin': 'admin',
+  'billing-audit': 'billing',
+  'customer-systems': 'bakery',
+  'not-so-classic-cluster': 'cluster',
+  'project-portal': 'portal',
+};
+const slug = Astro.url.pathname.split('/')[2];
 ---
 <Layout title={name + ' · David Tanis, MBA'} description={summary}>
   <article class="story">
-    <a class="back" href={secondary ? '/#more' : '/#work'}>← Back to work</a>
+    <a class="back" href={'/#' + (anchors[slug] ?? slug)}>← Projects</a>
     <div class="opening">
       <p class="byline">{name}{period && <span>{period}</span>}</p>
       <h1>{heading}</h1>
@@ -26,8 +33,8 @@ const secondary = ['iepOS', 'Customer orders and bookings'].includes(name);
       </dl>
     </div>
     <slot />
-    <nav class="next" aria-label="Case studies">
-      <a href="/#work">Selected work</a>
+    <nav class="next" aria-label="Projects">
+      <a href="/#work">All projects</a>
       <a href={'/work/' + next + '/'}>{nextName} →</a>
     </nav>
   </article>

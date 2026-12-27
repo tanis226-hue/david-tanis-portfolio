@@ -1,0 +1,23 @@
+---
+import Architecture from './Architecture.astro';
+---
+<Architecture title="Inside the engineering portal" paths={[
+    {
+      label: 'Linked records',
+      steps: [
+        ['Decision', 'The team records the reason for a choice.'],
+        ['Relationship table', 'Each link pairs two records by type and identifier.'],
+        ['Board revisions', 'A lookup returns the revisions tied to that choice.']
+      ],
+      check: 'The same lookup works in reverse. Starting from a board revision, the engineer can see each decision that affected it.'
+    },
+    {
+      label: 'Duplicate requests',
+      steps: [
+        ['AI assistant', 'We submitted the same task twice.'],
+        ['Saved receipt', 'The portal recognized the retry and returned the original task ID.'],
+        ['Database', 'One task existed. The log recorded the assistant and the person it acted for.']
+      ],
+      check: 'This matters when a request succeeds but the reply never reaches the caller. A retry can recover the result without assigning the team the same work twice.'
+    }
+  ]} />

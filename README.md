@@ -1,8 +1,8 @@
-# tanis.zldagroup.com
+# David Tanis · Portfolio
 
-Personal one-page site. Separate from the ZLDA marketing site by design: ZLDA sells the company, this sells the individual. Separate repo, separate deploy, no shared code.
+This site contains David’s personal portfolio and project pages. It has its own repository and Netlify project.
 
-**Domain:** `tanis.zldagroup.com`. `davidtanis.com` is owned by the New York Times chef and author of the same name and is not obtainable. If this ever moves to its own apex domain, change `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt` together, and add a redirect so existing links keep resolving.
+The public address is `https://david-tanis.netlify.app`. Keep the site setting in `astro.config.mjs`, the sitemap in `public/robots.txt`, the résumé and `public/_redirects` in sync. The former ZLDA subdomain redirects to the corresponding page.
 
 ## Stack
 
@@ -20,7 +20,7 @@ Netlify, build `npm run build`, publish `dist`. Config is in `netlify.toml`.
 
 ## Editing
 
-Content lives in the frontmatter of [`src/pages/index.astro`](src/pages/index.astro): `work`, `experience` and `essays` are plain arrays. Design tokens (color, dark mode) are CSS variables at the top of [`src/styles/global.css`](src/styles/global.css).
+Edit the profile in `src/components/Introduction.astro`, featured work in `SelectedProjects.astro` and open source in `PublicProjects.astro`. The experience and writing sections live in `src/pages/index.astro`. Individual project pages are in `src/pages/work/`.
 
 ## Claims policy
 

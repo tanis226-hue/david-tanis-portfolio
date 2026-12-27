@@ -1,0 +1,102 @@
+---
+import Screenshot from './Screenshot.astro';
+const repos = 'https://github.com/tanis226-hue/';
+const featured = [
+  {
+    id:'teaching', title:'Time Value of Money', focus:'Financial modeling', screen:'classroom',
+    desc:'This started as an exercise for my Business Mathematics students at Florida SouthWestern. Moving retirement five years earlier makes the TypeScript model recalculate all 24 sample plans.',
+    demo:'https://tvm-tools.netlify.app/demo', label:'Classroom demo',
+    second:'https://tvm-tools.netlify.app/rentbuy', other:'Rent vs. buy',
+    repo:'tvm-teaching-tools', file:'lib/retirement.ts', source:'Retirement model'
+  },
+  {
+    id:'opsadvisor', title:'OpsAdvisor', focus:'Sales analytics and AI', screen:'leads',
+    desc:'My Anthropic hackathon project separates the math from the AI analysis. TypeScript calculates booking rates. Claude can interpret them. The demo uses a prepared report on 120 fictional leads.',
+    demo:'https://opsadvisor.netlify.app/', label:'Sample report',
+    repo:'operator-agent', file:'lib/analyzePipeline.ts', source:'Analysis code'
+  }
+] as const;
+---
+<section id="projects" aria-labelledby="projects-title" class="group">
+  <div>
+    <h2 id="projects-title">Open source</h2>
+    <div class="pair">
+      {featured.map(project => (
+        <article id={project.id} class="project">
+          <p class="focus">{project.focus}</p>
+          <h3><a href={project.demo}>{project.title}</a></h3>
+          <Screenshot screen={project.screen} />
+          <p class="description">{project.desc}</p>
+          <div class="resources">
+            <a href={project.demo}>{project.label} ↗</a>
+            {'second' in project && <a href={project.second}>{project.other} ↗</a>}
+          </div>
+          <div class="src">
+            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>
+            <a href={repos+project.repo} aria-label={project.title+' repository on GitHub'}>Repository</a>
+            <span aria-hidden="true">/</span>
+            <a href={repos+project.repo+'/blob/main/'+project.file}>{project.source} ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <aside id="nba" aria-labelledby="nba-title">
+      <div>
+        <p class="focus">Also on GitHub</p>
+        <h3 id="nba-title"><a href="https://nbatmz.netlify.app/">NBA Trade Machine</a></h3>
+      </div>
+      <div>
+        <p>A TypeScript rules engine evaluates trades involving up to seven teams. It runs 14 checks, including salary matching and draft pick eligibility, with citations to the NBA’s collective bargaining agreement.</p>
+        <div class="resources">
+          <a href="https://nbatmz.netlify.app/trade/pa974oWnxs">Boston–Dallas example ↗</a>
+          <a href={repos+'nba-trade-machine/blob/main/lib/cba/rules/index.ts'}>Rule checks ↗</a>
+          <a href={repos+'nba-trade-machine'}>Repository ↗</a>
+        </div>
+      </div>
+      <Screenshot screen="trade" />
+    </aside>
+  </div>
+</section>
+
+<style>
+  .src { display:flex; align-items:center; gap:.65rem 1.25rem; flex-wrap:wrap }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4%; margin:0 0 2rem }
+  .project {display:flex;flex-direction:column;min-width:0}
+  .focus {font-size:.935rem; font-weight:610; color:var(--accent)}
+  h3 {margin:.38rem 0 0; font-size:clamp(1.45rem,2.2vw,1.75rem)}
+  .project :global(.capture) {margin:1.3rem 0 1.05rem}
+  .project :global(.capture-link) {aspect-ratio:auto; border-radius:12px;box-shadow:0 10px 24px -18px #25447e66}
+  .project :global(.capture-link img) {width:100%; aspect-ratio:1.53; object-fit:cover; object-position:top}
+  .description {flex:1; margin:0 0 .9rem; max-width:58ch; font-size:1.03rem; line-height:1.57}
+  .src {font-size:.92rem; line-height:1.45; border-top:1px solid var(--line); margin-top:1.2rem; padding-top:.92rem; color:var(--body); gap:.47rem; font-weight:535; letter-spacing:-.012em}
+  .src span {color:#7688a9}
+  .resources {gap:.6rem 1.15rem}
+  aside {border-top:1px solid var(--line); display:grid; grid-template-columns:25fr 53fr 15fr; gap:3.5%; padding-top:2rem; align-items:center}
+  aside h3 {font-size:clamp(1.3rem,1.8vw,1.53rem)}
+  aside .resources {margin-top:.7rem; font-size:.91rem}
+  aside :global(.capture) {margin:0}
+  aside :global(figcaption) {justify-content:end; margin:0}
+  aside :global(figcaption > span:first-child) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  @media(max-width:58rem) {
+    .pair {gap:4%}
+    .description {font-size:1rem}
+    aside {grid-template-columns:minmax(0,1fr) 8.5rem; gap:.8rem 1.5rem}
+    aside :global(.capture) {grid-area:1/2/3/3}
+  }
+  @media(max-width:47rem) {
+    .pair {grid-template-columns:1fr; gap:2rem}
+    .project + .project {padding-top:1.75rem; border-top:1px solid var(--line)}
+    .project :global(.capture){margin:1rem 0 .65rem}
+  }
+  @media(max-width:36rem) {
+    aside {grid-template-columns:1fr 27%; gap:.8rem}
+    aside :global(.capture){grid-area:1/2}
+    aside > div:nth-child(2) {grid-area:2/1/3/3}
+    .src {font-size:.85rem;gap:.35rem}
+    .src svg {width:16px}
+  }
+  @media(max-width:32.5rem) {
+    .project :global(.capture-link img) {aspect-ratio:auto}
+    .src {margin-top:.95rem}
+  }
+</style>

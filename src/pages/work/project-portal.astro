@@ -1,43 +1,24 @@
 ---
 import CaseStudy from '../../layouts/CaseStudy.astro';
-import Architecture from '../../components/Architecture.astro';
+import PortalDemo from '../../components/PortalDemo.astro';
 ---
 <CaseStudy
   name="Product Development Portal"
   heading="Tracing a circuit board back to a decision"
-  summary="When a circuit board changed at The Usual Suspects Garage, the reason could be buried in a message thread while the cost sat in a spreadsheet. The team can now look up a vehicle, find its exact board revision and see why they chose it."
+  summary="The team at The Usual Suspects Garage can look up a vehicle, find its exact circuit board revision and see why they chose it. Before the portal, that explanation might be buried in a message thread while the cost sat in a spreadsheet."
   role="System design and development"
   facts={[['Scope', 'Three people, two product lines'], ['Recovery test', 'All 74 tables restored']]}
-  next="healthcare" nextName="Physician operations"
+  next="customer-systems" nextName="Customer orders and bookings"
 >
   <h2>Following a decision in both directions</h2>
-  <p>A board can change several times, and one decision can affect multiple revisions. I made decisions searchable records in their own right. A teammate reconsidering a component can start with the reason we chose it and find the boards we need to revisit.</p>
-  <Architecture title="Inside the engineering portal" paths={[
-    {
-      label: 'Linked records',
-      steps: [
-        ['Decision', 'The team records the reason for a choice.'],
-        ['Relationship table', 'Each link pairs two records by type and identifier.'],
-        ['Board revisions', 'A lookup returns the revisions tied to that choice.']
-      ],
-      check: 'The same lookup works in reverse. Starting from a board revision, the engineer can see each decision that affected it.'
-    },
-    {
-      label: 'Duplicate requests',
-      steps: [
-        ['AI assistant', 'We submitted the same task twice.'],
-        ['Saved receipt', 'The portal recognized the retry and returned the original task ID.'],
-        ['Database', 'One task existed. The log recorded the assistant and the person it acted for.']
-      ],
-      check: 'This matters when a request succeeds but the reply never reaches the caller. A retry can recover the result without assigning the team the same work twice.'
-    }
-  ]} />
+  <p>A board can change several times, and one decision can affect multiple revisions. The portal gives each decision its own searchable record. A teammate reconsidering a component can start with the reason for choosing it and find every board that needs another look.</p>
+  <PortalDemo />
   <h2>The database tradeoff</h2>
-  <p>A single relationship table lets us retrieve the links to a decision in one query. The drawback is that a conventional foreign key can’t point to a different table for each type of record. I routed link creation through a shared component, logged changes and added a unique index to prevent duplicate links.</p>
+  <p>One relationship table lets the portal retrieve all the links to a decision in a single query. A conventional foreign key can’t point to a different table for each type of record. A shared component handles link creation and logs changes. A unique index prevents duplicate links.</p>
 
   <h2>Proving we could recover the data</h2>
   <p>We restored a backup in an isolated environment and compared the result with the live database. All 74 tables were present. Row counts matched in 72. We traced the two differences to records created after the backup.</p>
-  <p>The team’s designs, supplier prices and revision history are private. I can demonstrate the same workflow using sample data.</p>
+  <p>Walkthroughs use sample data to show the same workflow while keeping the team’s designs, supplier prices and revision history private.</p>
   <a class="action" href="mailto:tanis226@gmail.com?subject=Product%20portal%20walkthrough">Request a walkthrough ↗</a>
   <p class="stack-note">Next.js, TypeScript, Neon PostgreSQL, Drizzle and Auth.js. The portal uses Microsoft Graph to index the team’s SharePoint files.</p>
 </CaseStudy>
